@@ -1,0 +1,25 @@
+# Quebras de linha FIXAS em LF, sem conversão.
+#
+# Por que isto existe: o git no Windows converte CRLF → LF ao guardar e
+# LF → CRLF ao restaurar. O arquivo publicado no GitHub fica com LF, mas o
+# arquivo local tem CRLF — e o SHA-256 muda. Como o catálogo confere o
+# SHA-256 do arquivo BAIXADO, o hash da ficha tem de ser calculado sobre o
+# arquivo como ele está no repositório, não no disco.
+#
+# Com isto, `git add` e o checkout usam exatamente os mesmos bytes.
+* text=auto eol=lf
+
+*.py   text eol=lf
+*.md   text eol=lf
+*.json text eol=lf
+*.html text eol=lf
+*.yml  text eol=lf
+*.toml text eol=lf
+*.ps1  text eol=lf
+
+*.png   binary
+*.webp  binary
+*.jpg   binary
+*.jpeg  binary
+*.igz   binary
+*.pdf   binary
