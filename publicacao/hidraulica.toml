@@ -1,0 +1,42 @@
+# Ficha do catálogo de extensões do IngeTrazo
+# Copie este conteúdo para:
+#   https://github.com/ingelibre/ingetrazo-extensions/blob/main/extensions/hidraulica.toml
+# (Add file ▸ Create new file ▸ extensions/hidraulica.toml ▸ colar ▸ Propose changes)
+#
+# Depois de publicar o seu repositório com a etiqueta v3.4, troque os três
+# campos marcados com «TROCAR»:
+#   repository, download, author_url
+#
+# Para achar o sha256 no Windows:
+#   certutil -hashfile hidraulica.py SHA256
+# no Linux/macOS:
+#   sha256sum hidraulica.py
+
+id = "hidraulica"
+version = "3.4"
+author = "Alexandre Monteiro Silva"
+author_url = "https://github.com/SEU_USUARIO"                     # TROCAR
+
+license = "GPL-3.0-or-later"
+
+repository = "https://github.com/SEU_USUARIO/ingetrazo-hidraulica"  # TROCAR
+
+download = "https://raw.githubusercontent.com/SEU_USUARIO/ingetrazo-hidraulica/v3.4/src/hidraulica.py"   # TROCAR
+
+sha256 = "829a79c2212cf1ac6a080b5d1be5881625795cca48444d8259424fc33810315f"
+
+ingetrazo = "0.6.4.2"
+
+tags = ["architecture", "bim", "structures"]
+
+screenshot = "hidraulica.webp"   # screenshots/hidraulica.webp (20 KB)
+
+[name]
+pt = "Hidráulica · tubulação BIM"
+es = "Hidráulica · tubería BIM"
+en = "Hydraulics · BIM piping"
+
+[summary]
+pt = "Projeta água fria, quente, esgoto e pluvial com conexões detectadas pelos ângulos do eixo, 130 peças com cotas de fabricante, registros, curvas de transposição, IFC e lista de materiais com orçamento."
+es = "Proyecta agua fría, caliente, desagüe y pluvial con conexiones detectadas por los ángulos del eje, 130 piezas con cotas de fabricante, registros, curvas de transposición, IFC y medición con presupuesto."
+en = "Designs cold water, hot water, drainage and rainwater with fittings detected from the axis angles, 130 parts with manufacturer dimensions, valves, crossover bends, IFC and a bill of materials with costing."

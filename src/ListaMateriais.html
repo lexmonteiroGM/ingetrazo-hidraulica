@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lista de materiais hidráulicos e orçamento</title>
+<style>
+  :root{--tinta:#1d2733;--fraco:#5c6b7a;--linha:#d9e1e8;--fundo:#f5f8fa;
+        --af:#2952b8;--aq:#b83a2a;--eg:#6b6157;--pl:#1f7a72;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--fundo);color:var(--tinta);
+       font:14px/1.45 "Segoe UI",system-ui,sans-serif}
+  header{background:#fff;border-bottom:1px solid var(--linha);padding:18px 24px}
+  h1{margin:0 0 4px;font-size:20px}
+  .sub{color:var(--fraco);font-size:13px}
+  main{max-width:1180px;margin:0 auto;padding:20px 24px 60px}
+  .barra{display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+         background:#fff;border:1px solid var(--linha);border-radius:10px;
+         padding:12px;margin-bottom:16px}
+  .barra label{font-size:13px;color:var(--fraco)}
+  input,select{font:inherit;padding:6px 8px;border:1px solid var(--linha);
+               border-radius:6px;background:#fff;color:var(--tinta)}
+  input[type=file]{border:none;padding:0}
+  button{font:inherit;padding:8px 14px;border-radius:8px;cursor:pointer;
+         border:1px solid var(--linha);background:#fff}
+  button.principal{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+  .cartao{background:#fff;border:1px solid var(--linha);border-radius:10px;
+          padding:16px;margin-bottom:16px;overflow:auto}
+  .cartao h2{font-size:15px;margin:0 0 10px;display:flex;gap:8px;
+             align-items:baseline}
+  .cartao h2 small{font-weight:400;color:var(--fraco);font-size:12px}
+  table{border-collapse:collapse;width:100%;font-size:13px}
+  th,td{border-bottom:1px solid var(--linha);padding:7px 8px;text-align:left}
+  th{background:#fafcfd;font-weight:600;font-size:12px;
+     text-transform:uppercase;letter-spacing:.03em;color:var(--fraco)}
+  td.num,th.num{text-align:right;white-space:nowrap}
+  tr.sis-AF td:first-child{border-left:3px solid var(--af)}
+  tr.sis-AQ td:first-child{border-left:3px solid var(--aq)}
+  tr.sis-EG td:first-child{border-left:3px solid var(--eg)}
+  tr.sis-PL td:first-child{border-left:3px solid var(--pl)}
+  .tag{display:inline-block;padding:1px 7px;border-radius:99px;
+       font-size:11px;font-weight:600;color:#fff;background:var(--fraco)}
+  .tag.AF{background:var(--af)}.tag.AQ{background:var(--aq)}
+  .tag.EG{background:var(--eg)}.tag.PL{background:var(--pl)}
+  .nc{color:#b3541e;font-size:11px;font-weight:600}
+  tfoot td{font-weight:700;background:#fafcfd}
+  .resumo{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+          gap:12px}
+  .kpi{background:#fff;border:1px solid var(--linha);border-radius:10px;
+       padding:14px}
+  .kpi .rot{font-size:12px;color:var(--fraco);text-transform:uppercase}
+  .kpi .val{font-size:22px;font-weight:700;margin-top:4px}
+  .nota{color:var(--fraco);font-size:12px;margin-top:6px}
+  @media print{body{background:#fff}.barra,button{display:none}
+               .cartao{border:none;padding:0;margin-bottom:22px}
+               h1{font-size:16px}}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="titulo">Lista de materiais hidráulicos e orçamento</h1>
+  <div class="sub" id="meta">Carregue o <strong>orcamento_hidraulico.json</strong>
+    gerado pelo IngeTrazo, ou uma lista de preços.</div>
+</header>
+<main>
+  <div class="barra">
+    <label>1. Lista de materiais (JSON do IngeTrazo)
+      <input type="file" id="fDados" accept=".json,application/json"></label>
+    <label>2. Preços (JSON ou CSV)
+      <input type="file" id="fPrecos" accept=".json,.csv,text/csv"></label>
+    <button id="bDemo">Ver exemplo</button>
+    <button class="principal" id="bImprimir">Imprimir / PDF</button>
+  </div>
+
+  <div class="barra">
+    <label>Mão de obra (% sobre material)
+      <input type="number" id="mo" value="35" min="0" step="1" style="width:70px"></label>
+    <label>BDI (%)
+      <input type="number" id="bdi" value="30" min="0" step="1" style="width:70px"></label>
+    <label>Frete (%)
+      <input type="number" id="frete" value="5" min="0" step="1" style="width:70px"></label>
+    <span class="nota">Os três incidem sobre o valor dos materiais.</span>
+  </div>
+
+  <div class="resumo" id="kpis"></div>
+
+  <div class="cartao">
+    <h2>Materiais por tipo <small>tubo (m e barras de 6 m), conexões,
+      registros e luvas</small></h2>
+    <table id="tabelaItens">
+      <thead><tr>
+        <th>Código</th><th>Descrição</th><th>Sistema</th><th class="num">DN</th>
+        <th class="num">Qtd</th><th>Un</th><th class="num">Barras 6 m</th>
+        <th class="num">Preço unit.</th><th>Origem</th><th class="num">Total</th>
+      </tr></thead>
+      <tbody></tbody><tfoot></tfoot>
+    </table>
+    <p class="nota">Clique num <strong>preço</strong> para editar. O valor
+      editado vale para o item e é guardado no navegador.</p>
+  </div>
+
+  <div class="cartao">
+    <h2>Por sistema</h2>
+    <table id="tabelaSistema">
+      <thead><tr><th>Sistema</th><th class="num">Tubo (m)</th>
+        <th class="num">Barras</th><th class="num">Itens</th>
+        <th class="num">Materiais</th><th class="num">%</th></tr></thead>
+      <tbody></tbody><tfoot></tfoot>
+    </table>
+  </div>
+
+  <div class="cartao">
+    <h2>Por ramal</h2>
+    <table id="tabelaRamal">
+      <thead><tr><th>Ramal</th><th>Sistema</th><th class="num">DN</th>
+        <th class="num">Tubo (m)</th><th class="num">Barras</th>
+        <th>Peças</th><th class="num">Materiais</th></tr></thead>
+      <tbody></tbody><tfoot></tfoot>
+    </table>
+  </div>
+
+  <div class="cartao">
+    <h2>Resumo financeiro</h2>
+    <table id="tabelaTotais"><tbody></tbody></table>
+    <p class="nota">Itens sem preço aparecem como <span class="nc">SEM
+      PREÇO</span> e não entram no total — preencha os preços para o valor
+      fechar.</p>
+  </div>
+
+  <div class="cartao">
+    <h2>Para a IA pesquisar preços</h2>
+    <p class="nota">Baixe esta lista e envie junto com o pedido de cotação.
+      Cada linha já traz código, descrição, DN e unidade — é o que basta
+      para pesquisar.</p>
+    <button id="bCotacao">Baixar lista de cotação (CSV)</button>
+    <button id="bCsvPrecos">Baixar modelo de preços (CSV)</button>
+  </div>
+</main>
+
+<script>
+const CATEG = {tubo:"Tubo", peca:"Conexão", registro:"Registro", luva:"Luva",
+               transposicao:"Curva de transposição"};
+const SIST = {AF:"Água fria", AQ:"Água quente", EG:"Esgoto", PL:"Água pluvial"};
+let DADOS = null;
+let PRECOS = {};                     // codigo -> {valor, origem}
+const MOEDA = new Intl.NumberFormat("pt-BR",
+  {style:"currency", currency:"BRL"});
+
+function n(v){ return (v==null||isNaN(v)) ? null : Number(v); }
+function fmtMoeda(v){ return v==null ? "—" : MOEDA.format(v); }
+function fmtQtd(v,u){
+  if(v==null) return "—";
+  return (u==="m" ? v.toFixed(2).replace(".",",")
+                  : String(Math.round(v)));
+}
+function precoDe(cod){
+  const p = PRECOS[cod];
+  if(p && p.valor!=null) return {valor:p.valor, origem:p.origem||"manual"};
+  return {valor:null, origem:null};
+}
+
+function carregar(json){
+  DADOS = json;
+  document.getElementById("titulo").textContent =
+    json.obra ? "Materiais e orçamento · " + json.obra
+              : "Materiais e orçamento hidráulico";
+  const itens = json.itens || [];
+  const m = itens.filter(i=>i.categoria==="tubo")
+                 .reduce((s,i)=>s+(i.quantidade||0),0);
+  document.getElementById("meta").textContent =
+    (itens.length||0) + " itens · " + m.toFixed(2).replace(".",",") +
+    " m de tubo" + (json.gerado_em ? " · gerado em " +
+    json.gerado_em.replace("T"," ") : "");
+  // preços que vieram no próprio JSON viram o padrão
+  for(const i of itens){
+    if(i.preco_unitario!=null && !PRECOS[i.codigo])
+      PRECOS[i.codigo] = {valor:i.preco_unitario, origem:i.origem_preco};
+  }
+  render();
+}
+
+function totaisItem(i){
+  const p = precoDe(i.codigo);
+  const q = n(i.quantidade) || 0;
+  return {preco:p.valor, origem:p.origem, total:(p.valor!=null? q*p.valor : null)};
+}
+
+function render(){
+  if(!DADOS) return;
+  const itens = DADOS.itens || [];
+  const grupos = {};
+  for(const i of itens){
+    const k = i.categoria + "|" + i.sistema;
+    (grupos[k] = grupos[k] || []).push(i);
+  }
+
+  // ---- itens ----
+  const tb = document.querySelector("#tabelaItens tbody");
+  tb.innerHTML = "";
+  let totalMat = 0, semPreco = 0, somaBarras = 0;
+  const ordem = ["tubo","peca","registro","luva"];
+  const chaves = Object.keys(grupos).sort((a,b)=>{
+    const [ca,sa]=a.split("|"), [cb,sb]=b.split("|");
+    return (ordem.indexOf(ca)-ordem.indexOf(cb)) ||
+           sa.localeCompare(sb);
+  });
+  for(const k of chaves){
+    const [cat,sis] = k.split("|");
+    const linha = document.createElement("tr");
+    linha.className = "grupo";
+    linha.innerHTML = `<td colspan="10" style="background:#eef3f7;
+      font-weight:700;font-size:12px;letter-spacing:.04em">
+      ${CATEG[cat]||cat} · ${SIST[sis]||sis}</td>`;
+    tb.appendChild(linha);
+    let sub = 0;
+    for(const i of grupos[k]){
+      const t = totaisItem(i);
+      if(t.total!=null) { sub += t.total; totalMat += t.total; }
+      else semPreco++;
+      somaBarras += i.barras_6m || 0;
+      const tr = document.createElement("tr");
+      tr.className = "sis-"+i.sistema;
+      tr.innerHTML =
+        `<td>${i.codigo}</td>
+         <td>${i.descricao}</td>
+         <td><span class="tag ${i.sistema}">${i.sistema}</span></td>
+         <td class="num">${i.dn||"—"}</td>
+         <td class="num">${fmtQtd(i.quantidade,i.unidade)}</td>
+         <td>${i.unidade}</td>
+         <td class="num">${i.barras_6m ? i.barras_6m : ""}</td>
+         <td class="num"><a href="#" data-cod="${i.codigo}"
+             style="color:inherit">${t.preco!=null
+               ? fmtMoeda(t.preco) : '<span class="nc">definir</span>'}</a></td>
+         <td>${t.origem||"<span class='nc'>SEM PREÇO</span>"}</td>
+         <td class="num">${t.total!=null ? fmtMoeda(t.total) : "—"}</td>`;
+      tb.appendChild(tr);
+    }
+    const trf = document.createElement("tr");
+    trf.innerHTML = `<td colspan="8" style="text-align:right">
+      Subtotal ${CATEG[cat]||cat} · ${SIST[sis]||sis}</td>
+      <td></td><td class="num">${fmtMoeda(sub)}</td>`;
+    tb.appendChild(trf);
+  }
+  document.querySelector("#tabelaItens tfoot").innerHTML =
+    `<tr><td colspan="6">Total de materiais</td>
+      <td class="num">${somaBarras} barras</td><td></td><td></td>
+      <td class="num">${fmtMoeda(totalMat)}</td></tr>`;
+
+  // ---- por sistema ----
+  const porSis = {};
+  for(const i of itens){
+    const s = i.sistema || "?";
+    const o = porSis[s] = porSis[s] || {m:0,barras:0,itens:0,valor:0};
+    if(i.unidade==="m") o.m += n(i.quantidade)||0;
+    o.barras += i.barras_6m||0;
+    o.itens++;
+    const t = totaisItem(i);
+    if(t.total!=null) o.valor += t.total;
+  }
+  const tbS = document.querySelector("#tabelaSistema tbody");
+  tbS.innerHTML = "";
+  for(const s of Object.keys(porSis).sort()){
+    const o = porSis[s];
+    const pct = totalMat ? (100*o.valor/totalMat) : 0;
+    tbS.insertAdjacentHTML("beforeend",
+      `<tr class="sis-${s}"><td><span class="tag ${s}">${s}</span>
+       ${SIST[s]||s}</td>
+       <td class="num">${o.m.toFixed(2).replace(".",",")}</td>
+       <td class="num">${o.barras}</td><td class="num">${o.itens}</td>
+       <td class="num">${fmtMoeda(o.valor)}</td>
+       <td class="num">${pct.toFixed(1).replace(".",",")}%</td></tr>`);
+  }
+  document.querySelector("#tabelaSistema tfoot").innerHTML =
+    `<tr><td>Total</td><td class="num">${itens.filter(i=>i.unidade==="m")
+      .reduce((s,i)=>s+(i.quantidade||0),0).toFixed(2).replace(".",",")}</td>
+     <td class="num">${somaBarras}</td><td class="num">${itens.length}</td>
+     <td class="num">${fmtMoeda(totalMat)}</td><td class="num">100%</td></tr>`;
+
+  // ---- por ramal ----
+  const tbR = document.querySelector("#tabelaRamal tbody");
+  tbR.innerHTML = "";
+  let mR = 0, bR = 0, vR = 0;
+  const mapaCod = {};
+  for(const i of itens) mapaCod[i.codigo] = i;
+  for(const r of (DADOS.por_ramal||[])){
+    let val = 0;
+    for(const cod in (r.pecas||{})){
+      const it = mapaCod[cod];
+      if(!it) continue;
+      const t = totaisItem(it);
+      if(t.total!=null) val += t.total;
+    }
+    const tuboItem = itens.find(i=>i.categoria==="tubo"
+      && i.sistema===r.sistema && i.dn===r.dn);
+    // rateio simples do tubo pelo comprimento do ramal
+    if(tuboItem){
+      const tp = precoDe(tuboItem.codigo).valor;
+      if(tp!=null) val += (r.tubo_m||0)*tp;
+    }
+    const barras = r.tubo_m ? Math.ceil(r.tubo_m/6) : 0;
+    mR += r.tubo_m||0; bR += barras; vR += val;
+    const pecas = Object.entries(r.pecas||{})
+      .map(([c,q])=>`${(mapaCod[c]?mapaCod[c].descricao:c)} ×${q}`).join(", ");
+    tbR.insertAdjacentHTML("beforeend",
+      `<tr class="sis-${r.sistema}"><td>${r.ramal}</td>
+       <td><span class="tag ${r.sistema}">${r.sistema}</span></td>
+       <td class="num">${r.dn||"—"}</td>
+       <td class="num">${(r.tubo_m||0).toFixed(2).replace(".",",")}</td>
+       <td class="num">${barras}</td>
+       <td style="font-size:12px">${pecas||"—"}</td>
+       <td class="num">${fmtMoeda(val)}</td></tr>`);
+  }
+  document.querySelector("#tabelaRamal tfoot").innerHTML =
+    `<tr><td colspan="3">Total</td>
+     <td class="num">${mR.toFixed(2).replace(".",",")}</td>
+     <td class="num">${bR}</td><td></td>
+     <td class="num">${fmtMoeda(vR)}</td></tr>`;
+
+  // ---- financeiro ----
+  const mo = n(document.getElementById("mo").value)||0;
+  const bdi = n(document.getElementById("bdi").value)||0;
+  const fr = n(document.getElementById("frete").value)||0;
+  const mao = totalMat*mo/100, frete = totalMat*fr/100;
+  const sub = totalMat + mao + frete;
+  const bdiV = sub*bdi/100, total = sub + bdiV;
+  document.querySelector("#tabelaTotais tbody").innerHTML = [
+    ["Materiais", totalMat],
+    [`Mão de obra (${mo}%)`, mao],
+    [`Frete (${fr}%)`, frete],
+    ["Subtotal", sub],
+    [`BDI (${bdi}%)`, bdiV],
+    ["TOTAL DO ORÇAMENTO", total],
+  ].map(([r,v],i)=>`<tr><td${i===5?' style="font-size:15px;font-weight:800"':''}>
+     ${r}</td><td class="num"${i===5?' style="font-size:15px;font-weight:800"':''}>
+     ${fmtMoeda(v)}</td></tr>`).join("") +
+    (semPreco ? `<tr><td colspan="2" class="nc">${semPreco} item(ns) sem
+      preço não entram no total.</td></tr>` : "");
+
+  // ---- KPIs ----
+  const metros = itens.filter(i=>i.unidade==="m")
+                      .reduce((s,i)=>s+(i.quantidade||0),0);
+  document.getElementById("kpis").innerHTML = [
+    ["Tubulação", metros.toFixed(2).replace(".",",")+" m"],
+    ["Barras de 6 m", somaBarras + " un"],
+    ["Itens", itens.length + " itens"],
+    ["Total do orçamento", fmtMoeda(total)],
+  ].map(([r,v])=>`<div class="kpi"><div class="rot">${r}</div>
+     <div class="val">${v}</div></div>`).join("");
+
+  ligarEdicao();
+}
+
+function ligarEdicao(){
+  document.querySelectorAll("a[data-cod]").forEach(a=>{
+    a.onclick = ev=>{
+      ev.preventDefault();
+      const cod = a.dataset.cod;
+      const atual = precoDe(cod).valor;
+      const s = prompt("Preço unitário de " + cod + " (R$):",
+                       atual!=null ? atual.toFixed(2) : "");
+      if(s===null) return;
+      const v = Number(String(s).replace(",","."));
+      if(isNaN(v) || v<0) return;
+      PRECOS[cod] = {valor:v, origem:"manual"};
+      salvarPrecos();
+      render();
+    };
+  });
+}
+
+function salvarPrecos(){
+  try{ localStorage.setItem("hidraulica_precos", JSON.stringify(PRECOS)); }
+  catch(e){}
+}
+function lerPrecos(){
+  try{
+    const s = localStorage.getItem("hidraulica_precos");
+    if(s) PRECOS = JSON.parse(s) || {};
+  }catch(e){}
+}
+
+function lerJson(texto){ return JSON.parse(texto); }
+
+function aplicarPrecos(obj){
+  // aceita {"codigo":12.5} ou {"codigo":{"valor":12.5,"origem":"..."}}
+  for(const k in obj){
+    const v = obj[k];
+    if(typeof v === "number") PRECOS[k] = {valor:v, origem:"planilha"};
+    else if(v && typeof v === "object")
+      PRECOS[k] = {valor:n(v.valor), origem:v.origem || "planilha"};
+  }
+  salvarPrecos();
+}
+
+function lerCsvPrecos(texto){
+  const linhas = texto.split(/\r?\n/).filter(l=>l.trim());
+  const obj = {};
+  for(let i=1;i<linhas.length;i++){
+    const c = linhas[i].split(/[;,]/);
+    if(c.length<2) continue;
+    const cod = c[0].trim();
+    const v = Number(String(c[1]).replace(",","."));
+    if(cod && !isNaN(v)) obj[cod] = {valor:v,
+      origem:(c[2]||"planilha").trim()};
+  }
+  return obj;
+}
+
+// ---- eventos ----
+document.getElementById("fDados").onchange = ev=>{
+  const f = ev.target.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = ()=>carregar(lerJson(r.result));
+  r.readAsText(f, "utf-8");
+};
+document.getElementById("fPrecos").onchange = ev=>{
+  const f = ev.target.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = ()=>{
+    const t = r.result;
+    try{
+      aplicarPrecos(t.trim().startsWith("{") ? lerJson(t) : lerCsvPrecos(t));
+    }catch(e){ alert("Não consegui ler os preços: "+e.message); return; }
+    if(DADOS) render();
+  };
+  r.readAsText(f, "utf-8");
+};
+for(const id of ["mo","bdi","frete"]){
+  document.getElementById(id).oninput = ()=>{ if(DADOS) render(); };
+}
+document.getElementById("bImprimir").onclick = ()=>window.print();
+document.getElementById("bCotacao").onclick = ()=>{
+  if(!DADOS) return;
+  const linhas = ["Codigo;Descricao;Sistema;DN;Unidade;Quantidade"];
+  for(const i of DADOS.itens)
+    linhas.push([i.codigo,i.descricao,i.sistema,i.dn,i.unidade,
+                 i.quantidade].join(";"));
+  baixar("cotacao_hidraulica.csv", "\uFEFF"+linhas.join("\n"));
+};
+document.getElementById("bCsvPrecos").onclick = ()=>{
+  if(!DADOS) return;
+  const linhas = ["Codigo;Preco;Origem"];
+  for(const i of DADOS.itens){
+    const p = precoDe(i.codigo);
+    linhas.push([i.codigo, p.valor!=null?p.valor.toFixed(2):"",
+                 p.origem||""].join(";"));
+  }
+  baixar("precos_modelo.csv", "\uFEFF"+linhas.join("\n"));
+};
+function baixar(nome, texto){
+  const b = new Blob([texto], {type:"text/csv;charset=utf-8"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(b); a.download = nome;
+  document.body.appendChild(a); a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();}, 500);
+}
+
+// ---- exemplo (para testar sem o IngeTrazo) ----
+document.getElementById("bDemo").onclick = ()=>carregar({
+  schema:"inge-hidraulica-schedule", versao:1, obra:"Exemplo",
+  gerado_em:new Date().toISOString().slice(0,16),
+  itens:[
+    {categoria:"tubo",codigo:"tubo-AF-25",descricao:"Tubo PVC Água fria DN25",
+     sistema:"AF",dn:25,unidade:"m",quantidade:34.25,barras_6m:6,
+     preco_unitario:8.9,origem_preco:"SINAPI SP Out/2026"},
+    {categoria:"tubo",codigo:"tubo-EG-100",descricao:"Tubo PVC Esgoto DN100",
+     sistema:"EG",dn:100,unidade:"m",quantidade:18.4,barras_6m:4,
+     preco_unitario:32.5,origem_preco:"SINAPI SP Out/2026"},
+    {categoria:"peca",codigo:"joelho90-25-sold",
+     descricao:"Joelho 90° DN25",sistema:"AF",dn:25,unidade:"un",
+     quantidade:14,preco_unitario:3.45,origem_preco:"SINAPI SP Out/2026"},
+    {categoria:"peca",codigo:"te-reducao-100x50-sold",
+     descricao:"Tê com redução DN100",sistema:"EG",dn:100,unidade:"un",
+     quantidade:2,preco_unitario:null,origem_preco:"NC"},
+    {categoria:"registro",codigo:"registro-gaveta",
+     descricao:"Registro de gaveta DN25",sistema:"AF",dn:25,unidade:"un",
+     quantidade:3,preco_unitario:null,origem_preco:"NC"},
+  ],
+  por_ramal:[
+    {ramal:"Ramal 1",sistema:"AF",dn:25,tubo_m:12.4,pecas:{"joelho90-25-sold":5}},
+    {ramal:"Ramal 3",sistema:"EG",dn:100,tubo_m:18.4,pecas:{"te-reducao-100x50-sold":2}},
+  ],
+  avisos:[],
+});
+
+// tenta abrir um JSON ao lado do HTML (quando servido por http)
+fetch("orcamento_hidraulico.json").then(r=>r.ok?r.json():null)
+  .then(j=>{ if(j && j.itens) carregar(j); }).catch(()=>{});
+
+lerPrecos();
+</script>
+</body>
+</html>

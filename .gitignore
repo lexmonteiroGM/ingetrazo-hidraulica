@@ -1,0 +1,45 @@
+# Arquivos que não vão para o repositório
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# IngeTrazo — documentos de trabalho (não versionar)
+*.igz
+*.iglib
+*.autosave
+*.bak
+
+# Saídas geradas pelo próprio fluxo
+orcamento_hidraulico.json
+orcamento_hidraulico.csv
+lista_materiais.pdf
+cotacao_hidraulica.csv
+precos_modelo.csv
+*.assets/
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Ambiente do agente
+.dsh/
+
+# Restaurações locais
+restauracao/
+
+# Notas locais de publicação (mantidas fora do repositório público)
+publicacao/COMO-PUBLICAR.md

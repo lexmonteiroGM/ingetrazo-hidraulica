@@ -1,0 +1,125 @@
+# Histórico de versões — Extensão Hidráulica para IngeTrazo
+
+Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
+Versionamento semântico [SemVer](https://semver.org/lang/pt-BR/).
+
+## [3.4] — 2026-12-08
+
+### Adicionado
+- **Curva de transposição** no catálogo (DN 20/25/32) e no orçamento,
+  com categoria própria na lista, no PDF e no HTML.
+- Regra «Peça nova: as sete etapas» na documentação de desenvolvimento.
+
+### Corrigido
+- Curva de transposição sumia da lista de materiais: `lista_de_materiais`
+  não reconhecia o tipo e caía no ramo dos ramais.
+- Categoria `transposicao` aparecia como `peca` (agrupamento errado).
+
+## [3.3] — 2026-12-08
+
+### Alterado
+- Geometria da curva de transposição refeita a partir do **eixo desenhado
+  pelo usuário** no IngeTrazo (57 vértices): bocas retas, subida suave,
+  coroa arredondada e descida espelhada. Escalada proporcionalmente aos
+  demais DN.
+
+## [3.2] — 2026-12-08
+
+### Alterado
+- Curva de transposição com dois arcos de 90° e coroa reta (modelo
+  deduzido das cotas A e R do fabricante).
+
+## [3.1] — 2026-12-08
+
+### Adicionado
+- Seletor **lado da curva de transposição** (0/90/180/270°).
+- Perfil em arco para a transposição.
+
+### Removido
+- Botão «1b · Traçar livre».
+- Numeração dos botões de criação de tubulação.
+
+## [3.0] — 2026-12-08
+
+### Adicionado
+- **Curva de transposição** (cota de catálogo) inserida pelo eixo.
+- Painel reorganizado em quatro seções dobráveis, instruções no alto.
+
+### Removido
+- Seção própria «Juntas detectadas» (virou item do resumo).
+- Botão «Atualizar resumo».
+
+## [2.8] — 2026-12-08
+
+### Corrigido
+- Rosca do tê e do joelho e bucha de latão ficavam escondidas dentro do
+  bocal: agora são rebaixo visível (~0,75× o diâmetro da boca).
+
+## [2.7] — 2026-12-08
+
+### Corrigido
+- Rosca fêmea movida para **dentro** do bocal (antes ficava à frente dele).
+
+## [2.6] — 2026-12-08
+
+### Adicionado
+- **Tê com rosca** (20×½", 25×½", 25×¾", 32×¾") com cotas de fabricante.
+- Regra: tê com ramo de ~10 cm a 90° em AF/AQ vira tê com rosca.
+
+## [2.5] — 2026-12-08
+
+### Corrigido
+- `COR_BUCHA` apagada por engano ao inserir `FATOR_RAIO`: o gerador do
+  joelho com bucha estourava `NameError` e revertia a materialização toda.
+
+## [2.4] — 2026-12-08
+
+### Corrigido
+- Curva 90° passou a usar as cotas **A e R do fabricante** em vez de
+  `1,5·DN` fixo.
+
+## [2.3] — 2026-12-08
+
+### Corrigido
+- «Alternativas da peça» não funcionava com as peças dentro do grupo do
+  ramal; a troca deixava a peça antiga (duplicava).
+
+## [2.2] — 2026-12-08
+
+### Corrigido
+- Raio da curva 90° era 0,10·DN; agora 1,5·DN.
+- «Alternativas da peça» acha a peça mesmo com ela dentro do ramal.
+
+## [2.1] — 2026-12-08
+
+### Corrigido
+- **Desempenho**: `pecas_do_documento` levava 2.290 ms e travava o app ao
+  traçar linha. Cruzamento de trechos resolvido por álgebra: **1,7 ms**.
+
+## [2.0] — 2026-12-07
+
+### Corrigido
+- Tê entre ramais que pararam a poucos centímetros não era gerado.
+- Peças desalinhavam do tubo depois de ajuste manual.
+
+### Adicionado
+- Fundir pontas próximas (<10 cm) e partir trechos em cruzamentos.
+- Sincronizar no ramal os nós usados pelas peças.
+
+## [1.5] — 2026-12-07
+
+### Corrigido
+- Registros não apareciam (`NameError: pai`) — a mutação revertia.
+- Registro agora entra dentro do grupo do ramal, como as peças.
+
+## [1.4] — 2026-12-07
+
+### Corrigido
+- Suavização de arestas não funcionava: o ângulo era fixo em 30° e as
+  tampas ficavam duras. Agora **todas** as arestas ficam suaves.
+
+## [1.0] — 2026-12-07 e anteriores
+
+Versões iniciais: contrato de dados v4, eixo como fonte de verdade,
+tubo oco fechado, peças adaptativas, catálogo com cotas Tigre, registro
+inline, suavização por ângulo, listas por ramal.
