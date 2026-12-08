@@ -15,13 +15,13 @@
 id = "hidraulica"
 version = "3.4"
 author = "Alexandre Monteiro Silva"
-author_url = "https://github.com/SEU_USUARIO"                     # TROCAR
+author_url = "https://github.com/lexmonteiro"
 
 license = "GPL-3.0-or-later"
 
-repository = "https://github.com/SEU_USUARIO/ingetrazo-hidraulica"  # TROCAR
+repository = "https://github.com/lexmonteiro/ingetrazo-hidraulica"
 
-download = "https://raw.githubusercontent.com/SEU_USUARIO/ingetrazo-hidraulica/v3.4/src/hidraulica.py"   # TROCAR
+download = "https://raw.githubusercontent.com/lexmonteiro/ingetrazo-hidraulica/v3.4/src/hidraulica.py"
 
 sha256 = "829a79c2212cf1ac6a080b5d1be5881625795cca48444d8259424fc33810315f"
 
