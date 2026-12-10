@@ -9,7 +9,7 @@ repository = "https://github.com/lexmonteiroGM/ingetrazo-hidraulica"
 
 download = "https://raw.githubusercontent.com/lexmonteiroGM/ingetrazo-hidraulica/v3.5/src/hidraulica.py"
 
-sha256 = "SUBSTITUIR_PELO_HASH_DO_ARQUIVO_PUBLICADO"
+sha256 = "2115f30797a0b48d8e680357676026436083a571bec66605e4856f8025c74079"
 
 ingetrazo = "0.6.4.2"
 

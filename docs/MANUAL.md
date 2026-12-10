@@ -4,7 +4,7 @@ Projete tubulações de **água fria, água quente, esgoto e água pluvial**
 dentro do IngeTrazo, com conexões detectadas automaticamente pelos ângulos
 do eixo, classificação BIM e lista de materiais pronta para orçamento.
 
-> **Versão deste manual:** 3.5 · **IngeTrazo:** 0.6.4.2 ou superior
+> **Versão deste manual:** 3.6 · **IngeTrazo:** 0.6.4.2 ou superior
 
 ---
 
@@ -53,7 +53,7 @@ do eixo, classificação BIM e lista de materiais pronta para orçamento.
    | Linux/macOS | `~/.local/share/ingetrazo/plugins/` |
 
 3. Abra o IngeTrazo. O painel **«Hidráulica»** aparece na bandeja lateral.
-4. Confira a versão no título do painel: **«Tubulação hidráulica · v3.5»**.
+4. Confira a versão no título do painel: **«Tubulação hidráulica · v3.6»**.
 
 > A extensão é carregada **só na inicialização**. Depois de atualizar o
 > arquivo, feche e reabra o IngeTrazo — senão roda a versão antiga.
@@ -152,9 +152,77 @@ o sistema e o DN de ramais **já criados** e regenera tudo.
 - **Registro** — pressão, esfera ou gaveta. Escolha o **lado da manopla**
   (0/90/180/270°), acabamento e fixação;
 - **Curva de transposição** — o «pulo» sobre outra tubulação. Escolha a
-  bitola e o **lado** (0/90/180/270°).
+  bitola e o **lado** (0/90/180/270°);
+- **Caixa** — sifonada, de gordura ou de inspeção (ver 5.1).
 
 Clique no botão e depois **clique sobre o eixo** do ramal.
+
+### 5.1 Caixas (sifonada, gordura, inspeção)
+
+As caixas **não** nascem dos ângulos do eixo: elas são objetos próprios,
+colocadas num ponto, e a tubulação chega nelas.
+
+**Como inserir**
+
+1. na seção **3**, escolha a **Caixa** (sifonada, gordura ou inspeção);
+2. escolha a **bitola** — a lista muda conforme o tipo;
+3. clique **«Inserir caixa»**;
+4. **clique no local**. A cota vertical vem do **eixo do ramal mais
+   próximo** (até 40 cm): a caixa senta exatamente na cota em que o tubo
+   chega, e não na cota do cursor.
+
+**O círculo como marcador em planta** ⭐
+
+O jeito mais rápido é **desenhar um CÍRCULO** no local, com a ferramenta
+*Círculo* do IngeTrazo, e depois mandar inserir a caixa:
+
+1. desenhe o **círculo** no ponto da caixa, com o diâmetro do **corpo**
+   dela (ex.: Ø150 para uma caixa sifonada de 150);
+2. escolha o tipo de caixa;
+3. clique **«Inserir caixa»** e clique **dentro do círculo**.
+
+O diâmetro do círculo vira a bitola — não é preciso escolher na lista.
+
+| Círculo desenhado | Bitola escolhida |
+|---|---|
+| Ø 100 mm | caixa sifonada 100×100×50 |
+| Ø 150 mm | caixa sifonada 150×150×50 |
+| Ø 250 mm | caixa sifonada 250×172×50 |
+| Ø 300 mm | caixa de inspeção / gordura (se a lista for dela) |
+
+A tolerância é de 15 mm, para o traço à mão.
+
+**Onde a caixa fica**
+
+- **sifonada** — 8 bocais a 45°: 7 entradas na cota do eixo e a **saída
+  abaixo** delas (o desnível que a caixa impõe ao ramal);
+- **gordura** — 3 entradas (DN50 no alto, duas DN75 nas laterais) e a
+  saída DN100 **217 mm abaixo do topo** (tabela do fabricante);
+- **inspeção** — 4 bocais de DN100 a 90°, **perto do fundo** (peça rasa,
+  H = 249 mm).
+
+Os bocais são **12% maiores** que o tubo, para abraçar a tubulação.
+
+**Tampa e ralo** — saem do seu desenho
+
+A extensão **usa o componente que você desenhou** e o coloca 22 mm acima
+da caixa, **dentro do mesmo grupo**:
+
+| Caixa | Recebe |
+|---|---|
+| sifonada | **ralo** (`Ralo100x100`, `Ralo150x150`) |
+| gordura, inspeção | **tampa** (`Tampa 300x300`, `Tampa 388x388`) |
+
+Se a tampa desenhada for menor que a oficial, ela é **ampliada a partir do
+centro** até cobrir o lado da tabela (até 1,5×). Se não houver tampa
+desenhada, a caixa é criada sem ela — sem erro.
+
+**Camada e orçamento**
+
+Cada tipo tem a **sua camada** (`Esgoto · Caixas sifonadas`, `Esgoto ·
+Caixas de gordura`, `Esgoto · Caixas de inspeção`) e a **cor do esgoto**.
+No orçamento entram como categoria **Caixa**, com a bitola e o DN da
+saída.
 
 ### 4 · Listas e orçamento
 JSON/CSV e PDF, sempre gravados **na pasta do arquivo `.igz`**.
@@ -180,6 +248,15 @@ JSON/CSV e PDF, sempre gravados **na pasta do arquivo `.igz`**.
 | **Curva de transposição** | AF, AQ | DN 20, 25, 32 |
 | **Joelho com visita** | EG, PL | 100×50, 100×40, 150×100 |
 | Cruzeta | todos | DN 20–60 |
+
+**Caixas** (inseridas pelo eixo, ver 5.1):
+
+| Caixa | Bitolas | Cotas (mm) |
+|---|---|---|
+| Sifonada | 100×100×50 a 250×230×75 | tabela do fabricante |
+| Sifonada girafável | 100×140×50, 150×170×75 | F = fecho hídrico |
+| Gordura | 388×415×567 | H=567, C=96, B=217 |
+| Inspeção | 388×458×249 | H=249, DN=100 |
 
 Todas com **cotas de catálogo de fabricante** (Tigre/Amanco), não inventadas.
 

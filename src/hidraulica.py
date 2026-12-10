@@ -66,7 +66,7 @@ KEY = "hidraulica"
 #: Versão da extensão. Aparece no painel: se o número não bater com o do
 #: arquivo instalado, o IngeTrazo ainda está com a versão antiga carregada
 #: (extensão só é lida no startup).
-VERSAO = "3.5"
+VERSAO = "3.6"
 
 #: Tipos de REGISTRO (válvula) inline. O registro interrompe a tubulação:
 #: o trecho é partido no ponto e o tubo recua meia peça de cada lado.
@@ -4256,6 +4256,27 @@ PRECO_TUBO = {
     ("PL", 100): 62.00, ("PL", 150): 138.00,
 }
 
+#: Preço das CAIXAS (caixa, corpo, tampa), por código, em R$ a unidade.
+#:
+#: ATENÇÃO: são ESTIMATIVAS de mercado para o orçamento fechar — não há
+#: composição pública do SINAPI para estas bitolas. A origem fica marcada
+#: como «estimativa» no item, e o usuário deve sobrepor a cotação dele
+#: (a planilha de preços do HTML existe para isso).
+#: A tampa é vendida à parte na peça real: o preço aqui inclui o conjunto
+#: caixa + tampa/grelha, que é como o material aparece na obra.
+PRECO_CAIXA = {
+    "caixa-sifonada-100x100x50": (48.00, "estimativa"),
+    "caixa-sifonada-100x150x50": (62.00, "estimativa"),
+    "caixa-sifonada-150x150x50": (78.00, "estimativa"),
+    "caixa-sifonada-150x185x75": (98.00, "estimativa"),
+    "caixa-sifonada-250x172x50": (165.00, "estimativa"),
+    "caixa-sifonada-250x230x75": (198.00, "estimativa"),
+    "caixa-sifonada_giravel-100x140x50": (86.00, "estimativa"),
+    "caixa-sifonada_giravel-150x170x75": (138.00, "estimativa"),
+    "caixa-gordura-388x415x567": (420.00, "estimativa"),
+    "caixa-inspecao-388x458x249": (310.00, "estimativa"),
+}
+
 #: Barras comerciais de tubo (metros) e o seu peso/metro aproximado (kg/m).
 BARRA_LEN = 6.0
 PESO_TUBO_KGM = {20: 0.17, 25: 0.26, 32: 0.41, 40: 0.63,
@@ -4334,6 +4355,23 @@ def lista_de_materiais(scene, obra: str = "") -> dict:
                 kl = (cod, "luva", nome_l, int(r.get("dn") or 0), sis)
                 pecas[kl] = pecas.get(kl, 0) + 1
                 pr["pecas"][cod] = pr["pecas"].get(cod, 0) + 1
+        elif "caixa" in d:
+            # a CAIXA entra na lista como unidade, com a bitola e as cotas
+            cx = d["caixa"]
+            bit = str(cx.get("bitola") or "?")
+            tp = str(cx.get("tipo") or "sifonada")
+            nome = (CAIXAS.get(tp) or {}).get("nome", "Caixa")
+            cod = f"caixa-{tp}-{bit}"
+            # O DN da caixa é o da SAÍDA: não é uma conexão de linha, mas é
+            # o diâmetro que a liga ao resto da instalação — e é o que a
+            # tabela chama de DN1 (100 na gordura, 100 na inspeção).
+            dn_cx = int(float((cx.get("cotas") or {}).get("D2") or 0))
+            k = (cod, "caixa", nome, dn_cx, "EG")
+            pecas[k] = pecas.get(k, 0) + 1
+            r = (cx.get("ramais") or ["?"])[0]
+            pr = por_ramal.setdefault(r, {"sistema": "EG", "dn": dn_cx,
+                                          "tubo_m": 0.0, "pecas": {}})
+            pr["pecas"][cod] = pr["pecas"].get(cod, 0) + 1
         elif "transposicao" in d:
             # a curva de transposição entra na lista pelo mesmo caminho das
             # conexões: código do catálogo, quantidade e preço
@@ -4389,7 +4427,7 @@ def lista_de_materiais(scene, obra: str = "") -> dict:
     for (cod, tipo, nome, dn, sis), qtd in sorted(pecas.items()):
         itens.append({
             "categoria": tipo if tipo in ("registro", "luva",
-                                          "transposicao") else "peca",
+                                          "transposicao", "caixa") else "peca",
             "codigo": cod, "descricao": f"{nome} DN{dn}",
             "sistema": sis, "dn": dn, "unidade": "un",
             "quantidade": qtd,
@@ -4403,6 +4441,14 @@ def lista_de_materiais(scene, obra: str = "") -> dict:
             preco = PRECO_TUBO.get((i["sistema"], i["dn"]))
             i["preco_unitario"] = preco
             i["origem_preco"] = "SINAPI SP Out/2026" if preco else "NC"
+        elif i["categoria"] == "caixa":
+            # CAIXA: o preço sai de PRECO_CAIXA (por tipo e bitola). Não há
+            # composição pública para todas as bitolas — a que não tem fica
+            # como NC, que o HTML mostra como «SEM PREÇO».
+            preco, origem = PRECO_CAIXA.get(
+                i["codigo"], (None, "NC"))
+            i["preco_unitario"] = preco
+            i["origem_preco"] = origem
         else:
             i["preco_unitario"] = None
             i["origem_preco"] = "NC"
@@ -4528,7 +4574,8 @@ def _html_da_lista(dados: dict, totais: dict | None = None) -> str:
                 "EG": "Esgoto", "PL": "Água pluvial"}
     cat_nome = {"tubo": "Tubos", "peca": "Conexões",
                 "registro": "Registros", "luva": "Luvas",
-                "transposicao": "Curvas de transposição"}
+                "transposicao": "Curvas de transposição",
+                "caixa": "Caixas"}
     brl = lambda v: ("R$ " + f"{v:,.2f}".replace(",", "X")
                      .replace(".", ",").replace("X", "."))  # noqa: E731
 
@@ -4637,9 +4684,697 @@ def salvar_pdf_lista(viewport, caminho: str,
     return caminho
 
 
-#: CURVA DE TRANSPOSIÇÃO (o «pulo»): A = metade do comprimento total,
-#: B = comprimento da bolsa, D = diâmetro, R = raio do pulo e C = desnível.
-#: C não está na tabela do fabricante (depende do raio); vem de 2·R·0,55.
+# ---------------------------------------------------------------------------
+# CAIXAS (sifonada, de gordura, de passagem)
+# ---------------------------------------------------------------------------
+#
+# Por que a caixa NÃO é uma peça de eixo como o joelho: ela não nasce de um
+# ângulo do traçado. Nasce de um PONTO que o projetista marca em planta — o
+# círculo que ele desenha onde a caixa vai ficar. O tubo chega nela por
+# fora; a caixa é um objeto do documento, com a sua própria geometria e o
+# seu próprio registro no orçamento.
+#
+# Cotas do fabricante (Tigre, corpo de caixa sifonada), em mm:
+#   A  = altura do corpo            B  = altura das ENTRADAS (eixo)
+#   D1 = diâmetro do corpo          D2 = diâmetro da SAÍDA
+#   D3 = diâmetro das ENTRADAS
+# A bitola «LxPxA» é a medida EXTERNA em planta e a altura do corpo: é ela
+# que dá o diâmetro do círculo que o usuário desenha.
+#: Desnível PEDIDO da SAÍDA em relação às ENTRADAS (metros).
+#:
+#: O pedido foi 9 cm, mas há um limite físico: a boca da saída não pode sair
+#: abaixo do FUNDO do corpo, e o fundo está a cota B das entradas (56 mm na
+#: bitola menor). Então o desnível REAL é ``min(DESNIVEL_SAIDA, B − folga)``
+#: — 2 a 5 cm nas bitolas do catálogo. O 9 cm só apareceria numa caixa mais
+#: funda; fica registrado aqui para não se perder a intenção do projeto.
+DESNIVEL_SAIDA = 0.09
+
+#: Quantas ENTRADAS a caixa sifonada tem (a peça que atende à NBR 8160).
+ENTRADAS_CAIXA = 7
+
+CAIXAS = {
+    "sifonada": {
+        "nome": "Caixa sifonada",
+        "ifc": "IfcWasteTerminal",
+        "norma": "NBR 8160:1999",
+        #: A norma exige fecho hídrico > 50 mm. A cota F do fabricante é o
+        #: fecho; o catálogo traz F só para a girável 100x140x50 (50,5 mm).
+        "fecho_min_mm": 50.0,
+        "bitolas": {
+            # NESTA família de caixas a tabela do fabricante dá:
+            #   A = altura do corpo · B = cota das ENTRADAS acima do fundo
+            #   D1 = diâmetro do CORPO · D2 = diâmetro da SAÍDA
+            # A entrada é DN 40 em todas (é o diâmetro do ramal que chega).
+            "100x100x50": {"A": 100, "B": 56, "D1": 101.6,
+                           "D2": 50.7, "entrada": 40},
+            "100x150x50": {"A": 155, "B": 105, "D1": 101.6,
+                           "D2": 50.7, "entrada": 40},
+            "150x150x50": {"A": 155, "B": 105, "D1": 150,
+                           "D2": 50.7, "entrada": 40},
+            "150x185x75": {"A": 185, "B": 121, "D1": 150,
+                           "D2": 75.5, "entrada": 40},
+            "250x172x50": {"A": 172, "B": 111, "D1": 250,
+                           "D2": 50.7, "entrada": 40},
+            "250x230x75": {"A": 230, "B": 169, "D1": 250,
+                           "D2": 75.5, "entrada": 50.7},
+        },
+    },
+    # CAIXA SIFONADA GIRAFÁVEL — a tampa gira: o ralo pode ir para qualquer
+    # lado em planta, que é o que salva o caso em que o tubo de saída fica
+    # contra a parede. Cotas da tabela do fabricante (NBR 8160).
+    "sifonada_giravel": {
+        "nome": "Caixa sifonada girafável",
+        "ifc": "IfcWasteTerminal",
+        "norma": "NBR 8160:1999",
+        "fecho_min_mm": 50.0,
+        "giravel": True,
+        "bitolas": {
+            # NESTA família (girafável) a tabela do fabricante dá:
+            #   D  = diâmetro do corpo  ·  F = fecho hídrico
+            #   H  = altura total com a grelha
+            #   D1 = diâmetro das ENTRADAS  ·  D2 = diâmetro da SAÍDA
+            # (nas caixas comuns acima, o D1 é o CORPO — são tabelas
+            # diferentes do mesmo fabricante, não confundir.)
+            "100x140x50": {"A": 141.5, "B": 105.0, "corpo": 101.6,
+                           "entrada": 50.7, "D2": 40.0,
+                           "F": 50.5, "H": 141.5},
+            "150x170x75": {"A": 174.0, "B": 130.0, "corpo": 150.4,
+                           "entrada": 76.0, "D2": 40.0,
+                           "F": 65.6, "H": 174.0},
+        },
+    },
+    # CAIXA DE GORDURA — recebe o esgoto da cozinha e RETÉM a gordura
+    # dentro da caixa (o sifão) para que não siga pela tubulação. É a peça
+    # que atende a 1 cozinha residencial pela NBR 8160.
+    "gordura": {
+        "nome": "Caixa de gordura",
+        "ifc": "IfcWasteTerminal",
+        "norma": "NBR 8160:1999",
+        "fecho_min_mm": 50.0,
+        "tampa": "quadrada",       # leva a TAMPA 150x150 do desenho
+        "bitolas": {
+            # Cotas do fabricante, em mm — ATENÇÃO À ORIGEM DAS MEDIDAS:
+            #   A/E  = lado da tampa quadrada · D = corpo · H = altura
+            #   C    = cota das ENTRADAS medida DO TOPO (96 mm)
+            #   B    = cota da SAÍDA medida DO TOPO (217 mm)
+            # DN1 = saída (100) · DN2/DN3 = entradas (50 e 75).
+            #
+            # As duas cotas são do TOPO PARA BAIXO, não do fundo para cima.
+            # Lidas ao contrário, a saída ficava ACIMA das entradas — o
+            # oposto da peça: as 3 entradas estão no alto (92 mm do topo) e
+            # a saída desce 217 mm, para o esgoto cair por gravidade.
+            # A/E = lado da tampa (388 x 415) · D = corpo · H = ALTURA
+            # C   = cota das ENTRADAS medida DO TOPO (96 mm)
+            # B   = cota da SAIDA medida DO TOPO (217 mm)
+            # DN1 = saída (100) · DN2 = 50 · DN3 = 75
+            #
+            # As duas cotas são do TOPO para baixo. Lidas ao contrário, a
+            # saída ficava ACIMA das entradas — o oposto da peça: as 3
+            # entradas estão no alto (96 mm do topo) e a saída desce 217 mm.
+            "388x415x567": {"A": 567.0, "E": 415.0, "C": 96.0,
+                            "B": 217.0, "D": 300.0, "H": 567.0,
+                            "corpo": 340.0, "entrada": 75.0, "D2": 100.0,
+                            "F": 96.0, "topo": True, "lado_tampa": 388.0},
+        },
+    },
+    # CAIXA DE INSPEÇÃO / INTERLIGAÇÃO — caixa de passagem onde se
+    # inspecionam e se ligam trechos de esgoto. Não sifona: é passagem.
+    "inspecao": {
+        "nome": "Caixa de inspeção",
+        "ifc": "IfcWasteTerminal",
+        "norma": "NBR 8160:1999",
+        "tampa": "quadrada",       # leva a TAMPA 150x150
+        "bitolas": {
+            # A/C = lado externo (com a aba da tampa) · D = corpo
+            # H = ALTURA TOTAL da peça (249 mm — peça baixa)
+            # DN = diâmetro dos 4 dutos
+            #
+            # B = cota do EIXO DOS DUTOS acima do FUNDO. No desenho do
+            # fabricante os 4 dutos ficam perto da BASE, não no meio: a
+            # peça é rasa (249 mm) e a união dos ramais acontece no fundo,
+            # para o esgoto correr por gravidade. 120 mm deixa o duto de
+            # DN100 inteiro acima do fundo com folga.
+            "388x458x249": {"A": 249.0, "C": 458.0, "D": 300.0,
+                            "H": 249.0, "B": 75.0,
+                            "corpo": 300.0, "entrada": 100.0,
+                            "D2": 100.0, "entradas": 4,
+                            "lado_tampa": 388.0},
+        },
+    },
+}
+
+#: Diâmetro do círculo (mm) → bitola da caixa. O usuário desenha o círculo
+#: com o diâmetro externo em planta; é por ele que a bitola é escolhida.
+def _diametro_do_corpo(c: dict) -> float:
+    """O diâmetro EXTERNO do corpo, em mm, venha de que tabela vier.
+
+    As caixas comuns trazem o corpo em ``D1``; as girafáveis trazem o corpo
+    em ``corpo`` e usam ``D1`` para as entradas. Aqui os dois formatos viram
+    um só — é o valor que o círculo desenhado em planta representa.
+    """
+    if c.get("corpo"):
+        return float(c["corpo"])
+    return float(c.get("D1") or 0)
+
+
+def _diametro_entrada(c: dict) -> float:
+    """O diâmetro das ENTRADAS, em mm (DN do ramal que chega)."""
+    return float(c.get("entrada") or c.get("D3") or 40)
+
+
+def verifica_caixa(tipo: str, bitola: str) -> list:
+    """Avisos normativos da caixa. Lista vazia = tudo conforme.
+
+    A NBR 8160 exige **fecho hídrico maior que 5 cm** em caixa sifonada.
+    O fabricante destaca a mesma coisa na ficha («ATENDE! O fecho hídrico
+    é maior que 5 cm») — é a garantia de que o gás do coletor não volta.
+
+    Só avisamos sobre o que está documentado: as bitolas sem a cota F no
+    catálogo **não** são aprovadas nem reprovadas — ficam sem verificação.
+    """
+    tabela = (CAIXAS.get(tipo) or {})
+    c = (tabela.get("bitolas") or {}).get(bitola)
+    if not c:
+        return []
+    avisos = []
+    minimo = float(tabela.get("fecho_min_mm") or 50.0)
+    F = c.get("F")
+    if F is None:
+        avisos.append(
+            f"Fecho hídrico de {bitola} não consta do catálogo: confira na "
+            f"ficha do fabricante que passa de {minimo:.0f} mm (NBR 8160).")
+    elif float(F) <= minimo:
+        avisos.append(
+            f"Fecho hídrico {float(F):.1f} mm NÃO atende à NBR 8160 "
+            f"(exige mais de {minimo:.0f} mm).")
+    return avisos
+
+
+def _bitola_do_circulo(diametro_m: float, tipo: str = "sifonada") -> str | None:
+    """A bitola cujo D1 mais se aproxima do diâmetro do círculo desenhado."""
+    tabela = (CAIXAS.get(tipo) or {}).get("bitolas") or {}
+    if not tabela:
+        return None
+    d = float(diametro_m) * 1000.0
+    melhor = None
+    for bitola, c in tabela.items():
+        dif = abs(_diametro_do_corpo(c) - d)
+        if melhor is None or dif < melhor[0]:
+            melhor = (dif, bitola)
+    # 15 mm de tolerância: cobre o traço à mão e o arredondamento do círculo
+    return melhor[1] if melhor and melhor[0] <= 15.0 else None
+
+
+def gerar_caixa(tipo: str, bitola: str, centro, altura_eixo: float | None = None,
+                lados: int = 24):
+    """A malha da CAIXA: corpo cilíndrico, GRELHA quadrada e os bocais.
+
+    **7 ENTRADAS e 1 SAÍDA** (conforme a peça que atende à NBR 8160). As
+    entradas ficam na cota do eixo (``C.z``); a SAÍDA fica ABAIXO delas —
+    é o declive que a caixa impõe ao ramal que sai. O desnível é de
+    aproximadamente 9 cm (o fabricante não publica a cota; 90 mm é o que
+    cabe entre a cota das entradas e o fundo do corpo).
+
+    Os bocais têm diâmetro LIGEIRAMENTE MAIOR que o tubo, para ler como a
+    bolsa que abraça a tubulação que chega (é a mesma folga do soquete das
+    conexões).
+
+    É um INDICATIVO, não o molde de fábrica: o que importa para o projeto é
+    o volume que a caixa ocupa e onde a tubulação entra e sai.
+
+    ``c["corpo"]`` é o diâmetro EXTERNO do corpo (é ele que o círculo
+    desenhado em planta representa). Nas bitolas em que não consta, vale o
+    maior entre as entradas e a saída.
+    """
+    from core.mesh import Mesh
+
+    m = Mesh()
+    C = centro if isinstance(centro, QVector3D) else QVector3D(*centro)
+    tab = (CAIXAS.get(tipo) or {}).get("bitolas") or {}
+    c = tab.get(bitola)
+    if not c:
+        return m
+    # As cotas do fabricante: D1 = ENTRADAS, D2 = SAIDA, e o corpo externo
+    # vem em "corpo" (nas bitolas novas) ou é o D1 antigo.
+    d_ent = _diametro_entrada(c) / 1000.0
+    d_sai = float(c["D2"]) / 1000.0
+    d_corpo = _diametro_do_corpo(c) / 1000.0
+    B = float(c["B"]) / 1000.0            # cota das entradas (acima do fundo)
+    # ALTURA DO CORPO. A tabela da caixa de inspeção/gordura dá a ALTURA
+    # TOTAL em ``H`` (249 mm na de inspeção — peça rasa); a de sifonada dá
+    # em ``A``. Sem isto a inspeção saía com 388 mm de altura, três vezes
+    # o que ela mede.
+    A = float(c.get("H") or c["A"]) / 1000.0
+    esp = max(0.003, d_corpo * 0.02)
+    # Folga da bolsa: o bocal é MAIOR que o tubo, como o soquete das
+    # conexões. É o que faz o bocal «abraçar» a tubulação: com 12% de
+    # folga, um tubo de 75 entra num bocal de 84, e o de 100 num de 112.
+    folga = FOLGA_BOCAL
+
+    # Corpo: cilindro oco com fundo e boca. O centro recebido é o ponto do
+    # EIXO — o das ENTRADAS: é onde a tubulação chega, e é o que o clique
+    # no ramal dá.
+    #
+    # ATENÇÃO à diferença entre as duas famílias de tabela:
+    #   sifonada / inspeção → ``B`` = altura do eixo acima do FUNDO
+    #   gordura             → ``C``/``B`` = cotas DO TOPO para baixo, e o
+    #                         ``B`` é a da SAÍDA, não a das entradas.
+    # Usar ``B`` como altura do eixo na gordura punha a caixa 217 mm acima
+    # do tubo (o eixo ficava a 96 mm do topo, não a 217).
+    raio = d_corpo / 2.0
+    if c.get("topo"):
+        # eixo das ENTRADAS fica C acima... não: C abaixo do TOPO.
+        z1 = C.z() + (float(c["C"]) / 1000.0)   # topo
+        z0 = z1 - A                             # fundo
+    else:
+        z0 = C.z() - B                          # fundo
+        z1 = z0 + A                             # topo
+    corpo = _cilindro_fechado(C.x(), C.y(), z0, z1, raio, esp, lados)
+    for f in corpo:
+        m.add_face(list(reversed(f)))
+    # GRELHA quadrada, 1,5 mm acima da boca (encostada, as tampas
+    # coincidiam e o Inspetor acusava arestas sobrepostas).
+    zt = z1 + 0.0015
+    for f in _grelha_quadrada(C, raio, zt, esp):
+        m.add_face(list(reversed(f)))
+
+    def _bocal(ang, raio_tubo, z, comp_fator=0.42):
+        """Um bocal que sai da parede e «abraça» o tubo.
+
+        ``comp_fator`` curto de propósito: com 8 bocais em volta, um pescoço
+        comprido faz a caixa parecer um polvo e cobre a grelha na vista de
+        cima. O bocal precisa de aparecer — não de dominar a peça.
+        """
+        d = QVector3D(math.cos(ang), math.sin(ang), 0)
+        p0 = QVector3D(C.x(), C.y(), z) + d * (raio * 0.80)
+        p1 = p0 + d * (raio_tubo * comp_fator * 2.0)
+        bocal = _casca_oca(p0, p1, (raio_tubo / 2.0) * folga, esp, lados)
+        if bocal:
+            for f in bocal:
+                m.add_face(list(reversed(f)))
+
+    # BOCAIS. A caixa SIFONADA tem 8 a 45° (7 entradas + a saída no ângulo
+    # que sobra, abaixo das outras). A de INSPEÇÃO tem 4 a 90° e a de
+    # GORDURA tem 3 — a norma/fabricante diz quantas cada uma tem.
+    n_entradas = int(c.get("entradas") or 0)
+    if tipo == "sifonada" or tipo == "sifonada_giravel":
+        angulos = [math.radians(i * 45.0) for i in range(8)]
+        ang_saida = angulos[4]                # 180°: a saída no lado -X
+        for ang in angulos:
+            if ang != ang_saida:
+                _bocal(ang, d_ent, C.z())
+        # SAIDA abaixo das entradas — o declive que a caixa impõe ao ramal.
+        z_saida = C.z() - min(DESNIVEL_SAIDA,
+                              max(0.0, B - d_sai / 2.0 - esp))
+        _bocal(ang_saida, d_sai, z_saida, comp_fator=0.75)
+    elif c.get("topo"):
+        # CAIXA DE GORDURA: as cotas C (entradas) e B (saída) do fabricante
+        # são medidas DO TOPO para baixo. É o que dá o desnível correto:
+        # as três entradas ficam no alto (96 mm do topo) e a saída desce
+        # 217 mm, para o esgoto cair por gravidade.
+        z_ent = z1 - (float(c["C"]) / 1000.0)
+        z_sai = z1 - (float(c["B"]) / 1000.0)
+        # 3 ENTRADAS a 90° (duas de 75 e uma de 50 — a tabela dá DN2=50 e
+        # DN3=75; desenhamos a de 50 numa das laterais, e a SAÍDA no
+        # ângulo oposto ao 90°.
+        ang_saida = math.pi                   # 180° (lado -X)
+        # 4 BOCAIS a 90°: 3 ENTRADAS (uma de DN50 no 0° e DUAS de DN75 em
+        # 90° e 270°) e a SAÍDA de DN100 no 180°. Antes o laço era de 3 e
+        # a saída caía DENTRO dele — sobravam só duas entradas.
+        ang_saida = math.pi                   # 180° (lado -X)
+        _bocal(math.radians(90.0), d_ent, z_ent)     # 90°  → DN75
+        _bocal(math.radians(270.0), d_ent, z_ent)    # 270° → DN75
+        _bocal(0.0, 50.0 / 1000.0, z_ent)            # 0°   → DN50
+        _bocal(ang_saida, d_sai, z_sai, comp_fator=0.6)
+    else:
+        # caixas de PASSAGEM (inspeção): bocais radiais, a 90°, todos na
+        # mesma cota; a saída é um deles, com o diâmetro maior.
+        n = n_entradas or 3
+        ang_saida = math.pi                   # 180° (mesma convenção)
+        for i in range(n):
+            ang = math.radians(90.0 * i)
+            if abs(ang - ang_saida) < 1e-6:
+                _bocal(ang, d_sai, C.z(), comp_fator=0.6)
+            else:
+                _bocal(ang, d_ent, C.z())
+    _suavizar_tudo(m)
+    return m
+
+
+def _grelha_quadrada(C: QVector3D, raio: float, z: float, esp: float,
+                     n_fendas: int = 5) -> list:
+    """A GRELHA da tampa: um prato quadrado raso sobre o corpo.
+
+    Quadrada porque é assim que a peça é — é o que a distingue do tubo na
+    vista de planta. O lado é o diâmetro do corpo: mais largo que isso ela
+    cobre os bocais na vista de cima, e a peça deixa de ler como caixa com
+    entradas.
+    """
+    lado = raio * 2.0
+    meia = lado / 2.0
+    z1 = z + max(0.004, raio * 0.10)   # altura do prato
+    return _prisma_fechado(C.x(), C.y(), z, z1, meia, esp)
+
+
+def _prisma_fechado(cx, cy, z0, z1, meia, esp):
+    """Prisma quadrado fechado (o prato da grelha).
+
+    Montado face a face como a ``_casca_oca`` monta o cilindro: topo e
+    fundo no sentido de FORA, laterais acompanhando o giro. A ordem foi
+    acertada contra o Inspetor de Sólidos (6 faces «reversed» = ordem
+    errada; o volume fica indefinido).
+    """
+    x0, x1 = cx - meia, cx + meia
+    y0, y1 = cy - meia, cy + meia
+    a = [QVector3D(x0, y0, z0), QVector3D(x1, y0, z0),
+         QVector3D(x1, y1, z0), QVector3D(x0, y1, z0)]
+    b = [QVector3D(x0, y0, z1), QVector3D(x1, y0, z1),
+         QVector3D(x1, y1, z1), QVector3D(x0, y1, z1)]
+    faces = [list(reversed(b)), list(a)]          # topo (para cima), fundo
+    for i in range(4):
+        j = (i + 1) % 4
+        faces.append([a[j], a[i], b[i], b[j]])    # laterais
+    return faces
+
+
+def _cilindro_fechado(cx, cy, z0, z1, raio, esp, lados):
+    """Cilindro fechado (fundo + parede + boca) para o corpo da caixa."""
+    a = QVector3D(cx, cy, z0)
+    b = QVector3D(cx, cy, z1)
+    return _casca_oca(a, b, raio, esp, lados) or []
+
+
+#: Nome da CAMADA de cada tipo de caixa. Camada própria por tipo é o que
+#: permite ligar/desligar só as sifonadas (ou só as de gordura) numa
+#: prancha de detalhamento, sem esconder o resto do esgoto.
+CAMADA_CAIXA = {
+    "sifonada": "Esgoto · Caixas sifonadas",
+    "sifonada_giravel": "Esgoto · Caixas sifonadas",
+    "gordura": "Esgoto · Caixas de gordura",
+    "inspecao": "Esgoto · Caixas de inspeção",
+}
+
+#: Folga do BOCAL das caixas: o diâmetro do bocal em relação ao tubo.
+#: 1,12 = o bocal é 12% maior, para «abraçar» a tubulação que chega (é a
+#: mesma ideia do soquete das conexões).
+FOLGA_BOCAL = 1.12
+
+#: Altura da TAMPA (ou do RALO) acima do topo da caixa, em metros.
+#: 2,2 cm: com 7 mm a tampa ficava escondida dentro do topo da caixa e não
+#: aparecia na viewport. O desenho do usuário mostra a tampa em duas partes
+#: (prato + aba), então ela precisa de folga para ser vista.
+ALTURA_TAMPA = 0.022
+
+
+def _ponto_no_eixo(scene, ponto, tol: float = 0.40):
+    """O eixo (trecho de ramal) mais perto do ponto, até ``tol`` metros.
+
+    A caixa senta na COTA DO EIXO, não na cota do cursor: o projetista
+    desenha os eixos abaixo do piso, e a caixa tem de ficar exatamente
+    onde a tubulação chega. Devolve ``(projeção, trecho, grupo)`` ou None.
+    """
+    import math
+
+    melhor = None
+    try:
+        grupos = list(scene.groups)
+    except Exception:  # noqa: BLE001
+        return None
+    for g in grupos:
+        e = getattr(g, "ext", None)
+        if not (isinstance(e, dict) and isinstance(e.get(KEY), dict)):
+            continue
+        d = e[KEY]
+        if "peca" in d or "registro" in d or "luva" in d or "caixa" in d:
+            continue
+        for t in trechos_do_ramal(d):
+            a, b = t["a"], t["b"]
+            v = [b[i] - a[i] for i in range(3)]
+            L2 = sum(x * x for x in v)
+            if L2 < 1e-12:
+                continue
+            w = [ponto[i] - a[i] for i in range(3)]
+            s = max(0.0, min(1.0, sum(w[i] * v[i] for i in range(3)) / L2))
+            proj = tuple(a[i] + v[i] * s for i in range(3))
+            dist = math.dist(tuple(ponto), proj)
+            if dist < tol and (melhor is None or dist < melhor[0]):
+                melhor = (dist, proj, t, g)
+    if melhor is None:
+        return None
+    return melhor[1], melhor[2], melhor[3]
+
+
+def _garantir_camada_caixa(scene, tipo: str) -> str | None:
+    """A camada do tipo de caixa (cria se não existir)."""
+    nome = CAMADA_CAIXA.get(tipo)
+    if not nome:
+        return _garantir_camada(scene, "EG")
+    try:
+        existentes = {ly.name for ly in scene.layers}
+    except Exception:  # noqa: BLE001
+        return None
+    if nome in existentes:
+        return nome
+    try:
+        from core.layers import Layer
+        scene.layers.append(Layer(nome))
+        return nome
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _tampa_do_desenho(scene, tipo: str, lado_mm: float):
+    """A TAMPA ou o RALO que o usuário desenhou, na medida certa.
+
+    O desenho dele tem quatro componentes soltos: «Tampa 100x100»,
+    «Tampa 150x150», «Ralo100x100» e «Ralo150x150». Em vez de eu redesenhar
+    a tampa (e ficar diferente da que ele fez), a extensão USA aquela
+    geometria: procura o componente cujo lado bate com o corpo da caixa e
+    devolve uma malha nova, posicionada sobre a caixa.
+
+    Caixa **sifonada** leva **RALO**; **gordura** e **inspeção** levam
+    **TAMPA** — é o que a peça real mostra.
+    """
+    quer_ralo = tipo.startswith("sifonada")
+    prefixo = "Ralo" if quer_ralo else "Tampa"
+    # O ALVO é o corpo REAL da caixa (101,6 / 150,4 / 300 / 340), não uma
+    # lista fixa de 102/155: com a lista fixa, a caixa de gordura (corpo
+    # 300) pegava a Tampa 150x150 — a mais próxima de 155.
+    # A caixa de gordura tem corpo 340 e a tampa dela cobre 388 (o lado
+    # EXTERNO da tabela), que não existe desenhado: a Tampa 300x300 é a
+    # que foi desenhada e é ela que serve.
+    alvo = float(lado_mm)
+
+    melhor = None
+    for g in getattr(scene, "groups", None) or []:
+        n = (getattr(g, "name", "") or "").strip()
+        if not n.startswith(prefixo):
+            continue
+        m = getattr(g, "mesh", None)
+        vs = list(getattr(m, "vertices", None) or [])
+        if not vs:
+            continue
+        xs = [v.position.x() for v in vs]
+        lado = (max(xs) - min(xs)) * 1000.0
+        # a tampa tem de CABER: um pouco maior que o corpo é aceitável
+        # (cobre); muito menor, não. O critério é a MENOR sobra de material.
+        dif = abs(lado - alvo)
+        if melhor is None or dif < melhor[0]:
+            melhor = (dif, g, lado)
+    if melhor is None or melhor[0] > 55.0:
+        return None
+    return melhor[1]
+
+
+def _acoplar_tampa(scene, grupo, tipo: str, bitola: str, C, c) -> None:
+    """Põe a tampa/ralo sobre a caixa, 7 mm acima, DENTRO do mesmo grupo."""
+    from core.group import Group
+
+    lado = _diametro_do_corpo(c)
+    fonte = _tampa_do_desenho(scene, tipo, lado)
+    if fonte is None:
+        return                      # o usuário não desenhou a tampa: sem ela
+    # A altura do topo da caixa, CALCULADA COMO NO gerar_caixa:
+    #   sifonada/inspeção: fundo = centro − B; topo = fundo + A
+    #   gordura (topo=True): o centro é o eixo das ENTRADAS, a C abaixo do
+    #   topo → topo = centro + C.
+    B = float(c["B"]) / 1000.0
+    A = float(c.get("H") or c["A"]) / 1000.0
+    if c.get("topo"):
+        z_topo = C.z() + (float(c["C"]) / 1000.0) + ALTURA_TAMPA
+    else:
+        z_topo = (C.z() - B) + A + ALTURA_TAMPA
+    # nova malha, deslocada para cima da caixa. `Mesh` não tem add_vertex:
+    # a cópia é feita FACE A FACE, com QVector3D novos (o add_face cria os
+    # vértices e solda os coincidentes).
+    from core.mesh import Mesh
+    novo = Mesh()
+    vs = list(fonte.mesh.vertices)
+    if not vs:
+        return
+    xs = [v.position.x() for v in vs]
+    ys = [v.position.y() for v in vs]
+    zs = [v.position.z() for v in vs]
+    cx = (max(xs) + min(xs)) / 2.0
+    cy = (max(ys) + min(ys)) / 2.0
+    z0 = min(zs)
+    # ESCALONAMENTO a partir do CENTRO: a tampa desenhada pode estar numa
+    # medida e a caixa noutra. Em vez de arrastar a peça do usuário para um
+    # lugar errado, amplia-se proporcionalmente (a partir do centro da
+    # tampa) até cobrir o lado oficial da tabela — o lado EXTERNO da
+    # tampa, que é ``lado_tampa``/``E`` e não o diâmetro do corpo.
+    lado_oficial = float(c.get("lado_tampa") or c.get("E") or lado)
+    lado_peca = max(max(xs) - min(xs), max(ys) - min(ys)) * 1000.0
+    escala = (lado_oficial / lado_peca) if lado_peca > 1e-9 else 1.0
+    # não distorce além de 1,5×: acima disso é a peça errada, não a escala
+    escala = max(1.0, min(escala, 1.5))
+    dx, dy, dz = C.x() - cx, C.y() - cy, z_topo - z0
+    # A Face não é iterável: os pontos dela vêm em ``face.vertices``
+    # (QVector3D) — ``face.loop`` traz Vertex, que não serve ao add_face.
+    for f in fonte.mesh.faces:
+        try:
+            loop = [QVector3D(cx + (p.x() - cx) * escala + dx,
+                              cy + (p.y() - cy) * escala + dy,
+                              p.z() + dz)
+                    for p in f.vertices]
+        except Exception:  # noqa: BLE001
+            continue
+        if len(loop) >= 3:
+            novo.add_face(loop)
+    if not novo.faces:
+        return
+    nome = ("Ralo" if tipo.startswith("sifonada") else "Tampa") + \
+        f" {bitola}"
+    t = Group(novo, name=nome)
+    # a tampa é BRANCA (como a do desenho), mesmo dentro do grupo do esgoto
+    try:
+        t.material = {"color": (1.0, 1.0, 1.0), "opacity": 1.0}
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        t.layer = getattr(grupo, "layer", None)
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        grupo.children.append(t)
+    except Exception:  # noqa: BLE001
+        scene.groups.append(t)
+
+
+def inserir_caixa(viewport, tipo: str, bitola: str, centro, ramais=None):
+    """Insere uma CAIXA no documento, centrada em ``centro``. 1 undo step.
+
+    A caixa fica como grupo próprio (filho do ramal que a contém, quando há
+    um), com ``ext.hidraulica.caixa`` guardando tipo, bitola e cotas — é
+    desse dado que saem o orçamento e a planta.
+    """
+    from core.group import Group
+    from core.history import SnapshotImport
+
+    c = ((CAIXAS.get(tipo) or {}).get("bitolas") or {}).get(bitola)
+    if not c:
+        return None
+    C = centro if isinstance(centro, QVector3D) else QVector3D(*centro)
+    novo: dict = {}
+
+    def mutate(sc):
+        mesh = gerar_caixa(tipo, bitola, C)
+        if not mesh.faces:
+            return
+        nome = f"{CAIXAS[tipo]['nome']} {bitola}"
+        g = Group(mesh, name=nome)
+        g.ext = {KEY: {"caixa": {
+            "tipo": tipo, "bitola": bitola,
+            "centro": [C.x(), C.y(), C.z()],
+            "cotas": dict(c), "ramais": list(ramais or []),
+            "norma": CAIXAS[tipo]["norma"], "versao": 1}}}
+        # A COR dos elementos de esgoto é a MESMA da tubulação: na hora de
+        # detalhar, a peça tem de ler como parte do sistema, não como peça
+        # de outro material. O tipo de caixa fica nos dados e na camada.
+        try:
+            sis = "EG"
+            for gg in sc.groups:
+                ee = getattr(gg, "ext", None)
+                if (isinstance(ee, dict) and isinstance(ee.get(KEY), dict)
+                        and (ee[KEY].get("ramal") or "") in (ramais or [])):
+                    sis = ee[KEY].get("sistema") or "EG"
+                    break
+            g.material = {"color": _cor(sis)[:3], "opacity": 1.0}
+        except Exception:  # noqa: BLE001
+            pass
+        # CAMADA própria por tipo de caixa: é o que permite ligar/desligar
+        # só as caixas sifonadas numa prancha, ou só as de gordura.
+        try:
+            g.layer = _garantir_camada_caixa(sc, tipo)
+        except Exception:  # noqa: BLE001
+            pass
+        try:
+            g.ifc = {"class": CAIXAS[tipo]["ifc"], "name": nome}
+        except Exception:  # noqa: BLE001
+            pass
+        sc.groups.append(g)
+        novo["g"] = g
+        # TAMPA ou GRELHA sobre a caixa, no MESMO grupo (7 mm acima).
+        _acoplar_tampa(sc, g, tipo, bitola, C, c)
+
+    vp = viewport
+    vp.history.execute(SnapshotImport(mutate))
+    notify = getattr(vp, "notify_scene_changed", None)
+    if callable(notify):
+        notify()
+    vp.update()
+    return novo.get("g")
+
+
+def circulos_do_documento(scene) -> list:
+    """Os CÍRCULOS (e polígonos fechados) desenhados no documento.
+
+    O IngeTrazo marca a curva em ``edge.curve`` e diz em ``edge.polygon`` se
+    é polígono ou círculo. Aqui cada curva fechada vira
+    ``{"centro", "raio", "curvo", "arestas"}`` — é o marcador que o
+    projetista desenha em planta para dizer «vai uma caixa aqui».
+    """
+    import math
+
+    saida = []
+    try:
+        arestas = list(scene.loose_mesh.edges)
+    except Exception:  # noqa: BLE001
+        return saida
+    por_curva: dict = {}
+    for e in arestas:
+        cid = getattr(e, "curve", None)
+        if cid is None:
+            continue
+        por_curva.setdefault(cid, []).append(e)
+    for cid, lista in por_curva.items():
+        pts = []
+        for e in lista:
+            for v in (getattr(e, "a", None), getattr(e, "b", None)):
+                if v is not None:
+                    pts.append((v.x(), v.y(), v.z()))
+        if len(pts) < 6:
+            continue
+        # centro = média; raio = média das distâncias. Se todas as arestas
+        # têm as duas pontas ligadas a duas outras, é fechado.
+        grau: dict = {}
+        for e in lista:
+            for v in (e.a, e.b):
+                k = (round(v.x(), 5), round(v.y(), 5), round(v.z(), 5))
+                grau[k] = grau.get(k, 0) + 1
+        fechado = all(g >= 2 for g in grau.values())
+        if not fechado:
+            continue
+        n = float(len(pts))
+        cx = sum(p[0] for p in pts) / n
+        cy = sum(p[1] for p in pts) / n
+        cz = sum(p[2] for p in pts) / n
+        rs = [math.dist(p, (cx, cy, cz)) for p in pts]
+        r = sum(rs) / n
+        saida.append({"curve": cid, "centro": (cx, cy, cz), "raio": r,
+                      "curvo": not bool(getattr(lista[0], "polygon", False)),
+                      "arestas": lista})
+    return saida
 TRANSPOSICAO = {
     "20": {"A": 68, "B": 23, "D": 20, "R": 13, "h": 14.3},
     "25": {"A": 85, "B": 28.4, "D": 25, "R": 16.5, "h": 18.2},
@@ -5619,6 +6354,35 @@ class HidraulicaPanel(QWidget):
             "Gira o plano do «pulo» em passos de 90°, como a manopla do "
             "registro. 0° sobe em Z.")
         lay_p.addWidget(self.cmb_transp_lado)
+
+        # ===== CAIXAS =====
+        lay_p.addWidget(QLabel("Caixa"))
+        self.cmb_caixa_tipo = QComboBox()
+        for k, v in CAIXAS.items():
+            # A girafável NÃO aparece na lista: ela não é um tipo à parte
+            # para o usuário escolher — é a própria caixa sifonada que ele
+            # insere (o «girafável» é característica do modelo, não uma
+            # opção a mais na tela).
+            if k == "sifonada_giravel":
+                continue
+            self.cmb_caixa_tipo.addItem(v["nome"], k)
+        self.cmb_caixa_tipo.currentIndexChanged.connect(
+            self._trocar_tipo_caixa)
+        lay_p.addWidget(self.cmb_caixa_tipo)
+
+        self.cmb_caixa_bitola = QComboBox()
+        self.cmb_caixa_bitola.setToolTip(
+            "Bitola da caixa. Se você desenhar um CÍRCULO no local, a bitola "
+            "sai do diâmetro dele — não precisa escolher aqui.")
+        lay_p.addWidget(self.cmb_caixa_bitola)
+        self._trocar_tipo_caixa()
+
+        self.bt_caixa = QPushButton("Inserir caixa (clique no ponto)")
+        self.bt_caixa.setToolTip(
+            "Clique no ponto da caixa, ou sobre um círculo desenhado: o "
+            "diâmetro do círculo vira a bitola da caixa.")
+        self.bt_caixa.clicked.connect(lambda: self._inserir_caixa())
+        lay_p.addWidget(self.bt_caixa)
         lay.addWidget(secao_p)
 
         # ===== 4 · LISTAS E ORÇAMENTO =====
@@ -5719,6 +6483,34 @@ class HidraulicaPanel(QWidget):
         """Ativa a ferramenta: o próximo clique no eixo insere o registro."""
         try:
             self.app.viewport.set_active_tool(InserirRegistroTool())
+        except Exception as exc:  # noqa: BLE001
+            self.mostrar_dica(f"Não consegui ativar a ferramenta: {exc}")
+
+    def _trocar_tipo_caixa(self) -> None:
+        """Recarrega a lista de BITOLAS do tipo de caixa escolhido.
+
+        Cada tipo tem a sua tabela (a sifonada trabalha com 100/150/250, a
+        de gordura com 388x415x567, a de inspeção com 388x458x249). Sem
+        isto, escolher gordura mantinha a lista da sifonada e a inserção
+        falhava em silêncio — a bitola escolhida não existia no tipo.
+        """
+        tipo = self.cmb_caixa_tipo.currentData()
+        self.cmb_caixa_bitola.blockSignals(True)
+        self.cmb_caixa_bitola.clear()
+        tabela = (CAIXAS.get(tipo) or {}).get("bitolas") or {}
+        for bit, c in tabela.items():
+            corpo = _diametro_do_corpo(c)
+            self.cmb_caixa_bitola.addItem(
+                f"{bit} mm (corpo Ø{corpo:.0f})", bit)
+        self.cmb_caixa_bitola.blockSignals(False)
+
+    def _inserir_caixa(self) -> None:
+        """Ativa a ferramenta: o próximo clique no local insere a caixa."""
+        try:
+            self.app.viewport.set_active_tool(InserirCaixaTool())
+            self.mostrar_dica(
+                "Clique no ponto da caixa. Se houver um círculo desenhado "
+                "ali, a bitola sai do diâmetro dele.")
         except Exception as exc:  # noqa: BLE001
             self.mostrar_dica(f"Não consegui ativar a ferramenta: {exc}")
 
@@ -6213,6 +7005,81 @@ class InserirRegistroTool(Tool):
         painel = _painel_atual()
         if painel is not None:
             painel.refresh()
+
+
+class InserirCaixaTool(Tool):
+    """Clique no ponto da caixa (ou num CÍRCULO desenhado) para inserir."""
+
+    name = "Inserir caixa"
+    description = "Clique no ponto da caixa, ou sobre um círculo desenhado."
+    uses_snap = True
+
+    def on_activate(self, viewport):
+        viewport.flash_status(
+            "Clique no ponto da caixa. Se houver um CÍRCULO ali, a bitola "
+            "sai do diâmetro dele.", 4000)
+
+    def on_deactivate(self, viewport):
+        _Estado.caixa_hover = None
+
+    def on_hover(self, ctx: ToolContext) -> None:
+        p = ctx.world
+        _Estado.caixa_hover = (p.x(), p.y(), p.z())
+
+    def on_click(self, ctx: ToolContext) -> None:
+        import math
+
+        vp = ctx.viewport
+        p = ctx.world
+        ponto = (p.x(), p.y(), p.z())
+        painel = _painel_atual()
+        tipo = "sifonada"
+        bitola = None
+        if painel is not None:
+            tipo = painel.cmb_caixa_tipo.currentData() or "sifonada"
+            bitola = painel.cmb_caixa_bitola.currentData()
+        # Se o clique caiu DENTRO de um círculo desenhado, a bitola sai do
+        # diâmetro dele — é o «indicativo» que o projetista deixou em planta.
+        for circ in circulos_do_documento(vp.scene):
+            cx, cy, cz = circ["centro"]
+            # distância horizontal ao centro (a caixa é vista em planta)
+            d = math.hypot(ponto[0] - cx, ponto[1] - cy)
+            if d <= circ["raio"] * 1.15:
+                b = _bitola_do_circulo(circ["raio"] * 2.0, tipo)
+                if b:
+                    bitola = b
+                    ponto = (cx, cy, ponto[2] if abs(cz) < 1e-9 else cz)
+                break
+        if not bitola:
+            # A mensagem diz QUAL tipo e QUAIS bitolas existem: antes a
+            # inserção simplesmente não acontecia (a bitola do tipo anterior
+            # ficava selecionada, não existia no novo tipo, e nada avisava).
+            tabela = (CAIXAS.get(tipo) or {}).get("bitolas") or {}
+            opcoes = ", ".join(tabela) if tabela else "nenhuma"
+            _flash(vp, f"Bitola não escolhida para "
+                       f"«{(CAIXAS.get(tipo) or {}).get('nome', tipo)}». "
+                       f"Bitolas: {opcoes}. Selecione no painel.")
+            return
+        # O PONTO VEM DO EIXO, NÃO DO CURSOR. O projetista desenha os eixos
+        # abaixo do piso; a caixa tem de sentar exatamente na cota em que a
+        # tubulação chega. Usa o eixo do ramal mais perto do clique (até
+        # 40 cm); o clique só escolhe ONDE ao longo dele.
+        achado = _ponto_no_eixo(vp.scene, ponto, tol=0.40)
+        acomodado = False
+        if achado is not None:
+            q, _t, _g = achado
+            # a caixa senta na cota do eixo, na vertical do clique
+            ponto = (ponto[0], ponto[1], q[2])
+            acomodado = True
+        g = inserir_caixa(vp, tipo, bitola, ponto)
+        if g is None:
+            _flash(vp, f"Não consegui inserir «{tipo} {bitola}»: essa bitola "
+                       f"não está no catálogo desse tipo.")
+            return
+        if g is not None:
+            _flash(vp, f"{g.name} inserida.")
+            if painel is not None:
+                painel.refresh()
 
 
 class InserirTransposicaoTool(Tool):

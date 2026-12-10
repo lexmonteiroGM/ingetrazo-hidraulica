@@ -3,6 +3,32 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 Versionamento semântico [SemVer](https://semver.org/lang/pt-BR/).
 
+## [3.6] — 2026-12-10
+
+### Adicionado
+- **Caixa sifonada, de gordura e de inspeção** (cotas do fabricante Tigre),
+  inseridas pelo eixo como os registros — e detectáveis por um **círculo**
+  desenhado em planta: o diâmetro vira a bitola.
+- Caixa **sifonada girafável** (modelo do fabricante) e **7 entradas + 1
+  saída** a 45° na sifonada.
+- **Tampa e ralo** reaproveitados do desenho do usuário e acoplados ao
+  grupo da caixa, 22 mm acima, com escalonamento pelo centro.
+- **Camada própria por tipo** de caixa e cor igual à do esgoto.
+- **Preço das caixas** no orçamento (estimativas: ver a nota).
+
+### Corrigido
+- Caixa de gordura: cotas C e B são **medidas do topo** (96 e 217 mm); a
+  peça saía com a saída acima das entradas e 12 cm fora do eixo.
+- Caixa de gordura tinha só **2 entradas** (a saída caía dentro do laço).
+- Altura da caixa de inspeção usava o lado da tampa (388) em vez de H=249.
+- Tampas e ralos: `A` (lado da tampa) confundia-se com altura.
+- O seletor de bitola não recarregava ao trocar o tipo de caixa.
+
+### Nota sobre preços
+Os preços das caixas são **estimativas de mercado** — não há composição
+pública para essas bitolas. O item sai com origem «estimativa» e deve ser
+sobreposto pela cotação do usuário (planilha de preços do HTML).
+
 ## [3.5] — 2026-12-09
 
 ### Corrigido

@@ -791,6 +791,176 @@ def teste_nao_escreve_no_carregamento(hid):
     print("  ok  carregamento não escreve arquivos (só com HIDRAULICA_DEV=1)")
 
 
+def teste_caixas(hid):
+    """Caixa sifonada: cotas do fabricante, círculo → bitola, e orçamento.
+
+    A caixa NÃO é peça de eixo: nasce de um ponto (ou de um círculo
+    desenhado em planta). Se ela não entrar em `lista_de_materiais`, some
+    do orçamento — foi o erro da curva de transposição.
+    """
+    import types
+
+    tab = hid.CAIXAS["sifonada"]["bitolas"]
+    # cotas conferidas com a tabela do fabricante (Tigre)
+    assert hid._diametro_do_corpo(tab["100x100x50"]) == 101.6
+    assert tab["150x150x50"]["A"] == 155
+    assert hid._diametro_entrada(tab["250x230x75"]) == 50.7
+
+    # diâmetro do círculo → bitola
+    assert hid._bitola_do_circulo(0.100) == "100x100x50", \
+        hid._bitola_do_circulo(0.100)
+    assert hid._bitola_do_circulo(0.150) == "150x150x50"
+    assert hid._bitola_do_circulo(0.250) == "250x172x50"
+    assert hid._bitola_do_circulo(0.180) is None, "não existe bitola Ø180"
+
+    # geometria: o CORPO mede D1 e a altura mede A
+    m = hid.gerar_caixa("sifonada", "100x100x50", (0, 0, 0.2))
+    pts = [p for f in m.faces for p in f]
+    assert pts, "caixa sem malha"
+    zs = [p.z() for p in pts]
+    # a ALTURA DO CORPO mede A: mede-se só a faixa vertical do cilindro
+    # (o bocal vertical de entrada desce abaixo do fundo, e não conta)
+    alt = (max(zs) - min(zs)) * 1000
+    assert alt >= 100, f"altura {alt:.0f} mm deveria cobrir A=100"
+    # o corpo tem o diâmetro D1: contando só os vértices perto do eixo Z
+    cx = cy = 0.0
+    corpo = [p for p in pts
+             if abs((p.x() - cx) ** 2 + (p.y() - cy) ** 2) ** 0.5 <= 0.060]
+    xs = [p.x() for p in corpo]
+    larg_corpo = (max(xs) - min(xs)) * 1000 if corpo else 0
+    assert 95 <= larg_corpo <= 108, \
+        f"corpo {larg_corpo:.0f} mm != D1=101,6"
+    # os BOCAIS saem para fora do corpo (é onde o tubo chega)
+    larg_total = (max(p.x() for p in pts) - min(p.x() for p in pts)) * 1000
+    assert larg_total > larg_corpo, "os bocais deveriam sair do corpo"
+
+    # orçamento: a caixa tem de aparecer na lista
+    class G:
+        def __init__(self, name, ext):
+            self.name, self.ext, self.children = name, ext, []
+
+    caixa = G("Caixa sifonada 100x100x50", {"hidraulica": {"caixa": {
+        "tipo": "sifonada", "bitola": "100x100x50",
+        "centro": [0, 0, 0.2], "cotas": dict(tab["100x100x50"]),
+        "ramais": ["Ramal 3"], "versao": 1}}})
+    cena = types.SimpleNamespace(groups=[caixa])
+    d = hid.lista_de_materiais(cena, "T")
+    codigos = [i["codigo"] for i in d["itens"]]
+    assert any("caixa" in c for c in codigos), codigos
+    cat = {i["codigo"]: i["categoria"] for i in d["itens"]}
+    assert cat.get("caixa-sifonada-100x100x50") == "caixa", cat
+    print("  ok  caixa sifonada: cotas, circulo -> bitola e orcamento")
+
+
+    # caixa girafável: F = fecho hídrico, e a norma exige > 50 mm
+    gir = hid.CAIXAS["sifonada_giravel"]["bitolas"]["100x140x50"]
+    assert gir["F"] == 50.5, gir
+    assert hid.verifica_caixa("sifonada_giravel", "100x140x50") == [], \
+        "a girafável atende"
+    # bitola sem F no catálogo: AVISA (não aprova sem base)
+    avisos = hid.verifica_caixa("sifonada", "100x100x50")
+    assert avisos and "não consta" in avisos[0], avisos
+    # a girafável também entra no orçamento
+    class G2:
+        def __init__(self, name, ext):
+            self.name, self.ext, self.children = name, ext, []
+    caixa_g = G2("Caixa girafável", {"hidraulica": {"caixa": {
+        "tipo": "sifonada_giravel", "bitola": "100x140x50",
+        "centro": [0, 0, 0.2], "cotas": dict(gir),
+        "ramais": ["Ramal 1"], "versao": 1}}})
+    d2 = hid.lista_de_materiais(types.SimpleNamespace(groups=[caixa_g]), "T")
+    assert any("giravel" in i["codigo"] for i in d2["itens"]), d2["itens"]
+    # os 7 bocais de entrada e a SAIDA abaixo: a boca da saida tem de estar
+    # mais baixa que o eixo das entradas, e acima do fundo do corpo
+    for tp2, bit2 in (("sifonada", "150x150x50"),
+                      ("sifonada_giravel", "100x140x50")):
+        c2 = hid.CAIXAS[tp2]["bitolas"][bit2]
+        raio2 = hid._diametro_do_corpo(c2) / 2000.0
+        m2 = hid.gerar_caixa(tp2, bit2, (0, 0, 0.2))
+        fora = [p for f in m2.faces for p in f
+                if p.x() < -(raio2 * 1.05)]
+        assert fora, f"{tp2}: a saida nao sai do corpo"
+        z_sai = (max(p.z() for p in fora) + min(p.z() for p in fora)) / 2.0
+        assert z_sai < 0.2, f"{tp2}: a saida deveria ficar abaixo das entradas"
+        fundo = 0.2 - c2["B"] / 1000.0
+        assert z_sai > fundo, f"{tp2}: a saida saiu abaixo do fundo"
+
+    print("  ok  caixa girafavel + fecho hidrico + saida abaixo das entradas")
+
+
+def teste_caixas_gordura_inspecao(hid):
+    """Caixa de gordura e de inspeção: cotas do fabricante e geometria.
+
+    São caixas de PASSAGEM (não sifonam): 3 e 4 bocais radiais, todos na
+    mesma cota — diferente da sifonada, com 8 bocais e a saída abaixo.
+    """
+    g = hid.CAIXAS["gordura"]["bitolas"]["388x415x567"]
+    # Na caixa de GORDURA o A da tabela é a ALTURA (567) — o lado da tampa
+    # é E=415; as cotas C e B são medidas DO TOPO para baixo.
+    assert g["A"] == 567.0 and g["H"] == 567.0 and g["D2"] == 100.0
+    assert g.get("topo") is True, "as cotas C e B são do topo"
+    assert g["C"] == 96.0 and g["B"] == 217.0
+    assert g["B"] > g["C"], "a saída desce mais que as entradas"
+
+    # a GORDURA tem 3 ENTRADAS + 1 SAIDA (4 bocais): antes o laço era de 3
+    # e a saída caía dentro dele, sobrando só duas entradas
+    import math as _m
+    mg = hid.gerar_caixa("gordura", "388x415x567", (0, 0, 0.3))
+    raio_g = hid._diametro_do_corpo(g) / 2000.0
+    angs = set()
+    for f in mg.faces:
+        for p in f:
+            if _m.hypot(p.x(), p.y()) > raio_g * 1.02:
+                angs.add(int(round(_m.degrees(_m.atan2(p.y(), p.x()))
+                                   / 90) * 90) % 360)
+    assert len(angs) == 4, f"esperados 4 bocais (3 entradas + saida), veio {sorted(angs)}"
+
+    # os bocais são MAIORES que o tubo (abraçam a tubulação)
+    assert hid.FOLGA_BOCAL > 1.05, hid.FOLGA_BOCAL
+    # a tampa fica 2,2 cm acima (com 7 mm ficava escondida)
+    assert hid.ALTURA_TAMPA == 0.022, hid.ALTURA_TAMPA
+    i = hid.CAIXAS["inspecao"]["bitolas"]["388x458x249"]
+    assert i["D"] == 300.0 and i["entrada"] == 100.0
+    # a caixa de inspeção é RASA: H = 249 mm de altura total, não 388
+    assert i["H"] == 249.0, i["H"]
+    # e os dutos ficam PERTO DO FUNDO (o esgoto corre por gravidade)
+    assert i["B"] < i["H"] * 0.4, f"dutos a {i['B']} mm de {i['H']}"
+
+    # a altura gerada segue H (inspeção) e H (gordura), não o lado A
+    for tp, bit, h_esp in (("inspecao", "388x458x249", 249),
+                           ("gordura", "388x415x567", 567)):
+        m2 = hid.gerar_caixa(tp, bit, (0, 0, 0.3))
+        ps = [p for f in m2.faces for p in f]
+        alt2 = (max(p.z() for p in ps) - min(p.z() for p in ps)) * 1000
+        # a tampa acrescenta alguns mm
+        assert h_esp <= alt2 <= h_esp + 30, \
+            f"{tp}: altura {alt2:.0f} mm (esperado ~{h_esp})"
+
+    # geometria: alturas diferentes e bocais na mesma cota
+    for tp, bit in (("gordura", "388x415x567"),
+                    ("inspecao", "388x458x249")):
+        m = hid.gerar_caixa(tp, bit, (0, 0, 0.3))
+        pts = [p for f in m.faces for p in f]
+        zs = [p.z() for p in pts]
+        alt = (max(zs) - min(zs)) * 1000
+        assert alt > 100, f"{tp}: altura {alt:.0f} mm"
+        assert len(m.faces) > 100, f"{tp}: {len(m.faces)} faces"
+
+    # a sifonada continua com a saída abaixo; a de passagem, não
+    ms = hid.gerar_caixa("sifonada_giravel", "100x140x50", (0, 0, 0.2))
+    raio = hid._diametro_do_corpo(
+        hid.CAIXAS["sifonada_giravel"]["bitolas"]["100x140x50"]) / 2000.0
+    fora = [p for f in ms.faces for p in f
+            if (p.x() ** 2 + p.y() ** 2) ** 0.5 > raio * 1.02]
+    assert min(p.z() for p in fora) < 0.2 - 0.02, \
+        "a sifonada tem de ter a saída abaixo das entradas"
+
+    # camada própria por tipo de caixa
+    assert hid.CAMADA_CAIXA["gordura"] != hid.CAMADA_CAIXA["sifonada"]
+    assert hid.ALTURA_TAMPA == 0.022
+    print("  ok  caixa de gordura e de inspecao (cotas, camadas, tampa 22mm)")
+
+
 def teste_tubo_fechado(hid):
     """O tubo também é sólido: toda aresta usada por 2 faces (pontas fechadas)."""
     from collections import Counter

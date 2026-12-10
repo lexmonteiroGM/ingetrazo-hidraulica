@@ -14,7 +14,7 @@ dentro do [IngeTrazo](https://github.com/ingelibre/ingetrazo), com:
 
 ## Instalação
 
-### Pelo catálogo (recomendado, a partir da v3.5)
+### Pelo catálogo (recomendado, a partir da v3.6)
 
 **Extensões ▸ Gerenciar extensões…** → procure «Hidráulica» → *Instalar* →
 reinicie o IngeTrazo.
@@ -83,6 +83,37 @@ Toda a malha é gerada a partir disso:
 | Curva de transposição | AF, AQ | DN 20, 25, 32 |
 | Joelho com visita | EG, PL | 100×50, 100×40, 150×100 |
 | Registro pressão / esfera / gaveta | todos | DN 20–100 |
+
+## Caixas
+
+Inseridas pelo eixo — ou **detectadas por um círculo** desenhado em planta
+(o diâmetro vira a bitola).
+
+| Caixa | Bitolas | Cotas do fabricante |
+|---|---|---|
+| Sifonada | 100×100×50 a 250×230×75 | 8 bocais a 45° (7 entradas + saída abaixo) |
+| Sifonada girafável | 100×140×50, 150×170×75 | fecho hídrico F = 50,5 / 65,6 mm |
+| Caixa de gordura | 388×415×567 | entradas a 96 mm do topo, saída a 217 mm |
+| Caixa de inspeção | 388×458×249 | 4 bocais DN100 perto do fundo |
+
+### Desenhe um círculo para marcar a caixa
+
+```
+1. ferramenta Círculo → desenhe Ø150 no local da caixa
+2. painel Hidráulica → «Inserir caixa» → clique DENTRO do círculo
+   → a bitola sai do diâmetro (Ø150 → sifonada 150x150x50)
+```
+
+A cota vertical vem do **eixo do ramal mais próximo**, não do cursor: a
+caixa senta onde o tubo chega.
+
+### Tampa e ralo
+
+A extensão **usa o componente que você desenhou** (ex.: `Tampa 300x300`,
+`Ralo150x150`) e o acopla **dentro do mesmo grupo**, 22 mm acima. Se a
+tampa desenhada for menor que a oficial, é ampliada a partir do centro.
+
+Detalhes: [docs/MANUAL.md § 5.1](docs/MANUAL.md).
 
 ---
 
