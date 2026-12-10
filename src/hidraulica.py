@@ -38,6 +38,7 @@ from __future__ import annotations
 
 import logging
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -65,7 +66,7 @@ KEY = "hidraulica"
 #: Versão da extensão. Aparece no painel: se o número não bater com o do
 #: arquivo instalado, o IngeTrazo ainda está com a versão antiga carregada
 #: (extensão só é lida no startup).
-VERSAO = "3.4"
+VERSAO = "3.5"
 
 #: Tipos de REGISTRO (válvula) inline. O registro interrompe a tubulação:
 #: o trecho é partido no ponto e o tubo recua meia peça de cada lado.
@@ -2410,15 +2411,37 @@ FATOR_BATENTE = 1.06                       # raio do anel de batente
 COMP_BATENTE = 0.18                        # comprimento do batente ( fração )
 
 
+#: Ponto de restauração — só para DESENVOLVIMENTO.
+#:
+#: ``_salvar_estado_referencia()`` copia o próprio hidraulica.py para uma
+#: pasta ao lado a cada início. Isso é útil enquanto a extensão está sendo
+#: escrita (voltar à versão de ontem quando a geometria quebra), mas é
+#: INACEITÁVEL numa extensão instalada: escreve arquivos na pasta do usuário
+#: sem ele pedir — e foi justamente o que o mantenedor do catálogo apontou.
+#:
+#: Por isso a chamada fica DESLIGADA por padrão. Para ligar, exporte a
+#: variável de ambiente HIDRAULICA_DEV=1 antes de abrir o IngeTrazo:
+#:
+#:     Windows:  set HIDRAULICA_DEV=1   (ou $env:HIDRAULICA_DEV=1)
+#:
+#: Uma extensão instalada nunca deve escrever nada além da lista de materiais
+#: que o usuário mandou salvar.
+DESENVOLVEDOR = os.environ.get("HIDRAULICA_DEV", "") not in ("", "0", "false")
+
+
 def _salvar_estado_referencia():
     """Cria um ponto de restauração da extensão (cópia do arquivo + cópia dos
     modelos de referência conectados, se existirem).
 
+    **Só para desenvolvimento** — ver ``DESENVOLVEDOR`` acima. Nunca é chamada
+    no carregamento normal da extensão.
+
     É um ponto de restauração da *extensão*: permite voltar a esta versão se
     uma mudança posterior estragar a aparência das peças. Grava em
-    ``<workspace>/restauracao_versao_<versao>`` e retorna o caminho.
+    ``<pasta da extensão>/../restauracao_versao_<versao>`` e retorna o caminho.
     """
-    import shutil, os
+    import os
+    import shutil
 
     pasta = Path(__file__).parent
     raiz = pasta.parent
@@ -2429,7 +2452,8 @@ def _salvar_estado_referencia():
     shutil.copy2(pasta / "hidraulica.py", destino / "hidraulica.py")
 
     # cópia dos modelos de referência conectados, se existirem
-    for ref in ("Conexoes.jpg", "cotovelo.jpg", "curva.jpg", "Te.jpg", "tela.jpg"):
+    for ref in ("Conexoes.jpg", "cotovelo.jpg", "curva.jpg", "Te.jpg",
+                "tela.jpg"):
         arquivo = raiz / ref
         if arquivo.exists():
             shutil.copy2(arquivo, destino / arquivo.name)
@@ -2437,7 +2461,7 @@ def _salvar_estado_referencia():
     return str(destino)
 
 
-PONTO_RESTAURACAO = _salvar_estado_referencia()
+PONTO_RESTAURACAO = (_salvar_estado_referencia() if DESENVOLVEDOR else None)
 
 
 def _dn_de(dns) -> float:

@@ -770,6 +770,27 @@ def teste_lista_tem_novas_pecas(hid):
     print("  ok  tê com rosca e transposição entram no orçamento")
 
 
+def teste_nao_escreve_no_carregamento(hid):
+    """Carregar a extensão NÃO pode escrever arquivos.
+
+    `_salvar_estado_referencia()` copiava o próprio hidraulica.py para
+    `restauracao_versao_<versao>/` a cada início — útil enquanto se
+    desenvolve, inaceitável numa extensão instalada (o mantenedor do
+    catálogo recusou a v3.4 por isto). Agora só roda com HIDRAULICA_DEV=1.
+    """
+    import os
+
+    assert hasattr(hid, "DESENVOLVEDOR"), "falta a flag DESENVOLVEDOR"
+    # o módulo foi carregado sem a variável de ambiente
+    if not os.environ.get("HIDRAULICA_DEV"):
+        assert hid.DESENVOLVEDOR is False, hid.DESENVOLVEDOR
+        assert hid.PONTO_RESTAURACAO is None, hid.PONTO_RESTAURACAO
+    # a função continua existindo, para quem desenvolve
+    assert callable(hid._salvar_estado_referencia), \
+        "a função de desenvolvimento sumiu"
+    print("  ok  carregamento não escreve arquivos (só com HIDRAULICA_DEV=1)")
+
+
 def teste_tubo_fechado(hid):
     """O tubo também é sólido: toda aresta usada por 2 faces (pontas fechadas)."""
     from collections import Counter

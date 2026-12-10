@@ -4,7 +4,7 @@ Projete tubulações de **água fria, água quente, esgoto e água pluvial**
 dentro do IngeTrazo, com conexões detectadas automaticamente pelos ângulos
 do eixo, classificação BIM e lista de materiais pronta para orçamento.
 
-> **Versão deste manual:** 3.4 · **IngeTrazo:** 0.6.4.2 ou superior
+> **Versão deste manual:** 3.5 · **IngeTrazo:** 0.6.4.2 ou superior
 
 ---
 
@@ -53,7 +53,7 @@ do eixo, classificação BIM e lista de materiais pronta para orçamento.
    | Linux/macOS | `~/.local/share/ingetrazo/plugins/` |
 
 3. Abra o IngeTrazo. O painel **«Hidráulica»** aparece na bandeja lateral.
-4. Confira a versão no título do painel: **«Tubulação hidráulica · v3.4»**.
+4. Confira a versão no título do painel: **«Tubulação hidráulica · v3.5»**.
 
 > A extensão é carregada **só na inicialização**. Depois de atualizar o
 > arquivo, feche e reabra o IngeTrazo — senão roda a versão antiga.
@@ -233,6 +233,18 @@ A prévia aparece enquanto você move o mouse.
 | `ListaMateriais.html` | página de orçamento (cópia ao lado) |
 
 Tudo na **pasta do `.igz`**.
+
+> **O que a extensão grava no seu computador**
+>
+> Só estes quatro arquivos, e **só quando você clica no botão** que os gera.
+> O carregamento da extensão **não escreve nada**: sem pedir, ela não cria,
+> não copia e não apaga arquivo nenhum. Também não usa rede nem executa
+> outros programas.
+>
+> (Existe um modo de desenvolvimento que faz cópias de segurança do próprio
+> código a cada início, para quem trabalha na extensão. Ele só liga com a
+> variável de ambiente `HIDRAULICA_DEV=1`; na instalação normal, nunca
+> acontece.)
 
 ### 9.2 O que a lista traz
 

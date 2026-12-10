@@ -3,6 +3,16 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 Versionamento semântico [SemVer](https://semver.org/lang/pt-BR/).
 
+## [3.5] — 2026-12-09
+
+### Corrigido
+- **A extensão escrevia arquivos ao ser carregada.** `_salvar_estado_referencia()`
+  copiava o próprio `hidraulica.py` para `restauracao_versao_<versao>/` a cada
+  início do IngeTrazo. Era um recurso de desenvolvimento, não de uso: uma
+  extensão instalada só deve gravar o que o usuário mandar salvar.
+  Agora a chamada está desligada por padrão e só roda com a variável de
+  ambiente `HIDRAULICA_DEV=1`. (Apontado pelo mantenedor do catálogo.)
+
 ## [3.4] — 2026-12-08
 
 ### Adicionado

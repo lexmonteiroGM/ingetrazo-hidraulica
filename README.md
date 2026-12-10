@@ -14,7 +14,7 @@ dentro do [IngeTrazo](https://github.com/ingelibre/ingetrazo), com:
 
 ## Instalação
 
-### Pelo catálogo (recomendado, a partir da v3.4)
+### Pelo catálogo (recomendado, a partir da v3.5)
 
 **Extensões ▸ Gerenciar extensões…** → procure «Hidráulica» → *Instalar* →
 reinicie o IngeTrazo.

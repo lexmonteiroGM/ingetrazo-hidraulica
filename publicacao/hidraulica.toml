@@ -1,19 +1,5 @@
-# Ficha do catálogo de extensões do IngeTrazo
-# Copie este conteúdo para:
-#   https://github.com/ingelibre/ingetrazo-extensions/blob/main/extensions/hidraulica.toml
-# (Add file ▸ Create new file ▸ extensions/hidraulica.toml ▸ colar ▸ Propose changes)
-#
-# Depois de publicar o seu repositório com a etiqueta v3.4, troque os três
-# campos marcados com «TROCAR»:
-#   repository, download, author_url
-#
-# Para achar o sha256 no Windows:
-#   certutil -hashfile hidraulica.py SHA256
-# no Linux/macOS:
-#   sha256sum hidraulica.py
-
 id = "hidraulica"
-version = "3.4"
+version = "3.5"
 author = "Alexandre Monteiro Silva"
 author_url = "https://github.com/lexmonteiroGM"
 
@@ -21,15 +7,15 @@ license = "GPL-3.0-or-later"
 
 repository = "https://github.com/lexmonteiroGM/ingetrazo-hidraulica"
 
-download = "https://raw.githubusercontent.com/lexmonteiroGM/ingetrazo-hidraulica/v3.4/src/hidraulica.py"
+download = "https://raw.githubusercontent.com/lexmonteiroGM/ingetrazo-hidraulica/v3.5/src/hidraulica.py"
 
-sha256 = "a5ca911aaf35efad645b6c6aeea53cf77906185b7849d1d6fb72600e44604deb"
+sha256 = "SUBSTITUIR_PELO_HASH_DO_ARQUIVO_PUBLICADO"
 
 ingetrazo = "0.6.4.2"
 
 tags = ["architecture", "bim", "structures"]
 
-screenshot = "hidraulica.webp"   # screenshots/hidraulica.webp (20 KB)
+screenshot = "hidraulica.webp"
 
 [name]
 pt = "Hidráulica · tubulação BIM"
