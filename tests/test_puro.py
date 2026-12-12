@@ -961,6 +961,47 @@ def teste_caixas_gordura_inspecao(hid):
     print("  ok  caixa de gordura e de inspecao (cotas, camadas, tampa 22mm)")
 
 
+def teste_traducao(hid):
+    """A INTERFACE fala pt / es / en, sem quebrar o dado salvo.
+
+    Idioma e norma são coisas diferentes — o idioma muda só o que o usuário
+    lê; as chaves dos dados (`ramal`, `sistema`, tipo da peça) continuam em
+    português, senão os documentos já feitos deixariam de abrir.
+    """
+    hid.NOMES_PECA["pt"] = dict(hid.PECAS_NOMES)
+    hid.NOMES_REGISTRO["pt"] = dict(hid.REGISTROS_NOMES)
+    hid.NOMES_LUVA["pt"] = dict(hid.LUVA_NOMES)
+
+    # os três idiomas têm as mesmas chaves de interface
+    bases = set(hid.TEXTOS["pt"])
+    for l in ("es", "en"):
+        assert set(hid.TEXTOS[l]) == bases, l
+
+    esperado = {
+        "pt": ("Materializar juntas", "Esgoto", "Joelho 90°"),
+        "es": ("Crear uniones", "Desagüe", "Codo 90°"),
+        "en": ("Create joints", "Drainage", "90° elbow"),
+    }
+    for lang, (btn, sis, peca) in esperado.items():
+        hid.definir_idioma(lang)
+        assert hid.tr("bt_materializar") == btn, hid.tr("bt_materializar")
+        assert hid.nome_sistema("EG") == sis, hid.nome_sistema("EG")
+        assert hid.nome_peca("joelho90") == peca, hid.nome_peca("joelho90")
+
+    # fallback: idioma desconhecido cai no padrão, chave sumida devolve a chave
+    hid.definir_idioma("fr")
+    assert hid.idioma() == "pt"
+    assert hid.tr("nao_existe") == "nao_existe"
+    hid.definir_idioma("es-AR")
+    assert hid.idioma() == "es", hid.idioma()
+    hid.definir_idioma("pt")
+
+    # as CHAVES dos dados não são traduzidas (documento antigo continua abrindo)
+    assert "AF" in hid.SISTEMAS and hid.SISTEMAS["AF"]["nome"] == "Água fria"
+    assert "joelho90" in hid.PECAS_NOMES
+    print("  ok  traducao pt/es/en + fallback (dados seguem em pt)")
+
+
 def teste_tubo_fechado(hid):
     """O tubo também é sólido: toda aresta usada por 2 faces (pontas fechadas)."""
     from collections import Counter

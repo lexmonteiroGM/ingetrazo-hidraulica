@@ -1,5 +1,5 @@
 id = "hidraulica"
-version = "3.5"
+version = "3.6"
 author = "Alexandre Monteiro Silva"
 author_url = "https://github.com/lexmonteiroGM"
 
@@ -7,9 +7,9 @@ license = "GPL-3.0-or-later"
 
 repository = "https://github.com/lexmonteiroGM/ingetrazo-hidraulica"
 
-download = "https://raw.githubusercontent.com/lexmonteiroGM/ingetrazo-hidraulica/v3.5/src/hidraulica.py"
+download = "https://raw.githubusercontent.com/lexmonteiroGM/ingetrazo-hidraulica/v3.6/src/hidraulica.py"
 
-sha256 = "2115f30797a0b48d8e680357676026436083a571bec66605e4856f8025c74079"
+sha256 = "8ec952819e34f7f8bc042aaacd50a981d18f4eb763451585dd2f78a0b2d23949"
 
 ingetrazo = "0.6.4.2"
 
@@ -23,6 +23,6 @@ es = "Hidráulica · tubería BIM"
 en = "Hydraulics · BIM piping"
 
 [summary]
-pt = "Projeta água fria, quente, esgoto e pluvial com conexões detectadas pelos ângulos do eixo, 130 peças com cotas de fabricante, registros, curvas de transposição, IFC e lista de materiais com orçamento."
-es = "Proyecta agua fría, caliente, desagüe y pluvial con conexiones detectadas por los ángulos del eje, 130 piezas con cotas de fabricante, registros, curvas de transposición, IFC y medición con presupuesto."
-en = "Designs cold water, hot water, drainage and rainwater with fittings detected from the axis angles, 130 parts with manufacturer dimensions, valves, crossover bends, IFC and a bill of materials with costing."
+pt = "Água fria, quente, esgoto e pluvial com conexões detectadas pelos ângulos do eixo, 130 peças com cotas de fabricante, caixas sifonadas, IFC e lista de materiais com orçamento."
+es = "Agua fría, caliente, desagüe y pluvial con conexiones detectadas por los ángulos del eje, 130 piezas con cotas de fabricante, cajas sifónicas, IFC y medición con presupuesto."
+en = "Cold water, hot water, drainage and rainwater with fittings detected from the axis angles, 130 parts with manufacturer dimensions, floor drains, IFC and a bill of materials with costing."

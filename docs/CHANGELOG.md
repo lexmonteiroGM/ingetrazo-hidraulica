@@ -3,6 +3,23 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 Versionamento semântico [SemVer](https://semver.org/lang/pt-BR/).
 
+## [3.7] — 2026-12-12
+
+### Adicionado
+- **Interface em português, espanhol e inglês.** O idioma vem do IngeTrazo;
+  há `definir_idioma()` para trocar em tempo de execução.
+- Nomes de **sistema** («Esgoto» / «Desagüe» / «Drainage»), de **peça**
+  («Joelho 90°» / «Codo 90°» / «90° elbow») e de **registro** traduzidos.
+
+### Nota de arquitetura
+**Idioma ≠ norma.** O idioma muda só o que o usuário lê; as **chaves dos
+dados** (`ramal`, `sistema` «AF», tipo «joelho90») continuam em português,
+senão os documentos já feitos deixariam de abrir. A escolha de **perfil
+normativo** (NBR, ASTM, EN…) será um recurso separado, na próxima etapa.
+
+Tradução faltando cai no inglês e, se nem lá existir, devolve a própria
+chave — uma tradução incompleta nunca quebra o painel.
+
 ## [3.6] — 2026-12-10
 
 ### Adicionado

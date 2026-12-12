@@ -66,7 +66,203 @@ KEY = "hidraulica"
 #: Versão da extensão. Aparece no painel: se o número não bater com o do
 #: arquivo instalado, o IngeTrazo ainda está com a versão antiga carregada
 #: (extensão só é lida no startup).
-VERSAO = "3.6"
+VERSAO = "3.7"
+
+# ---------------------------------------------------------------------------
+# IDIOMA
+# ---------------------------------------------------------------------------
+#
+# A extensão nasceu em português. Aqui entra a tradução da INTERFACE (o que
+# o usuário lê), separada da NORMA (o que ele instala): idioma e perfil
+# normativo são coisas diferentes — um espanhol pode usar NBR, um brasileiro
+# pode projetar nos EUA. Amarrar os dois seria acertar por acidente.
+#
+# O esquema é o mesmo do catálogo do IngeTrazo: um dicionário por idioma e
+# uma chave estável (`tr("chave")`). Chave que não existe cai no inglês e,
+# se nem lá existir, devolve a própria chave — nunca levanta exceção, para
+# uma tradução faltando não quebrar o painel.
+IDIOMAS = ("pt", "es", "en")
+IDIOMA_PADRAO = "pt"
+
+#: Idioma ativo. `setup(app)` troca pelo idioma do IngeTrazo quando dá.
+_idioma = IDIOMA_PADRAO
+
+TEXTOS = {
+    "pt": {
+        "titulo": "Tubulação hidráulica · v{versao}",
+        "s1": "1 · Criar tubulação",
+        "s2": "2 · Conexões e juntas",
+        "s3": "3 · Inserir peça no eixo",
+        "s4": "4 · Listas e orçamento",
+        "sr": "Resumo de tubos e peças",
+        "sistema_dn": "Sistema e DN do novo ramal",
+        "dn_mm": "Diâmetro nominal (mm)",
+        "bt_linhas": "Tubular linhas selecionadas",
+        "bt_seguir": "Seguir linha existente",
+        "bt_aplicar": "Aplicar sistema/DN ao(s) ramal(ns) selecionado(s)",
+        "bt_materializar": "Materializar juntas",
+        "bt_regenerar": "Regenerar peças",
+        "bt_alternativas": "Alternativas da peça",
+        "bt_lista": "Salvar lista de materiais (JSON/CSV)",
+        "bt_pdf": "Gerar PDF da lista de materiais",
+        "bt_registro": "Inserir registro no eixo",
+        "bt_transp": "Inserir curva de transposição",
+        "bt_caixa": "Inserir caixa (clique no ponto)",
+        "bifurcacao": "Bifurcação deste ramal:",
+        "bif_y": "Junção Y",
+        "bif_te": "Tê",
+        "registro": "Registro",
+        "lado_manopla": "Lado da manopla",
+        "acabamento": "Acabamento",
+        "com_acab": "Com acabamento",
+        "sem_acab": "Sem acabamento",
+        "fixacao": "Fixação (esfera)",
+        "roscavel": "Rosqueável",
+        "soldavel": "Soldável",
+        "caixa": "Caixa",
+        "lado_transp": "Lado da curva de transposição",
+        "tubos_doc": "Tubos no documento",
+        "pecas_titulo": "Peças (pelos ângulos do eixo)",
+        "juntas_titulo": "Juntas detectadas",
+        "sem_ramal": "Nenhum ramal ainda. Use «Tubular linhas selecionadas».",
+        "total_eixo": "Total de eixo: {v} m",
+    },
+    "es": {
+        "titulo": "Tubería hidráulica · v{versao}",
+        "s1": "1 · Crear tubería",
+        "s2": "2 · Conexiones y uniones",
+        "s3": "3 · Insertar pieza en el eje",
+        "s4": "4 · Listas y presupuesto",
+        "sr": "Resumen de tubos y piezas",
+        "sistema_dn": "Sistema y DN del nuevo ramal",
+        "dn_mm": "Diámetro nominal (mm)",
+        "bt_linhas": "Tubular líneas seleccionadas",
+        "bt_seguir": "Seguir línea existente",
+        "bt_aplicar": "Aplicar sistema/DN al/los ramal(es) seleccionado(s)",
+        "bt_materializar": "Crear uniones",
+        "bt_regenerar": "Regenerar piezas",
+        "bt_alternativas": "Alternativas de la pieza",
+        "bt_lista": "Guardar lista de materiales (JSON/CSV)",
+        "bt_pdf": "Generar PDF de la lista de materiales",
+        "bt_registro": "Insertar válvula en el eje",
+        "bt_transp": "Insertar curva de trasposición",
+        "bt_caixa": "Insertar caja (clic en el punto)",
+        "bifurcacao": "Bifurcación de este ramal:",
+        "bif_y": "Unión Y",
+        "bif_te": "Tee",
+        "registro": "Válvula",
+        "lado_manopla": "Lado del volante",
+        "acabamento": "Acabado",
+        "com_acab": "Con acabado",
+        "sem_acab": "Sin acabado",
+        "fixacao": "Fijación (esfera)",
+        "roscavel": "Roscable",
+        "soldavel": "Soldable",
+        "caixa": "Caja",
+        "lado_transp": "Lado de la curva de trasposición",
+        "tubos_doc": "Tubos en el documento",
+        "pecas_titulo": "Piezas (por los ángulos del eje)",
+        "juntas_titulo": "Uniones detectadas",
+        "sem_ramal": "Ningún ramal todavía. Use «Tubular líneas seleccionadas».",
+        "total_eixo": "Longitud total: {v} m",
+    },
+    "en": {
+        "titulo": "Hydraulic piping · v{versao}",
+        "s1": "1 · Create piping",
+        "s2": "2 · Fittings and joints",
+        "s3": "3 · Insert part on the axis",
+        "s4": "4 · Schedules and costing",
+        "sr": "Pipe and fitting summary",
+        "sistema_dn": "System and DN of the new run",
+        "dn_mm": "Nominal diameter (mm)",
+        "bt_linhas": "Pipe selected lines",
+        "bt_seguir": "Follow existing line",
+        "bt_aplicar": "Apply system/DN to the selected run(s)",
+        "bt_materializar": "Create joints",
+        "bt_regenerar": "Regenerate parts",
+        "bt_alternativas": "Part alternatives",
+        "bt_lista": "Save bill of materials (JSON/CSV)",
+        "bt_pdf": "Generate bill of materials PDF",
+        "bt_registro": "Insert valve on the axis",
+        "bt_transp": "Insert crossover bend",
+        "bt_caixa": "Insert pit (click the point)",
+        "bifurcacao": "Branch fitting of this run:",
+        "bif_y": "Wye",
+        "bif_te": "Tee",
+        "registro": "Valve",
+        "lado_manopla": "Handle side",
+        "acabamento": "Finish",
+        "com_acab": "With finish",
+        "sem_acab": "Without finish",
+        "fixacao": "Connection (ball valve)",
+        "roscavel": "Threaded",
+        "soldavel": "Solvent-weld",
+        "caixa": "Pit",
+        "lado_transp": "Crossover bend side",
+        "tubos_doc": "Pipes in the document",
+        "pecas_titulo": "Parts (from the axis angles)",
+        "juntas_titulo": "Detected joints",
+        "sem_ramal": "No run yet. Use «Pipe selected lines».",
+        "total_eixo": "Total axis: {v} m",
+    },
+}
+
+
+
+def _ler_idioma_do_host(app=None) -> str:
+    """O idioma do IngeTrazo, se ele expõe isso. Senão, o padrão.
+
+    O host pode ou não ter i18n; a extensão não depende dele para funcionar.
+    Tenta, em ordem: `app.language`, `app.locale()`, `QLocale.system()`.
+    """
+    try:
+        v = getattr(app, "language", None)
+        if isinstance(v, str) and v:
+            return v.split("_")[0].split("-")[0].lower()
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        from PySide6.QtCore import QLocale
+        nome = QLocale().name() or ""
+        if nome:
+            return nome.split("_")[0].lower()
+    except Exception:  # noqa: BLE001
+        pass
+    return IDIOMA_PADRAO
+
+
+def idioma() -> str:
+    """O idioma ativo nesta sessão."""
+    return _idioma
+
+
+def definir_idioma(codigo: str) -> str:
+    """Troca o idioma da interface. Aceita «pt», «pt-BR», «es-AR», «en_US»."""
+    global _idioma
+    base = (codigo or "").replace("-", "_").split("_")[0].lower()
+    _idioma = base if base in IDIOMAS else IDIOMA_PADRAO
+    return _idioma
+
+
+def tr(chave: str, **kwargs) -> str:
+    """O texto ``chave`` no idioma ativo.
+
+    ``tr("btn_materializar")`` → «Materializar juntas» / «Crear uniones» /
+    «Create joints». Se houver placeholders ({n}, {dn}…), passe como
+    argumento nomeado.
+    """
+    texto = (TEXTOS.get(_idioma) or {}).get(chave)
+    if texto is None:
+        texto = (TEXTOS.get("en") or {}).get(chave)
+    if texto is None:
+        texto = (TEXTOS.get("pt") or {}).get(chave, chave)
+    if kwargs:
+        try:
+            return texto.format(**kwargs)
+        except Exception:  # noqa: BLE001
+            return texto
+    return texto
+
 
 #: Tipos de REGISTRO (válvula) inline. O registro interrompe a tubulação:
 #: o trecho é partido no ponto e o tubo recua meia peça de cada lado.
@@ -89,6 +285,112 @@ LUVA_NOMES = {
 }
 
 REGISTROS_NOMES = {k: v["nome"] for k, v in REGISTROS.items()}
+
+#: Nome do sistema no idioma ativo. Use esta função na INTERFACE; os
+#: dicionários seguem em português porque são a CHAVE dos dados salvos
+#: (mudar o nome quebraria os documentos já feitos).
+NOME_SISTEMA = {
+    "pt": {"AF": "Água fria", "AQ": "Água quente",
+           "EG": "Esgoto", "PL": "Água pluvial"},
+    "es": {"AF": "Agua fría", "AQ": "Agua caliente",
+           "EG": "Desagüe", "PL": "Agua pluvial"},
+    "en": {"AF": "Cold water", "AQ": "Hot water",
+           "EG": "Drainage", "PL": "Rainwater"},
+}
+
+
+def nome_sistema(sis: str) -> str:
+    """O nome do sistema no idioma ativo («Esgoto» / «Desagüe» / «Drainage»)."""
+    return (NOME_SISTEMA.get(_idioma) or NOME_SISTEMA["pt"]).get(
+        sis, sis)
+
+
+def nome_peca(tipo: str) -> str:
+    """O nome da peça no idioma ativo («Joelho 90°» / «Codo 90°» / «90° elbow»)."""
+    tab = (NOMES_PECA.get(_idioma) or NOMES_PECA["pt"])
+    if tipo in tab:
+        return tab[tipo]
+    return PECAS_NOMES.get(tipo, tipo)
+
+
+def nome_registro(tipo: str) -> str:
+    """O nome do registro no idioma ativo."""
+    tab = (NOMES_REGISTRO.get(_idioma) or NOMES_REGISTRO["pt"])
+    if tipo in tab:
+        return tab[tipo]
+    return REGISTROS_NOMES.get(tipo, tipo)
+
+
+def nome_luva(cod: str) -> str:
+    """O nome da luva no idioma ativo."""
+    tab = (NOMES_LUVA.get(_idioma) or NOMES_LUVA["pt"])
+    if cod in tab:
+        return tab[cod]
+    return LUVA_NOMES.get(cod, cod)
+
+
+NOMES_PECA = {
+    "pt": {},   # preenchido com PECAS_NOMES no fim do módulo
+    "es": {
+        "joelho90": "Codo 90°",
+        "joelho90_visita": "Codo 90° con registro",
+        "joelho90_bucha": "Codo 90° c/ boquilla de latón",
+        "curva90": "Curva 90°",
+        "curva45": "Curva 45°",
+        "curva135": "Curva 135°",
+        "joelho45": "Codo 45°",
+        "te": "Tee",
+        "te_reducao": "Tee con reducción",
+        "te_rosca": "Tee con rosca",
+        "y": "Y",
+        "y_reducao": "Y con reducción",
+        "reducao": "Reducción",
+        "luva": "Manguito",
+        "luva_reducao": "Manguito de reducción",
+        "bucha_reducao": "Boquilla de reducción",
+        "cruzeta": "Cruz",
+        "transposicao": "Curva de trasposición",
+    },
+    "en": {
+        "joelho90": "90° elbow",
+        "joelho90_visita": "90° elbow with cleanout",
+        "joelho90_bucha": "90° elbow w/ brass bushing",
+        "curva90": "90° bend",
+        "curva45": "45° bend",
+        "curva135": "135° bend",
+        "joelho45": "45° elbow",
+        "te": "Tee",
+        "te_reducao": "Reducing tee",
+        "te_rosca": "Threaded tee",
+        "y": "Wye",
+        "y_reducao": "Reducing wye",
+        "reducao": "Reducer",
+        "luva": "Coupling",
+        "luva_reducao": "Reducing coupling",
+        "bucha_reducao": "Reducing bushing",
+        "cruzeta": "Cross",
+        "transposicao": "Crossover bend",
+    },
+}
+
+NOMES_REGISTRO = {
+    "pt": {},   # preenchido com REGISTROS_NOMES no fim do módulo
+    "es": {"pressao": "Válvula de presión",
+           "esfera": "Válvula de esfera",
+           "gaveta": "Válvula de compuerta"},
+    "en": {"pressao": "Pressure valve",
+           "esfera": "Ball valve",
+           "gaveta": "Gate valve"},
+}
+
+NOMES_LUVA = {
+    "pt": {},
+    "es": {"luva-soldavel-bucha": "Manguito soldable c/ boquilla de latón",
+           "luva-soldavel-rosca": "Manguito soldable con rosca"},
+    "en": {"luva-soldavel-bucha": "Solvent coupling w/ brass bushing",
+           "luva-soldavel-rosca": "Solvent coupling w/ thread"},
+}
+
 
 #: Sistemas de tubulação (NBR 5626: água fria e água quente; NBR 8160: esgoto).
 SISTEMAS = {
@@ -6187,7 +6489,7 @@ class HidraulicaPanel(QWidget):
         outer.addWidget(self.scroll)
 
         # Título
-        titulo = QLabel(f"Tubulação hidráulica · v{VERSAO}")
+        titulo = QLabel(tr("titulo", versao=VERSAO))
         f = titulo.font()
         f.setBold(True)
         titulo.setFont(f)
@@ -6216,23 +6518,23 @@ class HidraulicaPanel(QWidget):
         lay.addWidget(self.dica)
 
         # ===== 1 · CRIAR TUBULAÇÃO =====
-        secao_t, lay_t = self._secao("1 · Criar tubulação", "hid.tubos")
+        secao_t, lay_t = self._secao(tr("s1"), "hid.tubos")
 
-        lay_t.addWidget(QLabel("Sistema e DN do novo ramal"))
+        lay_t.addWidget(QLabel(tr("sistema_dn")))
         self.cmb = QComboBox()
         for k, v in SISTEMAS.items():
-            self.cmb.addItem(f"{v['nome']} ({k})", k)
+            self.cmb.addItem(f"{nome_sistema(k)} ({k})", k)
         self.cmb.setCurrentIndex(0)
         self.cmb.currentIndexChanged.connect(self._trocar_sistema)
         lay_t.addWidget(self.cmb)
 
-        lay_t.addWidget(QLabel("Diâmetro nominal (mm)"))
+        lay_t.addWidget(QLabel(tr("dn_mm")))
         self.dn = QComboBox()
         self.dn.currentIndexChanged.connect(self._trocar_dn)
         lay_t.addWidget(self.dn)
         self._trocar_sistema()
 
-        self.bt_linhas = QPushButton("Tubular linhas selecionadas")
+        self.bt_linhas = QPushButton(tr("bt_linhas"))
         self.bt_linhas.setToolTip(
             "SELECIONE as linhas de eixo na viewport e clique aqui. Cada "
             "caminho contínuo vira um RAMAL. Sem seleção, usa as linhas "
@@ -6240,7 +6542,7 @@ class HidraulicaPanel(QWidget):
         self.bt_linhas.clicked.connect(self._tubular_linhas)
         lay_t.addWidget(self.bt_linhas)
 
-        self.bt_desenhar = QPushButton("Seguir linha existente")
+        self.bt_desenhar = QPushButton(tr("bt_seguir"))
         self.bt_desenhar.setToolTip(
             "Clique um ponto de snap (ponta, meio ou cruzamento) sobre uma "
             "linha já desenhada: o eixo segue esse caminho. Enter cria o "
@@ -6248,7 +6550,7 @@ class HidraulicaPanel(QWidget):
         self.bt_desenhar.clicked.connect(self._desenhar_sobre_linha)
         lay_t.addWidget(self.bt_desenhar)
 
-        bt_mod = QPushButton("Aplicar sistema/DN ao(s) ramal(ns) selecionado(s)")
+        bt_mod = QPushButton(tr("bt_aplicar"))
         bt_mod.setToolTip(
             "Selecione um ou mais grupos de ramal no navegador e clique aqui: "
             "o sistema e o DN mudam para todos, e o tubo é regenerado.")
@@ -6257,23 +6559,23 @@ class HidraulicaPanel(QWidget):
         lay.addWidget(secao_t)
 
         # ===== 2 · JUNTAS (criar e substituir) =====
-        secao_j, lay_j = self._secao("2 · Conexões e juntas", "hid.juntas")
+        secao_j, lay_j = self._secao(tr("s2"), "hid.juntas")
 
-        self.btn_materializar = QPushButton("Materializar juntas")
+        self.btn_materializar = QPushButton(tr("bt_materializar"))
         self.btn_materializar.setToolTip(
             "Cria as peças detectadas. Com ramais selecionados, só neles; "
             "sem seleção, em todos.")
         self.btn_materializar.clicked.connect(self._materializar)
         lay_j.addWidget(self.btn_materializar)
 
-        self.btn_regenerar = QPushButton("Regenerar peças")
+        self.btn_regenerar = QPushButton(tr("bt_regenerar"))
         self.btn_regenerar.setToolTip(
             "Apaga as peças materializadas e as refaz com a geometria atual "
             "(útil depois de mudar o catálogo). Uma etapa de desfazer.")
         self.btn_regenerar.clicked.connect(self._regenerar)
         lay_j.addWidget(self.btn_regenerar)
 
-        self.btn_alternativas = QPushButton("Alternativas da peça")
+        self.btn_alternativas = QPushButton(tr("bt_alternativas"))
         self.btn_alternativas.setToolTip(
             "Selecione o RAMAL (ou a peça) e clique: mostra outras peças que "
             "servem no mesmo ponto (joelho 90 ↔ curva 90, tê ↔ Y). A troca é "
@@ -6283,10 +6585,10 @@ class HidraulicaPanel(QWidget):
 
         # bifurcação: escolha POR RAMAL (Y x tê), dentro da seção de juntas
         linha_bif = QHBoxLayout()
-        linha_bif.addWidget(QLabel("Bifurcação deste ramal:"))
+        linha_bif.addWidget(QLabel(tr("bifurcacao")))
         self.cmb_bif = QComboBox()
-        self.cmb_bif.addItem("Junção Y", "Y")
-        self.cmb_bif.addItem("Tê", "TE")
+        self.cmb_bif.addItem(tr("bif_y"), "Y")
+        self.cmb_bif.addItem(tr("bif_te"), "TE")
         self.cmb_bif.setToolTip(
             "Peça usada onde o ramal se bifurca. Y é o padrão para esgoto e "
             "pluvial; use tê na ventilação. Aplica ao ramal selecionado.")
@@ -6296,45 +6598,45 @@ class HidraulicaPanel(QWidget):
         lay.addWidget(secao_j)
 
         # ===== 3 · INSERIR PEÇA NO EIXO =====
-        secao_p, lay_p = self._secao("3 · Inserir peça no eixo", "hid.inserir")
+        secao_p, lay_p = self._secao(tr("s3"), "hid.inserir")
 
-        lay_p.addWidget(QLabel("Registro"))
+        lay_p.addWidget(QLabel(tr("registro")))
         self.cmb_reg = QComboBox()
         for k, v in REGISTROS.items():
-            self.cmb_reg.addItem(v["nome"], k)
+            self.cmb_reg.addItem(nome_registro(k), k)
         self.cmb_reg.setCurrentIndex(1)          # esfera
         self.cmb_reg.currentIndexChanged.connect(self._trocar_registro)
         lay_p.addWidget(self.cmb_reg)
 
-        lay_p.addWidget(QLabel("Lado da manopla"))
+        lay_p.addWidget(QLabel(tr("lado_manopla")))
         self.cmb_lado = QComboBox()
         for i, rot in enumerate(("0°", "90°", "180°", "270°")):
             self.cmb_lado.addItem(rot, i)
         self.cmb_lado.currentIndexChanged.connect(self._trocar_lado)
         lay_p.addWidget(self.cmb_lado)
 
-        lay_p.addWidget(QLabel("Acabamento"))
+        lay_p.addWidget(QLabel(tr("acabamento")))
         self.cmb_acab = QComboBox()
-        self.cmb_acab.addItem("Com acabamento", True)
-        self.cmb_acab.addItem("Sem acabamento", False)
+        self.cmb_acab.addItem(tr("com_acab"), True)
+        self.cmb_acab.addItem(tr("sem_acab"), False)
         self.cmb_acab.currentIndexChanged.connect(self._trocar_acab)
         lay_p.addWidget(self.cmb_acab)
 
-        lay_p.addWidget(QLabel("Fixação (esfera)"))
+        lay_p.addWidget(QLabel(tr("fixacao")))
         self.cmb_fix = QComboBox()
-        self.cmb_fix.addItem("Rosqueável", "roscavel")
-        self.cmb_fix.addItem("Soldável", "soldavel")
+        self.cmb_fix.addItem(tr("roscavel"), "roscavel")
+        self.cmb_fix.addItem(tr("soldavel"), "soldavel")
         self.cmb_fix.currentIndexChanged.connect(self._trocar_fix)
         lay_p.addWidget(self.cmb_fix)
 
-        self.bt_registro = QPushButton("Inserir registro no eixo")
+        self.bt_registro = QPushButton(tr("bt_registro"))
         self.bt_registro.setToolTip(
             "Depois de clicar, clique sobre o eixo do ramal: o registro parte "
             "o trecho e ocupa o vão (o tubo recua meia peça de cada lado).")
         self.bt_registro.clicked.connect(self._inserir_registro)
         lay_p.addWidget(self.bt_registro)
 
-        self.bt_transp = QPushButton("Inserir curva de transposição")
+        self.bt_transp = QPushButton(tr("bt_transp"))
         self.bt_transp.setToolTip(
             "Clique sobre o eixo: a curva de transposição parte o trecho e "
             "faz o «pulo» (desvio), como um registro. Cotas do fabricante.")
@@ -6346,7 +6648,7 @@ class HidraulicaPanel(QWidget):
             self.cmb_transp.addItem(f"Bitola {v['D']} mm", k)
         lay_p.addWidget(self.cmb_transp)
 
-        lay_p.addWidget(QLabel("Lado da curva de transposição"))
+        lay_p.addWidget(QLabel(tr("lado_transp")))
         self.cmb_transp_lado = QComboBox()
         for i, rot in enumerate(("0°", "90°", "180°", "270°")):
             self.cmb_transp_lado.addItem(rot, i)
@@ -6356,7 +6658,7 @@ class HidraulicaPanel(QWidget):
         lay_p.addWidget(self.cmb_transp_lado)
 
         # ===== CAIXAS =====
-        lay_p.addWidget(QLabel("Caixa"))
+        lay_p.addWidget(QLabel(tr("caixa")))
         self.cmb_caixa_tipo = QComboBox()
         for k, v in CAIXAS.items():
             # A girafável NÃO aparece na lista: ela não é um tipo à parte
@@ -6377,7 +6679,7 @@ class HidraulicaPanel(QWidget):
         lay_p.addWidget(self.cmb_caixa_bitola)
         self._trocar_tipo_caixa()
 
-        self.bt_caixa = QPushButton("Inserir caixa (clique no ponto)")
+        self.bt_caixa = QPushButton(tr("bt_caixa"))
         self.bt_caixa.setToolTip(
             "Clique no ponto da caixa, ou sobre um círculo desenhado: o "
             "diâmetro do círculo vira a bitola da caixa.")
@@ -6386,9 +6688,9 @@ class HidraulicaPanel(QWidget):
         lay.addWidget(secao_p)
 
         # ===== 4 · LISTAS E ORÇAMENTO =====
-        secao_l, lay_l = self._secao("4 · Listas e orçamento", "hid.listas")
+        secao_l, lay_l = self._secao(tr("s4"), "hid.listas")
 
-        self.btn_lista = QPushButton("Salvar lista de materiais (JSON/CSV)")
+        self.btn_lista = QPushButton(tr("bt_lista"))
         self.btn_lista.setToolTip(
             "Gera orcamento_hidraulico.json e .csv NA PASTA DO .igz: tubos por "
             "DN (com nº de barras de 6 m), peças, registros e luvas, por "
@@ -6396,7 +6698,7 @@ class HidraulicaPanel(QWidget):
         self.btn_lista.clicked.connect(lambda: _salvar_lista(self.app))
         lay_l.addWidget(self.btn_lista)
 
-        self.btn_pdf = QPushButton("Gerar PDF da lista de materiais")
+        self.btn_pdf = QPushButton(tr("bt_pdf"))
         self.btn_pdf.setToolTip(
             "Grava lista_materiais.pdf (A4 paisagem) na mesma pasta do .igz, "
             "junto com o JSON/CSV.")
@@ -6405,8 +6707,8 @@ class HidraulicaPanel(QWidget):
         lay.addWidget(secao_l)
 
         # ===== RESUMO (dobrável) =====
-        secao_r, lay_r = self._secao("Resumo de tubos e peças", "hid.resumo")
-        lay_r.addWidget(QLabel("Tubos no documento"))
+        secao_r, lay_r = self._secao(tr("sr"), "hid.resumo")
+        lay_r.addWidget(QLabel(tr("tubos_doc")))
         self.lista = QLabel("—")
         self.lista.setWordWrap(True)
         lay_r.addWidget(self.lista)
@@ -6416,7 +6718,7 @@ class HidraulicaPanel(QWidget):
         lay_r.addWidget(self.resumo)
 
         lay_r.addSpacing(6)
-        self.titulo_pecas = QLabel("Peças (pelos ângulos do eixo)")
+        self.titulo_pecas = QLabel(tr("pecas_titulo"))
         f2 = self.titulo_pecas.font()
         f2.setBold(True)
         self.titulo_pecas.setFont(f2)
@@ -6436,7 +6738,7 @@ class HidraulicaPanel(QWidget):
         self.juntas.setWordWrap(True)
         self.juntas.setStyleSheet(
             "QLabel { color:#5a6672; font-size:11px; }")
-        lay_r.addWidget(QLabel("Juntas detectadas"))
+        lay_r.addWidget(QLabel(tr("juntas_titulo")))
         lay_r.addWidget(self.juntas)
         lay.addWidget(secao_r)
 
@@ -6765,11 +7067,11 @@ class HidraulicaPanel(QWidget):
         dlg.setWindowTitle("Alternativas da peça")
         lay = QVBoxLayout(dlg)
         lay.addWidget(QLabel(
-            f"{PECAS_NOMES.get(d.get('tipo'), d.get('tipo'))} DN{d.get('dn')}"
+            f"{nome_peca(d.get("tipo"))} DN{d.get("dn")}"
             f" · {', '.join(d.get('ramais') or [])}"))
         for a in alts:
             b = QPushButton(
-                f"{PECAS_NOMES.get(a['tipo'], a['tipo'])} · {a['codigo']}"
+                f"{nome_peca(a["tipo"])} · {a['codigo']}"
                 + (f" ({FIXACOES.get(a.get('fixacao'), a.get('fixacao'))})"
                    if a.get("fixacao") else ""))
             b.clicked.connect(
@@ -7157,6 +7459,13 @@ def _normalizar_catalogo() -> None:
 
 
 def setup(app) -> None:
+    # O português é a BASE: as tabelas `pt` são os próprios dicionários,
+    # então nada muda para quem já usa a extensão.
+    NOMES_PECA["pt"] = dict(PECAS_NOMES)
+    NOMES_REGISTRO["pt"] = dict(REGISTROS_NOMES)
+    NOMES_LUVA["pt"] = dict(LUVA_NOMES)
+    # idioma do IngeTrazo, se ele expuser um; senão fica em português
+    definir_idioma(_ler_idioma_do_host(app))
     _normalizar_catalogo()
     panel = HidraulicaPanel(app)
     app.add_panel("Hidráulica", panel, icon=None)
