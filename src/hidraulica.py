@@ -66,7 +66,7 @@ KEY = "hidraulica"
 #: Versão da extensão. Aparece no painel: se o número não bater com o do
 #: arquivo instalado, o IngeTrazo ainda está com a versão antiga carregada
 #: (extensão só é lida no startup).
-VERSAO = "3.9"
+VERSAO = "3.10"
 
 # ---------------------------------------------------------------------------
 # IDIOMA
@@ -2555,16 +2555,128 @@ CATALOGO_TIGRE = [
     {"codigo": "te_reducao-60x32-sold", "tipo": "te_reducao", "angulo": 90, "dn": [60], "dn_j": 32, "fixacao": "soldavel", "material": "pvc", "sistema": ['AF', 'AQ'], "norma": "NBR 8160:1999", "preco": {"origem": "SINAPI SP Out/2026", "valor": 8.42}},
     {"codigo": "te_reducao-60x40-sold", "tipo": "te_reducao", "angulo": 90, "dn": [60], "dn_j": 40, "fixacao": "soldavel", "material": "pvc", "sistema": ['AF', 'AQ'], "norma": "NBR 8160:1999", "preco": {"origem": "SINAPI SP Out/2026", "valor": 8.42}},
     {"codigo": "te_reducao-60x50-sold", "tipo": "te_reducao", "angulo": 90, "dn": [60], "dn_j": 50, "fixacao": "soldavel", "material": "pvc", "sistema": ['AF', 'AQ'], "norma": "NBR 8160:1999", "preco": {"origem": "SINAPI SP Out/2026", "valor": 8.42}},
-    {"codigo": "luva_reducao-25x20-sold", "tipo": "luva_reducao", "angulo": 0, "dn": [25], "dn_j": 20, "fixacao": "soldavel", "material": "pvc", "sistema": ['AF', 'AQ'], "norma": "NBR 8160:1999", "preco": {"origem": "SINAPI SP Out/2026", "valor": 4.0}},
-    {"codigo": "luva_reducao-32x25-sold", "tipo": "luva_reducao", "angulo": 0, "dn": [32], "dn_j": 25, "fixacao": "soldavel", "material": "pvc", "sistema": ['AF', 'AQ'], "norma": "NBR 8160:1999", "preco": {"origem": "SINAPI SP Out/2026", "valor": 4.93}},
-    {"codigo": "luva_reducao-40x32-sold", "tipo": "luva_reducao", "angulo": 0, "dn": [40], "dn_j": 32, "fixacao": "soldavel", "material": "pvc", "sistema": ['AF', 'AQ'], "norma": "NBR 8160:1999", "preco": {"origem": "SINAPI SP Out/2026", "valor": 5.96}},
-    {"codigo": "luva_reducao-50x40-sold", "tipo": "luva_reducao", "angulo": 0, "dn": [50], "dn_j": 40, "fixacao": "soldavel", "material": "pvc", "sistema": ['AF', 'AQ'], "norma": "NBR 8160:1999", "preco": {"origem": "SINAPI SP Out/2026", "valor": 7.21}},
-    {"codigo": "luva_reducao-60x50-sold", "tipo": "luva_reducao", "angulo": 0, "dn": [60], "dn_j": 50, "fixacao": "soldavel", "material": "pvc", "sistema": ['AF', 'AQ'], "norma": "NBR 8160:1999", "preco": {"origem": "SINAPI SP Out/2026", "valor": 8.42}},
-    {"codigo": "bucha_reducao-25x20-sold", "tipo": "bucha_reducao", "angulo": 0, "dn": [25], "dn_j": 20, "fixacao": "soldavel", "material": "pvc", "sistema": ['AF', 'AQ'], "norma": "NBR 8160:1999", "preco": {"origem": "SINAPI SP Out/2026", "valor": 4.0}},
-    {"codigo": "bucha_reducao-32x25-sold", "tipo": "bucha_reducao", "angulo": 0, "dn": [32], "dn_j": 25, "fixacao": "soldavel", "material": "pvc", "sistema": ['AF', 'AQ'], "norma": "NBR 8160:1999", "preco": {"origem": "SINAPI SP Out/2026", "valor": 4.93}},
-    {"codigo": "bucha_reducao-40x32-sold", "tipo": "bucha_reducao", "angulo": 0, "dn": [40], "dn_j": 32, "fixacao": "soldavel", "material": "pvc", "sistema": ['AF', 'AQ'], "norma": "NBR 8160:1999", "preco": {"origem": "SINAPI SP Out/2026", "valor": 5.96}},
-    {"codigo": "bucha_reducao-50x40-sold", "tipo": "bucha_reducao", "angulo": 0, "dn": [50], "dn_j": 40, "fixacao": "soldavel", "material": "pvc", "sistema": ['AF', 'AQ'], "norma": "NBR 8160:1999", "preco": {"origem": "SINAPI SP Out/2026", "valor": 7.21}},
-    {"codigo": "bucha_reducao-60x50-sold", "tipo": "bucha_reducao", "angulo": 0, "dn": [60], "dn_j": 50, "fixacao": "soldavel", "material": "pvc", "sistema": ['AF', 'AQ'], "norma": "NBR 8160:1999", "preco": {"origem": "SINAPI SP Out/2026", "valor": 8.42}},
+    # ---------------------------------------------------------
+    # REDUÇÕES — duas peças DIFERENTES, e o catálogo trazia as
+    # duas com o mesmo preço (erro). Bucha encaixa dentro da bolsa
+    # de outra conexão; luva une dois tubos, com bolsa nas duas
+    # pontas. Preços: média da faixa de mercado informada pelo
+    # usuário em 12/2026 — ESTIMATIVA, marca «a confirmar».
+    # ---------------------------------------------------------
+    {"codigo": "luva_reducao-25x20-sold", "tipo": "luva_reducao", "angulo": 0.0,
+     "dn": [25], "dn_j": 20,
+     "fixacao": "soldavel", "material": "pvc", "sistema": ['AF', 'AQ'],
+     "norma": "NBR 5648",
+     "preco": {"origem": "a confirmar", "valor": 2.20}},
+    {"codigo": "luva_reducao-32x25-sold", "tipo": "luva_reducao", "angulo": 0.0,
+     "dn": [32], "dn_j": 25,
+     "fixacao": "soldavel", "material": "pvc", "sistema": ['AF', 'AQ'],
+     "norma": "NBR 5648",
+     "preco": {"origem": "a confirmar", "valor": 3.75}},
+    {"codigo": "luva_reducao-40x32-sold", "tipo": "luva_reducao", "angulo": 0.0,
+     "dn": [40], "dn_j": 32,
+     "fixacao": "soldavel", "material": "pvc", "sistema": ['AF', 'AQ'],
+     "norma": "NBR 5648",
+     "preco": {"origem": "a confirmar", "valor": 7.00}},
+    {"codigo": "luva_reducao-50x25-sold", "tipo": "luva_reducao", "angulo": 0.0,
+     "dn": [50], "dn_j": 25,
+     "fixacao": "soldavel", "material": "pvc", "sistema": ['AF', 'AQ'],
+     "norma": "NBR 5648",
+     "preco": {"origem": "a confirmar", "valor": 9.25}},
+    {"codigo": "luva_reducao-50x32-sold", "tipo": "luva_reducao", "angulo": 0.0,
+     "dn": [50], "dn_j": 32,
+     "fixacao": "soldavel", "material": "pvc", "sistema": ['AF', 'AQ'],
+     "norma": "NBR 5648",
+     "preco": {"origem": "a confirmar", "valor": 10.00}},
+    {"codigo": "luva_reducao-50x40-sold", "tipo": "luva_reducao", "angulo": 0.0,
+     "dn": [50], "dn_j": 40,
+     "fixacao": "soldavel", "material": "pvc", "sistema": ['AF', 'AQ'],
+     "norma": "NBR 5648",
+     "preco": {"origem": "a confirmar", "valor": 11.00}},
+    {"codigo": "luva_reducao-60x50-sold", "tipo": "luva_reducao", "angulo": 0.0,
+     "dn": [60], "dn_j": 50,
+     "fixacao": "soldavel", "material": "pvc", "sistema": ['AF', 'AQ'],
+     "norma": "NBR 5648",
+     "preco": {"origem": "a confirmar", "valor": 20.00}},
+    {"codigo": "bucha_reducao-25x20-sold", "tipo": "bucha_reducao", "angulo": 0.0,
+     "dn": [25], "dn_j": 20,
+     "fixacao": "soldavel", "material": "pvc", "sistema": ['AF', 'AQ'],
+     "norma": "NBR 5648",
+     "preco": {"origem": "a confirmar", "valor": 1.30}},
+    {"codigo": "bucha_reducao-32x20-sold", "tipo": "bucha_reducao", "angulo": 0.0,
+     "dn": [32], "dn_j": 20,
+     "fixacao": "soldavel", "material": "pvc", "sistema": ['AF', 'AQ'],
+     "norma": "NBR 5648",
+     "preco": {"origem": "a confirmar", "valor": 3.35}},
+    {"codigo": "bucha_reducao-32x25-sold", "tipo": "bucha_reducao", "angulo": 0.0,
+     "dn": [32], "dn_j": 25,
+     "fixacao": "soldavel", "material": "pvc", "sistema": ['AF', 'AQ'],
+     "norma": "NBR 5648",
+     "preco": {"origem": "a confirmar", "valor": 2.15}},
+    {"codigo": "bucha_reducao-40x25-sold", "tipo": "bucha_reducao", "angulo": 0.0,
+     "dn": [40], "dn_j": 25,
+     "fixacao": "soldavel", "material": "pvc", "sistema": ['AF', 'AQ'],
+     "norma": "NBR 5648",
+     "preco": {"origem": "a confirmar", "valor": 6.75}},
+    {"codigo": "bucha_reducao-40x32-sold", "tipo": "bucha_reducao", "angulo": 0.0,
+     "dn": [40], "dn_j": 32,
+     "fixacao": "soldavel", "material": "pvc", "sistema": ['AF', 'AQ'],
+     "norma": "NBR 5648",
+     "preco": {"origem": "a confirmar", "valor": 5.40}},
+    {"codigo": "bucha_reducao-50x25-sold", "tipo": "bucha_reducao", "angulo": 0.0,
+     "dn": [50], "dn_j": 25,
+     "fixacao": "soldavel", "material": "pvc", "sistema": ['AF', 'AQ'],
+     "norma": "NBR 5648",
+     "preco": {"origem": "a confirmar", "valor": 7.50}},
+    {"codigo": "bucha_reducao-50x32-sold", "tipo": "bucha_reducao", "angulo": 0.0,
+     "dn": [50], "dn_j": 32,
+     "fixacao": "soldavel", "material": "pvc", "sistema": ['AF', 'AQ'],
+     "norma": "NBR 5648",
+     "preco": {"origem": "a confirmar", "valor": 8.50}},
+    {"codigo": "bucha_reducao-50x40-sold", "tipo": "bucha_reducao", "angulo": 0.0,
+     "dn": [50], "dn_j": 40,
+     "fixacao": "soldavel", "material": "pvc", "sistema": ['AF', 'AQ'],
+     "norma": "NBR 5648",
+     "preco": {"origem": "a confirmar", "valor": 7.90}},
+    {"codigo": "bucha_reducao-60x50-sold", "tipo": "bucha_reducao", "angulo": 0.0,
+     "dn": [60], "dn_j": 50,
+     "fixacao": "soldavel", "material": "pvc", "sistema": ['AF', 'AQ'],
+     "norma": "NBR 5648",
+     "preco": {"origem": "a confirmar", "valor": 15.30}},
+    {"codigo": "bucha_reducao-75x50-sold", "tipo": "bucha_reducao", "angulo": 0.0,
+     "dn": [75], "dn_j": 50,
+     "fixacao": "soldavel", "material": "pvc", "sistema": ['AF', 'AQ'],
+     "norma": "NBR 5648",
+     "preco": {"origem": "a confirmar", "valor": 34.00}},
+    {"codigo": "reducao-excentrica-50x40-sold", "tipo": "reducao", "angulo": 0.0,
+     "dn": [50], "dn_j": 40,
+     "fixacao": "soldavel", "material": "pvc", "sistema": ['EG', 'PL'],
+     "norma": "NBR 8160:1999",
+     "excentrica": True,
+     "preco": {"origem": "a confirmar", "valor": 7.00}},
+    {"codigo": "reducao-excentrica-75x50-sold", "tipo": "reducao", "angulo": 0.0,
+     "dn": [75], "dn_j": 50,
+     "fixacao": "soldavel", "material": "pvc", "sistema": ['EG', 'PL'],
+     "norma": "NBR 8160:1999",
+     "excentrica": True,
+     "preco": {"origem": "a confirmar", "valor": 9.50}},
+    {"codigo": "reducao-excentrica-100x50-sold", "tipo": "reducao", "angulo": 0.0,
+     "dn": [100], "dn_j": 50,
+     "fixacao": "soldavel", "material": "pvc", "sistema": ['EG', 'PL'],
+     "norma": "NBR 8160:1999",
+     "excentrica": True,
+     "preco": {"origem": "a confirmar", "valor": 9.25}},
+    {"codigo": "reducao-excentrica-100x75-sold", "tipo": "reducao", "angulo": 0.0,
+     "dn": [100], "dn_j": 75,
+     "fixacao": "soldavel", "material": "pvc", "sistema": ['EG', 'PL'],
+     "norma": "NBR 8160:1999",
+     "excentrica": True,
+     "preco": {"origem": "a confirmar", "valor": 10.75}},
+    {"codigo": "reducao-excentrica-150x100-sold", "tipo": "reducao", "angulo": 0.0,
+     "dn": [150], "dn_j": 100,
+     "fixacao": "soldavel", "material": "pvc", "sistema": ['EG', 'PL'],
+     "norma": "NBR 8160:1999",
+     "excentrica": True,
+     "preco": {"origem": "a confirmar", "valor": 41.50}},
 ]
 
 #: Esgoto também usa DN 40/50/60 (a série começa em 40): os itens pequenos
@@ -2620,6 +2732,14 @@ CATALOGO = CATALOGO_TIGRE + [
     # Esgoto também usa DN 40/50/60: normaliza o sistema dos itens pequenos.
     {"codigo": "te-reducao-100x50-sold", "tipo": "te_reducao", "angulo": 90.0,
      "dn": [100], "dn_j": 50,
+     "fixacao": "soldavel", "material": "pvc", "sistema": ["EG", "PL"],
+     "norma": "NBR 8160:1999",
+     "preco": {"origem": "NC", "valor": 24.00}},
+    # 100 x 40: a ligação de um ramal DN40 (lavatório, bidê, tanque) num
+    # coletor DN100. A NBR 8160 permite a entrada com redução desde que o
+    # diâmetro do ramal não seja maior que a metade do coletor: 40 ≤ 100/2.
+    {"codigo": "te-reducao-100x40-sold", "tipo": "te_reducao", "angulo": 90.0,
+     "dn": [100], "dn_j": 40,
      "fixacao": "soldavel", "material": "pvc", "sistema": ["EG", "PL"],
      "norma": "NBR 8160:1999",
      "preco": {"origem": "NC", "valor": 24.00}},
@@ -3017,8 +3137,117 @@ def _cone(pa: QVector3D, pb: QVector3D, ra: float, rb: float,
 #: Fatores da geometria da PEÇA (não do tubo). A peça é mais encorpada que o
 #: tubo e tem um SOQUETE alargado na ponta — é o que faz ela ler como peça de
 #: verdade, e não como um tubo dobrado.
-FATOR_CORPO = 1.28        # raio do corpo da peça
-FATOR_SOQUETE = 1.45      # raio do soquete (a aba que recebe o tubo)
+#: REDUCAO_EG — (DN maior, DN menor, cota A, ...) em mm.
+REDUCAO_EG = {
+    (50, 40, 77.0, 26.0, 30.0),
+    (75, 50, 108.5, 39.0, 52.0),
+    (100, 50, 130.5, 39.0, 59.0),
+    (100, 75, 122.0, 44.0, 59.0),
+    (150, 100, 148.9, 50.0, 67.0),
+    (200, 150, 163.5, 60.0, 77.0),
+}
+
+#: BUCHA_AF — (DN maior, DN menor, cota A, ...) em mm.
+BUCHA_AF = {
+    (25, 20, 18.5, 14.5, True),
+    (32, 20, 44.0, 14.5, False),
+    (32, 25, 22.0, 17.5, True),
+    (40, 25, 51.8, 17.5, False),
+    (40, 32, 26.0, 21.5, True),
+    (50, 25, 61.0, 17.5, False),
+    (50, 32, 61.3, 21.5, False),
+    (50, 40, 31.0, 26.0, True),
+    (60, 50, 71.8, 31.0, False),
+    (75, 50, 85.5, 31.0, False),
+}
+
+#: LUVA_AF — (DN maior, DN menor, cota A, ...) em mm.
+LUVA_AF = {
+    (25, 20, 41.0, 17.5, 14.5),
+    (32, 25, 53.0, 21.5, 17.5),
+    (40, 32, 68.0, 26.0, 21.5),
+    (50, 25, 65.0, 31.0, 17.5),
+    (50, 32, 70.0, 31.0, 21.5),
+    (50, 40, 72.0, 31.0, 26.0),
+    (60, 50, 72.5, 35.5, 31.0),
+    # ESGOTO (série normal, branco). A tabela do fabricante dá, nesta
+    # família, a bolsa MAIOR antes da menor — por isso a ordem aqui é
+    # (A, maior, menor), e a função de baixo confere qual é qual pelo
+    # tamanho, em vez de confiar na posição.
+    (75, 50, 108.5, 52.0, 39.0),
+    (100, 50, 130.5, 59.0, 39.0),
+    (100, 75, 122.0, 59.0, 44.0),
+    (150, 100, 148.9, 67.0, 50.0),
+}
+
+
+def comprimento_da_reducao(dns, tipo: str = "reducao") -> float:
+    """O comprimento REAL da peça (cota A), em metros.
+
+    Vem da tabela do fabricante; sem ela, cai no valor por fórmula. É o
+    que faz o tubo recuar o quanto deve: com o comprimento certo, a peça
+    encaixa sem deixar folga nem invadir o vizinho.
+    """
+    try:
+        D = max(dns)
+        d = min(dns)
+    except Exception:  # noqa: BLE001
+        return 0.0
+    tabela = {"reducao": REDUCAO_EG, "bucha_reducao": BUCHA_AF,
+              "luva_reducao": LUVA_AF,
+              "luva": LUVA_AF}.get(tipo) or []
+    for it in tabela:
+        if it[0] == D and it[1] == d:
+            return it[2] / 1000.0
+    return 0.0
+
+
+def bolsas_da_reducao(dns, tipo: str = "reducao") -> tuple:
+    """As profundidades das bolsas (lado maior, lado menor), em metros."""
+    try:
+        D = max(dns)
+        d = min(dns)
+    except Exception:  # noqa: BLE001
+        return 0.0, 0.0
+    tabela = {"reducao": REDUCAO_EG, "bucha_reducao": BUCHA_AF,
+              "luva_reducao": LUVA_AF,
+              "luva": LUVA_AF}.get(tipo) or []
+    for it in tabela:
+        if it[0] == D and it[1] == d:
+            if len(it) >= 5:
+                # A ORDEM das duas bolsas muda entre as tabelas (a de
+                # esgoto lista a maior primeiro, a de água a menor). Em
+                # vez de confiar na posição, ordena pelo TAMANHO: assim
+                # vale para qualquer tabela que se acrescente.
+                b1, b2 = float(it[3]), float(it[4])
+                return max(b1, b2) / 1000.0, min(b1, b2) / 1000.0
+            return it[3] / 1000.0, it[3] / 1000.0
+    return 0.0, 0.0
+
+
+#: Fatores do perfil da REDUÇÃO, MEDIDOS no sólido do usuário
+#: («resolvido 100x75», 313 faces). Substituem a estimativa anterior, que
+#: deixava o corpo pequeno mais fino que o tubo grande e sumia com a
+#: angulação:
+#:   bolsa 67,8 / DN100(50) = 1,356   corpo 56,3 / 50 = 1,126
+#:   bolsa 53,6 / DN75(37,5) = 1,429  corpo 44,4 / 37,5 = 1,184
+FATOR_CORPO = 1.126       # raio do corpo (lado maior)
+FATOR_SOQUETE = 1.356     # raio da bolsa (lado maior)
+FATOR_CORPO_MENOR = 1.184     # corpo do lado reduzido
+FATOR_SOQUETE_MENOR = 1.429   # bolsa do lado reduzido
+#: A angulação entre os dois corpos: 16,6 mm no desenho de 132 mm = 12,6 %
+FATIA_ANGULACAO = 0.126
+#: Numa entrada REDUZIDA o corpo pequeno fica pequeno demais (DN50 daria
+#: raio 32 mm, mais fino que o tubo de DN100, que tem 50) e o degrau some.
+#: Aqui o corpo pequeno é elevado ao menos a 1,6 x o raio do SEU tubo — a
+#: proporção da peça de fábrica, em que o corpo menor ainda envolve o tubo
+#: com folga. Sem isto a redução lia como um tubo solto entre duas abas.
+FATOR_CORPO_REDUZIDO = 1.60     # raio do corpo MENOR (entrada reduzida)
+#: No corte do usuário o corpo menor tem 52,34 para 66,02 do maior = 0,793.
+#: Com a proporção só do DN, DN75/100 daria 0,75 — perto, mas o desenho é
+#: a medida real da peça; esta razão garante que o degrau apareça sempre,
+#: seja qual for a diferença entre as bitolas.
+RAZAO_CORPO_REDUZIDO = 0.79
 
 
 #: Ângulo máximo (graus) para uma aresta longitudinal ficar suave. 40° é o
@@ -3178,6 +3407,57 @@ PONTO_RESTAURACAO = (_salvar_estado_referencia() if DESENVOLVEDOR else None)
 def _dn_de(dns) -> float:
     """O DN de referência de uma lista de bitolas (mm)."""
     return float(max(dns)) if dns else float(DN_REF)
+
+
+def _dn_do_vizinho(dns, i: int) -> float:
+    """O DN do i-ésimo lado da peça (a lista pode ter 1 só, repetido)."""
+    try:
+        if len(dns) > i:
+            return float(dns[i])
+        return float(dns[0]) if dns else float(DN_REF)
+    except Exception:  # noqa: BLE001
+        return float(DN_REF)
+
+
+def _anel_entre(p: QVector3D, eixo: QVector3D, r_fora: float,
+                r_dentro: float, esp: float, lados: int = 16):
+    """A face ANULAR no degrau de uma redução (coroa circular PLANA).
+
+    É o que faz a peça ler como redução e não como dois tubos soltos: em
+    vez de um anel oco (que deixa aresta aberta), cada lado é fechado com
+    uma coroa de duas faces — a de cima e a de baixo coincidem, o que dá
+    um «sanduíche» de espessura zero e mantém a malha fechada.
+    """
+    import math
+
+    e = _un(eixo)
+    aux = QVector3D(0, 0, 1) if abs(e.z()) < 0.9 else QVector3D(1, 0, 0)
+    u = _un(QVector3D.crossProduct(e, aux))
+    v = _un(QVector3D.crossProduct(e, u))
+    r_fora = max(r_fora, r_dentro + 1e-3)
+    r_dentro = max(r_dentro, 1e-4)
+    d = e * max(0.001, esp)          # duas faces a uma espessura de parede
+    ob, ib = [], []
+    ob2, ib2 = [], []
+    for i in range(lados):
+        g = 2 * math.pi * i / lados
+        rad = u * math.cos(g) + v * math.sin(g)
+        ob.append(p + rad * r_fora)
+        ib.append(p + rad * r_dentro)
+        ob2.append(p + d + rad * r_fora)
+        ib2.append(p + d + rad * r_dentro)
+    faces = []
+    for i in range(lados):
+        j = (i + 1) % lados
+        # a coroa de baixo (fecha o corpo maior)
+        faces.append([ob[i], ob[j], ib[j], ib[i]])
+        # a coroa de cima (fecha o corpo menor, do outro lado)
+        faces.append([ib2[i], ib2[j], ob2[j], ob2[i]])
+        # a parede lateral do degrau (externa)
+        faces.append([ob2[i], ob2[j], ob[j], ob[i]])
+        # a parede lateral interna
+        faces.append([ib[i], ib[j], ib2[j], ib2[i]])
+    return faces
 
 
 def _t_da_peca(dns, tipo: str = "joelho90") -> float:
@@ -3404,19 +3684,33 @@ def _frames(pts):
     return frames
 
 
-def _sweep_oca(pontos, raio: float, esp: float, lados: int = 16):
+def _sweep_oca(pontos, raio, esp: float, lados: int = 16):
     """Varre um anel OCO ao longo da polilinha, fechando as duas pontas.
 
     Uma única casca estanque (sem tampa interna a cada segmento): os anéis
     usam referenciais por transporte paralelo, então a superfície não torce.
+
+    ``raio`` pode ser um número (tubo) ou uma LISTA, um raio por ponto —
+    é assim que a REDUÇÃO vira uma casca só, com o degrau no meio, em vez
+    de dois corpos colados (que deixam tampa dentro do sólido e a malha
+    deixa de ser fechada).
     """
-    pts = [QVector3D(*p) for p in pontos]
+    pts = [p if isinstance(p, QVector3D) else QVector3D(*p) for p in pontos]
     if len(pts) < 2:
         return []
+    if isinstance(raio, (int, float)):
+        raios = [float(raio)] * len(pts)
+    else:
+        raios = [float(x) for x in raio]
+        if len(raios) != len(pts):
+            raios = [float(max(raios))] * len(pts)
     frames = _frames(pts)
-    esp = max(1e-4, min(esp, raio * 0.8))
-    ao = [_anel(p, raio, f[0], f[1], lados) for p, f in zip(pts, frames)]
-    ai = [_anel(p, raio - esp, f[0], f[1], lados) for p, f in zip(pts, frames)]
+    ao = []
+    ai = []
+    for p, f, rr in zip(pts, frames, raios):
+        e = max(1e-4, min(esp, rr * 0.8))
+        ao.append(_anel(p, rr, f[0], f[1], lados))
+        ai.append(_anel(p, rr - e, f[0], f[1], lados))
     faces = []
     for k in range(len(pts) - 1):
         for i in range(lados):
@@ -3564,6 +3858,16 @@ def _gerar_peca_bruta(tipo, no, vizinhos, dns, fixacao="soldavel",
     r = [(d / 2.0) / 1000.0 for d in dns]
     dn = _dn_de(dns)
     T = _t_da_peca(dns, tipo)           # trecho reto da peça (e recuo do tubo)
+    # Nas REDUÇÕES o comprimento é o da TABELA do fabricante (cota A), não
+    # o da fórmula: a peça real é curta e grossa, e é o comprimento que
+    # decide quanto o tubo recua. Sem isto a peça fica longa e fina, e o
+    # degrau some na vista.
+    if tipo in ("reducao", "bucha_reducao", "luva_reducao", "luva"):
+        _T_tab = comprimento_da_reducao(dns, tipo)
+        if _T_tab > 0:
+            T = _T_tab
+    _BOLSA_MAIOR, _BOLSA_MENOR = bolsas_da_reducao(dns, tipo)
+    # (a tabela da redução é (D, d, A, B_menor, C_maior): o 4º é a MENOR)
     rb = max(r) * FATOR_CORPO           # raio do corpo
     rs = max(r) * FATOR_SOQUETE         # raio do soquete
     esp = _esp_da_peca(dn)              # espessura de parede
@@ -3743,6 +4047,11 @@ def _gerar_peca_bruta(tipo, no, vizinhos, dns, fixacao="soldavel",
 
     if tipo == "luva":
         # Dois extremos que se encontram: uma luva reta entre eles.
+        #
+        # SE OS DNs DIFEREM, a peça é uma LUVA DE REDUÇÃO: o corpo tem o
+        # diâmetro de cada lado e o degrau no meio — a mesma forma da
+        # redução. Antes usava um raio só (o maior) e o resultado era um
+        # cilindro reto, que não se lê como redução na viewport.
         pts = list(dict.fromkeys(tuple(v) for v in vizinhos))
         if len(pts) < 2:
             return m
@@ -3751,36 +4060,135 @@ def _gerar_peca_bruta(tipo, no, vizinhos, dns, fixacao="soldavel",
         B = N + _un(QVector3D(*b) - N) * T
         if (A - B).length() < 1e-6:
             return m
-        c = _casca_oca(A, B, rb, esp, lados)
-        if c:
-            _add(c)
-            _suaviza([(A.x(), A.y(), A.z()), (B.x(), B.y(), B.z())], rb, esp)
-        for ponta, dentro in ((A, N), (B, N)):
-            s = _soquete(ponta, dentro, rs, cs, esp, lados)
+        dn_a = _dn_do_vizinho(dns, 0)
+        dn_b = _dn_do_vizinho(dns, 1)
+        if abs(dn_a - dn_b) > 1e-6 and len(r) >= 2:
+            # perfil escalonado, metade para cada corpo
+            if dn_a >= dn_b:
+                p_g, p_p, r_g, r_p = A, B, r[0], r[1]
+            else:
+                p_g, p_p, r_g, r_p = B, A, r[1], r[0]
+            rg = r_g * FATOR_CORPO
+            rp = r_p * FATOR_CORPO_MENOR
+            u = _un(p_p - p_g)
+            L = (p_p - p_g).length()
+            # PERFIL MEDIDO no sólido «resolvido 100x75» do usuário.
+            # Proporções do desenho (metade de 132 mm):
+            #   bolsa   0 .. 13,7  = 10,4 %   ← o anel da boca
+            #   corpo   13,7..61,0 = 35,8 %   ← o corpo GRANDE
+            #   angul.  61,0..77,6 = 12,6 %   ← o cone que une os dois
+            #   menor   77,6..132  = 41,2 %   ← corpo MENOR + bolsa
+            # Importante: o corpo NÃO tem o comprimento da BOLSA (cota C
+            # da tabela) — a bolsa é só o anel da boca. Confundir os dois
+            # fazia o corpo grande ocupar metade da peça e a angulação sair
+            # enorme, com o degrau no lugar errado.
+            corpo_g = max(min(0.358 * L, 0.42 * L), 0.06 * L)
+            ang = max(min(0.126 * L, 0.18 * L), 0.004)
+            c = _sweep_oca(
+                [p_g,
+                 p_g + u * corpo_g,
+                 p_g + u * (corpo_g + ang),
+                 p_p],
+                [rg, rg, rp, rp], esp, lados)
+            if c:
+                _add(c)
+                _suaviza([(p_g.x(), p_g.y(), p_g.z()),
+                          (p_p.x(), p_p.y(), p_p.z())], rg, esp)
+        else:
+            c = _casca_oca(A, B, rb, esp, lados)
+            if c:
+                _add(c)
+                _suaviza([(A.x(), A.y(), A.z()), (B.x(), B.y(), B.z())],
+                         rb, esp)
+        # SOQUETES nas duas bocas. O raio do soquete tem de ser o do SEU
+        # lado: usar o maior (rs) nos dois deixava a aba do lado pequeno
+        # maior que o corpo dele, e o degrau desaparecia — a peça lia como
+        # um tubo grosso com duas abas iguais, não como redução.
+        if abs(dn_a - dn_b) > 1e-6 and len(r) >= 2:
+            # cada bola usa o raio MEDIDO do seu lado (grande 1,356 /
+            # pequeno 1,429 no sólido do usuário)
+            rs_a = r[0] * (FATOR_SOQUETE if dn_a >= dn_b
+                           else FATOR_SOQUETE_MENOR)
+            rs_b = r[1] * (FATOR_SOQUETE if dn_b > dn_a
+                           else FATOR_SOQUETE_MENOR)
+        else:
+            rs_a = rs_b = rs
+        for ponta, dentro, rr in ((A, N, rs_a), (B, N, rs_b)):
+            s = _soquete(ponta, dentro, rr, cs, esp, lados)
             if s:
                 _add(s)
                 _suaviza([(ponta.x(), ponta.y(), ponta.z()),
-                          (dentro.x(), dentro.y(), dentro.z())], rs, esp)
+                          (dentro.x(), dentro.y(), dentro.z())], rr, esp)
         return m
 
     if tipo == "reducao":
+        # REDUÇÃO — a forma da peça real (a foto do catálogo): corpo MAIOR
+        # em metade do comprimento, degrau, e corpo MENOR na outra metade.
+        #
+        # É UMA casca só, com raio por ponto: dois corpos colados deixam
+        # a tampa de um dentro do outro, e a malha deixa de ser fechada
+        # (o Inspetor acusava aresta usada 4 vezes). Com o raio variando
+        # ao longo da MESMA casca, a superfície é contínua.
         if len(vizinhos) < 2:
             return m
         a, b = vizinhos[0], vizinhos[1]
         u = _un(QVector3D(*a) - N)
         v = _un(QVector3D(*b) - N)
-        A = N + u * T
-        B = N + v * T
-        c = _cone_oca(A, B, rb, rb, esp, lados)
-        if c:
-            _add(c)
-            _suaviza([(A.x(), A.y(), A.z()), (B.x(), B.y(), B.z())], rb, esp)
-        for ponta, dentro in ((A, N), (B, N)):
-            s = _soquete(ponta, dentro, rs, cs, esp, lados)
+        dn_a = _dn_do_vizinho(dns, 0)
+        dn_b = _dn_do_vizinho(dns, 1)
+        if dn_a >= dn_b:
+            u_g, u_p = u, v            # grande em A, pequeno em B
+            r_g, r_p = r[0], r[1]
+        else:
+            u_g, u_p = v, u
+            r_g, r_p = r[1], r[0]
+        rg = r_g * FATOR_CORPO
+        # o corpo pequeno precisa de folga maior: com o fator do corpo
+        # comum ele fica mais fino que o tubo do lado grande e o degrau
+        # some na vista
+        rp = r_p * FATOR_CORPO_MENOR
+        # PERFIL medido no corte do usuário (componente «redução 100x75»):
+        # o corpo MAIOR fica no começo (junto à boca grande), o DEGRAU vem
+        # logo depois, e o corpo MENOR segue até a boca pequena. Não é
+        # «metade a metade» em torno do centro: era isso que fazia a peça
+        # sair com o degrau no meio e não ler como redução.
+        #
+        # Proporções tiradas do desenho (148,8 mm de comprimento):
+        #   corpo maior  17,3 mm  = 11,6 %
+        #   degrau        1,7 mm  =  1,1 %
+        #   resto (menor) 129,8 mm
+        # As fatias acompanham as COTAS DE BOLSA da tabela: a bolsa do
+        # lado maior (cota C) define onde acaba o corpo maior.
+        fatia_g = _BOLSA_MAIOR or (0.12 * T)
+        fatia_g = max(min(fatia_g, 0.45 * T), 0.02 * T)
+        trans = max(min(0.02 * T, 0.006), 0.0015)
+        p_boca_g = N + u_g * T
+        p_fim_g = N + u_g * fatia_g
+        p_ini_p = N + u_g * (fatia_g + trans)
+        p_boca_p = N + u_p * T
+        corpo = _sweep_oca(
+            [p_boca_g, p_fim_g, p_ini_p, p_boca_p],
+            [rg, rg, rp, rp], esp, lados)
+        if corpo:
+            _add(corpo)
+            _suaviza([(p_boca_g.x(), p_boca_g.y(), p_boca_g.z()),
+                      (p_fim_g.x(), p_fim_g.y(), p_fim_g.z()),
+                      (p_ini_p.x(), p_ini_p.y(), p_ini_p.z()),
+                      (p_boca_p.x(), p_boca_p.y(), p_boca_p.z())],
+                     rg, esp)
+        # SOQUETES nas duas bocas, cada um com o COMPRIMENTO da sua bolsa
+        # (cota B do lado menor, cota C do lado maior) e o raio do seu
+        # lado. Antes usava o mesmo cs nos dois: a aba tampava o degrau.
+        cs_g = _BOLSA_MAIOR or cs
+        cs_p = _BOLSA_MENOR or cs
+        for ponta, dentro, rr, cc in (
+                (p_boca_g, N, r_g * FATOR_SOQUETE, cs_g),
+                (p_boca_p, N, r_p * FATOR_SOQUETE, cs_p)):
+            s = _soquete(ponta, dentro, rr, cc, esp, lados)
             if s:
                 _add(s)
                 _suaviza([(ponta.x(), ponta.y(), ponta.z()),
-                          (dentro.x(), dentro.y(), dentro.z())], rs, esp)
+                          (dentro.x(), dentro.y(), dentro.z())], rr, esp)
         return m
 
     if tipo == "cruzeta":
@@ -4763,8 +5171,7 @@ class TraçarEixoTool(Tool):
                 n = len(_Estado.nos)
                 comp = comprimento_eixo(_Estado.nos)
                 _flash(ctx.viewport,
-                       f"Seguindo a linha — {n} pontos, {comp:.2f} m. "
-                       f"Enter cria o ramal.")
+                       tr("m_seguindo_linha", n=n, comp=f"{comp:.2f}"))
                 self._hint(ctx.viewport)
                 ctx.viewport.update()
                 return
@@ -4928,7 +5335,7 @@ class TraçarEixoTool(Tool):
     def _finalizar(self, viewport) -> None:
         nos = list(_Estado.nos)
         if len(nos) < 2:
-            _flash(viewport, "Eixo curto demais: precisa de 2 pontos.")
+            _flash(viewport, tr("m_eixo_curto"))
             return
         # Cria direto no viewport: funciona com ou sem painel aberto (a
         # ferramenta também está no menu Extensions, sem painel por perto).
@@ -5330,6 +5737,672 @@ def _locais_do_html() -> list:
         os.path.join(casa, "Downloads", "ListaMateriais.html"),
         os.path.join(casa, "OneDrive", "Downloads", "ListaMateriais.html"),
     ]
+
+
+#: TAMPAS e RALOS que cobrem as caixas — geometria do desenho do usuário,
+#: guardada aqui para os projetos novos terem a mesma peça do projeto de
+#: referência. Cada peça vem com o CENTRO EM (0,0) e a base em z=0, na
+#: medida de fábrica: a extensão posiciona, não redesenha.
+#:
+#: Comprimido (zlib+base64) porque o JSON cru são ~150 KB; assim são ~30 KB.
+ASSETS_B64 = (
+    "eNrsvduq7kqSHvoqZl1LjfKcWY9hfFfURdFUg8HGxm1MQ+N33/FFRGoolREay9e7oeaqORW/UnmI"
+    "8yn//Y//8vf//j///p9Cuf6N/vzxl3//4//843/97//6z//41z/+8te/Xv901RRqO076W7hizQf9"
+    "hf7W+t8OgY5RGfoJmM+2oQiAf+crt8SQPEoLz7HwMIUxCoNLyTH9CbA/rkJakzfo/54Pc5iPa24L"
+    "JFSF1Li8UpuuCX/rCyTqG/zuA8Bj/3zvCTnm3H4eXrG0+npu/dYdWecStsm40/cW7G6RtaE/k2vb"
+    "+9brOq/X53h+xvR4QcZ65qjvDZCx22u3jWfG+89d2A7TmuDpLOj0NuA0NusxRePYHQyxsOnxdqmV"
+    "6A5P42g5vWn2alcUKNFn/R3qDqoziLEOgZTRU3vTrQFWSIj9ErqtEV99vWiAt60gBpTz+0UDbGzr"
+    "Y9HPA3gO9PHcHKeWMJLJJ3PKQ3liLv0NDT113fOa38y3tKYsJmHr39AYgrybRtgYdy6hCkfI7Qrv"
+    "d1O7kp5MquWNJ7GNLCOX3sd4QUMPqenh1PCG0l+KvEvYH/p+QJNr0o5txxfSlfX0+r73Mc0F12uU"
+    "ukmJWFQiEeGV8QbnQO8LmITFDu5tyKpywg9f4KLsNeWeN/lUxlCsi6WUDVxTHIoCpe7IXvPoMjgd"
+    "aa422IXy2Dp0sCfmzasIhzWXJNvh7YbspbeVchB6Dt0+Re8QGQM8BBDkMXDnxjsL7W6UVYztJrYr"
+    "sneTUBw6ERpzSEzI06FOoWyHsIUpODxB+InDTiCUlLpSieN36JPzO2JBuL8jUXagN+LEud6VhcZy"
+    "9aeKWPLVm9IYLfyp5LWhginHnB6CKbQ++UV46hqR5iLMuLQeHlpFooWrIknTeoyU6QXVI2soj4WU"
+    "MNlo6jmXt677UnXvF/bfyxf2D8iU9hnJGvYlyJplyfVxhnK4r7P9EYkvifgjZA0ZK2LbkNqih7tq"
+    "uKGFy9G9Tu7ntI3DFgQx8KPGICPQ9oUFkFoXQiCuMDbAaUF4rPM1mHmqT3LfkeRJCjumPDnQhqob"
+    "8HmmG9U6JL1j264NebrSfv4LU9xIaNsJZyN2jN51Qk9j3DFsETsbmi3QDdcWYbch3Dbl05vzjpOL"
+    "CN4Qc3/39F42uN4q3t+4vUNPF7xj+XbC1gE7PFfAfzv++Je/T+/BEY54JHolH+WoR6O/9WMcgQDh"
+    "CPEI6aDvEvqGepCApM+QvhivI9J78aADjvkgORjrEdsR+0H4na6DVItEw6aDJG8qR6r4QDhyPEjE"
+    "5Ez/KgchOylDDKG/tYMkeOZ/0V/HUS56gH8RPhz0DqZIyk6JB2FrwQj0I0JDwrUCyid1haQwCf8x"
+    "6F/hovmTMkU84Gi0LPoQDU9j0s8DkQxJXvqDv9OqLvpgxsRoMfQvDIGBwkXbwPtA42AnsBXYC2wG"
+    "dgPbgf2gDQm0IyFiw+h3tCmBdiXQtoSIFeF545Ej/kW7FOLg79L3+QnNvOKz9BushV5OF090FMBp"
+    "O0OK+nXsBC01pMRTHJ1/gZOac8v8BIPMmcooNGSquvbETzBM1xVe/ITeSEPXxnPDv/KlK20823Hg"
+    "LDEK/xvQHGQfAs8G/8pRdiXweeBfOeke8ZfwPnaCT4DnB3guuoeBv01PMEecwiXjEJwOU/aYd5PQ"
+    "JeSupy0jEzwPPQNZJ57ME+fdAbxcekaMTYRlhLqEJEHQi8EF08XneIL4Fz4H5OKDpbnRe4VIB58h"
+    "aVPTUeNB/LzSY0JiGq4dpCITayLbcsRjhGNcRx8HUT1xjV6PXg7iKT0dPR5kJfTraONo/WjtIM5P"
+    "jKflg1hmI0QOR7sOki61HyTiiMlVmRbOPih+yp7QfpTE2E/7wjuAJ1HxmJ8QnAbGb/72t/97TB/j"
+    "df0b/Xn7GMU7R3zu+Pkb2MnVgkqT34EG7PwCMt8aImjfj0kfF55ZSd9/Aa+m5riy9B9Q6ldUEImo"
+    "13uJWOlk8l3NsBtIqvE0Hi/Skl/AnNTsTCWpBL+BoecwVYptWKINdSyQNVbiCiR50NSajTXl17aR"
+    "whH11ThCekN7mcBtwwkNVAOiv7YXMIbpjE0tjPdHYwtVJEpKsb7fTXhZdrDn91dTnQZ0jKO8B06j"
+    "6C6F2re15nB7pNuGPqQBqfykva8mdEWg5bn5Upjq4/Y1maczTVmit8KoOqOxN7Ktzq7KiTgHwmfp"
+    "HCXjgI0CgjwG7txoZ2Ddja82ugqi23guFGITiJCWTVlCkzZJCjHbtCw8wGIBwjoMzuFwOJe7udxr"
+    "KoUka4r5SrmGUkIm9bkskK4sqFwxxQVSlCzlb08Ifvnz9nNqP6ONMbZJ/8zSWOcGsMZyP+/O2F2k"
+    "uy/uVj4n+X4+5/geaE5x+7LOcJuq/uy1tnvY12bc03ju3vkNMEY6vU+f3lxPb3Gntxvnx/YRoxEj"
+    "JxC3e0vJVIRIif5jf1PyNdQf1t+gpMzoxW6Zb1xC2qmNvMnHKjPJ9OH+5lOXWPeZfjQ2BleFzHMY"
+    "NW6MMemGhGnHPzhq7kN48Zh+tAcvpq0Uf2BNdePitegaY3nLYzLdxFAjkVLesJLF1Rpjzu+5pl7l"
+    "zELN20KIzYlvgDS2vDGzoFv+2roFZj4/nZf4a6fzOZno6cxU1nh6iwzTUWFsj2zrae+rHMjpnIic"
+    "5ekcpqDB6eCBYNBpoNCNe6eBfDfSnjbWCrafNroLlZwmmTBxnTZ1CVGeNlUKNZ8OOd98nQzI8ZLM"
+    "mYytqWa39BaxYQjWWu/Yr6TJf9ZvOd6IDP8ADYW/VxiblzwXPwH7Bx7uABhYMLMam1wD5heMsMgG"
+    "GZllha2lxpbTgBUFWyqyXZXVNTHtP7LpSGuA0yKzAyOyM+OCYwPujcaujsJuj8QukAB3CGzfzg6S"
+    "ys6SzI6TyE6U6yBzj90Q5WA/Q4aRBsuuspXXYfGR3QfrL7IlmNkqrGwhdliLZDPCcoxsRbLT4+Hv"
+    "OJ7eDsu7Ac+D481g2+8///2//Q/H8mNSuENjqfSHoHgArhHbJ4BopocNOsczoWHEnqxBQ0tPN7sB"
+    "+B5vgzJhxqv5wOnJ/AIqhZOqG++Ab34Cepoh+B6/nj++Yoz2nMPoM+xYg+q1JjSFnH+HuoNu50bW"
+    "T/RPtWhU8hvqDjp5e6lRhiFL5Ou5uagYSk4ulOScOuk/oa+TJu7aPSygWYX8K9AZcEqVIVZZzGo/"
+    "vp+XMa2nn29sL5nAtk6Al8p7ns3nKS4TG13CFym2EZ/Pq5jKsFuX3yeJSqRU2/M5mVz6fCzjdDW5"
+    "EykgSzxsXEX9/eVJ8CRasvV7EtnNGr8W0W/f86lqUb/nX1S2vdc7t/OxPRMjxUzN4QXIwv1irlf5"
+    "BMxTs8dzKOlPAN8YV3N1sVRhP7OQxcekx+wCnpO/cYioqDw34xqXBIvCuJYP/WApaYfFBMQ+nuHC"
+    "q5N6JoCFZfzgNal+JsF1jSBZ6ycsKPlXoDfisjk8mbxGXoVvCSSM/g15ocN7yCeYlhrFYiHx/dxX"
+    "4uri3ElXHfET8D2exVFI6rWFUvXQW4sGPwm1DvP5i9O2LEE62t0QLA54hbIExpMKxeVZmGK0l/QJ"
+    "WPD2OdRjxTGoIvskA37er/YmevP552BPYAyqbxNXyGMZckxAfDoiDMD3eMs51yR6SwrxWpIKigqB"
+    "EJdEgO3592g7Cou/9UoWL7kBT2SrUaiY6L+agjKO9DySeF3lzW7N5w55pZRtUk4pb4qZOoBpbktu"
+    "x/08Xbv293z+OZjJ069WkqkQExlf34Dv8ZaDLOrF3tHiDbDZfv2RscKrh7iKQ1uZe01FOUla8swX"
+    "FjNMTfHBc22AybFayhZPmZzs8x1TXrq2jWER8Yjni4XdLO80eN6POlpfWhQ29Fx39N7Q87Wjy7ef"
+    "O3qu6nLOyT5SsdNazn8C7A476TAJdsdyPdXO/fnyHU/Ufkr1GJtqWCUt7Hl7/pJ9XT1qbck2Crko"
+    "Fl/Xkpp1ky6pN6NYAKKWNf35R2OvaT0NdVJBOJhaTUq2GeGa0S+b/byV8POlJZ+32n6+9GQHspzQ"
+    "PuRGTOdrwfd6z3XBL8RaF8zy4PQEwrlLhHsXSEEJb10mwaPIJ5RTfxASaUWiHtCh5/j1/HOwxbSs"
+    "GsI0LaXTME38HbfHWyRavcTRQfbLohHSChTDel5Uox3wPZ7J+W+l+9scWAT8uNdhWGzWvuyA7/Ge"
+    "R0S0KwZIXqzhpInFdKyjfjz+HOo5iz4D1qY9e1oG7Qb4Hm85ndFniljqiyRNZDBo5DyHxRYzIL8M"
+    "uXDJ1ia/TauGeANyWezdHfA93nOrc9H05FTqSqU7Ln+isjnYcx5GLoGXgeDnLfj5Dm6ahJ9d4Wdl"
+    "uMkcXgaInzfippu4SSpuaoubEOOm0bjJN27KjpPm46YGGalEXi6AnT3g5Rt4OQpeXoOXC+HlT3g5"
+    "F16ehpvc4SSEeDkkbuKJm67i5bi4iTFuOo2TguOm7fwELsURtDxLSuI1LnFvEg1NNbOUnuwrtaoW"
+    "wVJWaHIgDW6IUkELjK8tVYHZRw4vRUrSRa62ZMbDqKpyyi08JQOMbeu5NZD3ZW+qnqpgb4W3c95W"
+    "G8dy//Tcfytjn/vgPJVznwufyukJhnOXDLLWc1+sbM65747s5rlvp2z/ue+/nNf5OrCfEzYh5mCn"
+    "+/3TnfLprvJ0N+Z09/J0Nv90T+v8OuCfOFcY4Wm/E9tp+pHWnn4b0Qu06C4MExDSZQ9FXHaYHy+L"
+    "5zLkMHNWnkE8y3X66Tk1hrKN5Vfs4GHsPGIxDuR7xF2lEl2uXGNTxYTB90U+GJBfhjRdWOMV9dSK"
+    "DtIpnzS3P/8cbF35m/etftw3J12gcbp+w1rZvQMe83Gz/P4fAH8yHXpx+4xg4sPVx+JENSA2ptxD"
+    "LlhrhA88P+CnG/AzdrA4bJ7+yhXw8HDagO/xnlAiizZtnGvVR2KenrLUVtVgh/wy5BZAVndGdoG5"
+    "5for0Bvxyf8sc2oBthx/B3ojujrOy1n8UjeeLji2IoWcS3sKaN072J7h6/nnYDZveq7LgSyjNsHh"
+    "kMpTwOzPrSBOSOHpH9qfm8h6Z5psgEe+iw34Hs+aIvHKXqwpxpE+Hn8OtVAEGVFJWU/qi7ZRgmYG"
+    "E2uN8Rvyy5CmQ+mZnbJ6mkoe6RPwPd7iRe5qsAYkPT6tuJhmECW3py5ZbhfC028VCxSH9E/hH+cS"
+    "mSrTnll+zIMbY/NsjMmQSSoY0PtTE0aoSba35OX3aYq4VaWW56cFuGYk7DUSf/k0Ps1Yc74wcMXb"
+    "RxaXDViwgpFGcGZRk3bAKu+Tujvkb2+Bf7qqwGnpAs6QT1bOuSmm828D7ORspXWc75S5Vv4E2B32"
+    "q6Lht0Iu41SfS99sVVsLucqVqkWfNELpn4BfBtzYlkanlhhxUVdrzKMvAI1hIIf2KQpS1ozdWJYw"
+    "RSSZN58/qwZQa9vmSPX5hTzrx2kOeWEOYdYX57Z8u8DNIYC0AqqyUJrF8vE7Zk1MtHcLEEJdeEHR"
+    "hhJkO4VoUXAgCVotZ65tQLxsABtgun9Ns8PMVTudZDXz+fdoO2mbzOINWNVCOh9VC9O1esQ2yOJw"
+    "/qWu6HSMBDP35PSSVc7PxJPzM2dF0vNbmIvIY5HxO2SNpm629fmLnfzQT9tlhhZCCEsUeAd8j7cE"
+    "VqxQ6K8BzWe4IvwOvOPBQybwNIRtwMrab5lMYmkJ1+4QUz98Zq6dn/lupxejP73kmvP37Bo3tg+3"
+    "4JJ4Ned39TLTbkIP3xB3sCVY19SdnJ9ZVdtjyyDbVEYzq+3zzWeuqRUC3gHmcG7GspPsbHi8bOgw"
+    "yGbJyi7JVihq3+JrnwXbdr12HLVMq6ksJtj7+UZlri/Kd2S5DrBPn9kzq6d8PbfzVl5pHu/nC796"
+    "polFH5pfZqkNdQdV/Lm08KyOtOSVaKMxOuFmCpFbI1iFyBu6Jbw8stDPj3xqM//69BK2T00LaIeV"
+    "uWKlhJ+qjqd3DvnpJZ2fXpb66aW1n14e/Oklzp9epr0ijebXlvUF9ZSEvgQH/6NDwn90SPh/7JDw"
+    "H50Q/v/VCeEnP/EVjbuFRQh7BO353ArYbNrEkp33tsjW1L1meM13qDemG6xfFaYXe92S6hw9LEY1"
+    "H0hZXDJaop51yEuWx7cR6q/5Ba5x94QZYH/czezNOdm5peUq9RNgm9FzvNWDu4WTF/A7przsc9K4"
+    "dohhtE8tYhlzj0evlRBxOjlSXzKS6TjVgF2yoSKZRjqP3Bavz90PGZjQzUgD0cfSzAGFE0ml6moJ"
+    "/5R+PojtfOnncXWy5DRjUL3X1USefejIMszVnlopS+nRkqGxuCa2lA6nZqKsDa0NyD7s6Y1rpmie"
+    "Xk7u+ZmUe37maa4aay7xA1r6nvO8QzcDyTC8Zw0/kcBqR7SpAuWYV70vzQYHuZbVGB59QsbKBkhw"
+    "qQ5SQn0gtT57Viu7v7WHd2fkLsJdt7tVc6Kxxx5ty/NV/7HXN9gi5HoZkqfrDz49h7AN+GVA00gj"
+    "hWtJ1v0B5F7X0oOmiE1m2eJRqkFdAm3lELVonVvrCwKG2xYgpae//HhvD8npZEafX6nR55dfxc69"
+    "2ySDIRjUjR/qK8Uvklo0Vdv6an+ruEh7s3TcWUIYtot0A/Bg1lj8+fXr4pKP6mqPS0Y5CZtLhcrs"
+    "BzMBs1NnoO1b44MafAiIgawhA13gqM9Cowf/7WEJ1d2Vdv2qS7BR28Pj00uEU9vZhLB+mRdhrSHI"
+    "+OHHaXcLdN6LuLh38qVV/D0t6bHlEjb0qPq/H7+LZ+9xNFocwno6RuBGYyZG6MaBrDi4DWm5465Z"
+    "C2ICjWDVDvRGfKvbV8qWjv6sOTKfm7r7HMyu3OzXu2j5BVheM4NgpxsFcyC/DGmtAr7h55bUneXx"
+    "4zZ5Z3kSHEkIPddWFhmzuXIWdfjqWT1pZcnSvcqMNo3n+emj1bF6aUT16Y07HS/d6ZUvnb+WIr19"
+    "bp/tIsxQyluH/AG89d4N8D2e3Yyj7nU+PyibSrNs1/u5U7BY1jZsBmStbxuaOEvMZ3UMtz5mLkBe"
+    "q/xanFkCIOoVAtOi/VN/5IIoYLaLSo7P3QzZfNS/nu9mPHZuwLOFjQP5HnEpPLQCVm5c59ewzu9h"
+    "Lu06t+nUb8CauDbqVBDKS5nUTmV78483wHa+v90jL2gPvwLdIb3c/ydpuBl5P0aD+LbW5CnW6kXJ"
+    "XJFyA3yPt5REWuVnbsXad93Z70Vrz4rXVw5MH+o7iyOakRg35cbPuNFi7d1gewNsW2RR2q563ZJv"
+    "JLuwtYw8fh3OYubow79UiTe1JtqTBmtTraSMurbmmXKyd0sx6WvnARJqInrmnSu3uNXGia8k4xZn"
+    "z8g1z357/kTxbbAnkuC2EhV+SyFZjE1t/St/Pv8c7JVp3pVvmZ1GTqvVyJqxkLbMzR14WyFGQfv5"
+    "WdF+J7IKRZVFoebwqgDCkqW0A77HWxVkzQmPpaxNuzbAqgqo3NocV1mTtzZf14/D+eUeKxrTfbna"
+    "bk5le0teDhAbYHK+ezxTa34kW5nPdzlwapz2A0qqRvkTYHfYW6HWW742yynO+y7eTthHUlgaybar"
+    "H6nFp5tCe7o5tKeTRDutrvT2AewptKeXQ3t6SbSnkxu9Pk9jtYCiXinyNG3vjd1N25CHGpcppCct"
+    "hoygrvorn1zZACzFFtt4FiMhHuZzGT9BwsuPeI54O/70as+rL2nDiEpPJWukBdB+UK8tXscuUi6G"
+    "q76MIDlmOtXFxpD8RU1fXE159RcRx1nPM6vls/Go3CaPenHYEkI2+pakqJ1uA8nU/vX8yUE/CypE"
+    "pAnrWzxadMSKCgS4foF8j/jM17Hc/5/e/08f3ocL79c2EkZ14t6D4vTeNuoh9zqV01WL9wrMvaTs"
+    "tDKb7ZLPxZB1h/6e1/eivnfkezu/I3S/BOi+A20f4Z1XJ5i+tyvd+8TY0NnixYRetJz+myps+jyu"
+    "Pc1sbzRmd940p/tKYVralLzTmBbgu1nl1uDEa7SztcVcgO+0pq3DiPfmlt5kpiC+86nfMWQXuNUs"
+    "vh0yNfpQ+6ua0W4a6kZ3IQfst7M5rX42a8XCu+Ou3SPNjqn78xIX9WW5tpzEhvMzs+H83bXpnv75"
+    "iTjnJ87ZGXgL1MV0O99vhXr0dX6S5vnlH11zEEqL7QN65Q9oNvI+91anNnR2SDWhW/jz/Oxld66s"
+    "sZaPRJU35zy3uOtHmoo/6fN7xef3ds0g69fb/kGd/iF/Ofo+8rV/MNNvleZ3qPqhifOboE6Xor4b"
+    "Rf3SNewXvvnsufBVaEGWeug+dMQS/AKgt6lyPlrKmuURZEhowbldTeK5kc5PP9L5aw+CR8fOfPnu"
+    "3ts7YUNLT743mFSpq/vQdyTPbkZoQ2eGwXdigu1euIigqg82g4gPsBWYWUoVvB05v7fz/Ha9qyGf"
+    "P779kVNvNec/v7vzi8EV48yJbkaf5aLxzM24P7+te9mpPK+qvS+cXeMbJU+whfozcYIGt8B3b5EQ"
+    "jPNqcd5TMlNrXzSpuXPpvt/6Rc+aIDNeYcGXtyrsvQ0eXq4ePopa3rSzovDYw1YP6Js6zOiyCXyT"
+    "xovYsxu0ju9D+iz2+OrF/NmK+ZNhfrHazxrOlYNvVXYPyRCDD2wGLvxEiGvwi3ys0j4jGdOG9rD1"
+    "8XjUAV17zdoTGq13v5Dbp4xvsvqmyW+C/uYG36zkk4l9c8/PeqHPiIDpvHsCNwfeAnw78Z7AzZG3"
+    "AL07GX67ksG/EOHL5b/Ars1xtOdrbcAly8uE3kXgK/RdO77uwrvkfN3Ad6X6svduAs+v+Tt7Nf0C"
+    "/Mq78vMxv9MxzS4BJvCj3k21lj1C/Kfffn/5/G7sf/7e2f/jlM7vIz6/8eP8Rq7T7DPwgpYZKojX"
+    "100Xb7Q+v8jl/KTt85MtnJ8c5fxkRnZ4yIbGj1fvjFMbQ34B+0Mvgbq1wa9XXHt+h4DP32PASD+7"
+    "ex4Mw80/w4G57El+6Ub3nnbr2Q+snJ+h/PPXWL7fe+r8tfnUZ7Mof0GfvWu+2yR9d0n67mP2axuz"
+    "j54V3y0fvmNRv4WiPhDjE6k++8A988CumvaYw8zWucowru/yUp9+y3y6UweuPDb1RZ/vhOO/dX5O"
+    "9fxc5ZLEdZdsvOYzi0KsNWzpD5/ZD7997Ts/ys3Zs8tItnFPd+CtaGVbzektZy+ReXedeG/f+f3a"
+    "+f3N83vC5/dqz++tOl83wIxQP8BWX8WfwR1cm1NzEHUu7COh8LToat1Uk7JOi7R+fe3jm98T/l7t"
+    "91Z93Dj1nT320Z3suznZ+oqZS3vNh1Z7Fae7yudL/vc+myr91o/1+yavh3U/1hYOaNiipsK1pjwZ"
+    "XsKfFLR0BwRbszKM78N17em7QXCe0eSyNBUWnERt6fJzzbO4i4ynrX9pL6dQn7dIhJkkQNbBtdQ6"
+    "TMM2LI21Q7uGOm36s5LnbgR259Z4DikX51xUdTHcIAnvrD0E8bDKQ0UPfw18dwnEpSvHL+a5xFzv"
+    "kR8u8yNlvqrt6gObOyfkBSOMAma3fvmlU3jqhOsSuxNntBXJHeLbov+5PWvxn5H9UqKZRT3zThwv"
+    "quuI8zyrrm/O1druUN5MzynrRQCtx+lDaWsbU5q6bkhZi/jp3zOVotU1CbIMLe0a690OpDVI1lxY"
+    "qybI1pURaEfW7EhSU9TIeaW0Jm1kEdKasRbTpbba69tx2p75lZgXla0Qn10vnIh567GgVwkLKoVr"
+    "veNqcxS4TlLfWeP6aVxt3Y1m/mQ5//DbtZDXYOgaA1KHfFzbA5Jc0YKzWN93fspmk4mX17xog6nb"
+    "5rrrM/a8ul4wwzPdnp0nX5mbTu60dx2td/mud/fuRzKnmf3ppYt6+aVeCrwdXn+zre3WZe9mAL5t"
+    "9VyvW7UzMtxEjp9bGNts17Bc5SQFIeerIuS8S0LOrSZk93T85DzsRSGndzXj6V0mcHp1JKdXSGIn"
+    "CHhpBW7gyI0ZuZFDNyHIz+PwUzi2XLqQzVLg8jryWmacKvdWHI1hrMLHupHvdK/kOz9VFluyn658"
+    "PT8Fqc+7bUZ1uor46abiO1F5N5rvZwG42QN+1sHCp0+DUZvt9M+PJvZGHNMNYbp+4ZkDeuUfNvGs"
+    "G+vlx0m5qOekMaphTDj1VN/o4/ON5TbIVtSrTLNa1LqWphH90vRbvGa78rjUHRBAowzXeh81V9hq"
+    "tfWThqUmdy3J1d/XWX+/zPUn0LSUvzXtpfCsBr4LiF/1w7MO/NXmxMiz+iEONafCY0uns1UhJV52"
+    "h6E7tcbPyflpOKKKJn1nqRKl/b/bUeQX2UySJkjq9ncezQpOVyKe7n2Zp9vf+nRbYp9uF+3Tbbx9"
+    "undxn+5l3KfbSvv0mm/bCaV+BqMbqbhFx5Xvyk67dfJMvvOzDX0X4DTj4lBtf6WsS10gMCiW2m5t"
+    "fHD9MEAeXzV6+vHSL6HOpkptFYtc/nO+6n/ugqHzVTF03wRlXATFyP3C7Ru1X5jN44R58e/S7kQQ"
+    "3sB3I0P8NmhlTfHVKq7X2SG5LG1YiU8mxY31IgFtA0SW49KxqWnXAJrYci90u1TzL2OstVZTWRx5"
+    "OYUwpna5NhvdUxN/BHrSVP5VliVtLYOtMAd6MyVmZBYfm82GwypNTPXO1+7MWyQ+LyuRGrZXCdt5"
+    "17C9StgUoE7SVzWcde+zc+3zx63PahGMxW9D7CbOnnDNdDS9WnPshQq3VdOm+V8tm2wxqF0DXHBr"
+    "Ry3/uhgjM8BPCnCTAW8H7OxPEfpKnP3SiqoYU7QV3Fn24YWkvDiWF/zyImZ+GolbA7O4pLXv90pW"
+    "Qx3G6aU8ayp6fDXH2XPobg/YPKbFBuKOY+facuxuUXa+epTZOZd3Zeu8xP5xofrNM84X07CTO93S"
+    "GDeV9Ha4a5Pep5dEuE6ZgLhgVLtmb15C3OXerBRnRKEuK28lzh4prwuCinayehLNqiRc6/2QEJbn"
+    "S1qet7g8TXkZtST3KafPW1CfL0l93qL63GT1noX5lrDrrY3mLW92mM2NsLnBNTfVw83yuFmCeth6"
+    "rFZrwi2Gs7cRuBkt89mRbC+82cvcdPvkqcmWGN9ifzqAlxYdeao6NdS2tUU/3b7op9WC3NI6lDHr"
+    "xYxldfuwY1qntTqykw7U0+rkMPSR0yubPt3r4M9v35J27yGlKu2WrNHfwjXj4ZG/r0paa8yL9vwl"
+    "NhzWQv9Z60LTWgGz7ygRf7ec4jTfYURHns7kd66IDlHCpZLyfWlMuYZyqTz6oqwU5lryt1XwEcFp"
+    "O3P52xMSVScq1zqajP7zRevaGpmlca3UBrDGcj/vzthdpLsv7lY+J/l+Puf4HmhOcfuyznCbqv7s"
+    "tbZ72Ndm3NN47t75DTBGOr1Pn95cT29xp7cb58f22RFJr+2B2/XAvZPIvYvJvQ708zZQ4ghZOVi6"
+    "Vgd8nJkgL+naZgHbwyOlzFDTXd+XzbHb6+X1Om8/2eomO2/H2suvpl3uJ2DtRuT2ALK9kJ9OSFLj"
+    "0syteM13r/f0Cke89Dovs85PPNqvJtauojcg3drZGmGY0iHSQa2xuKk5RQTZ1s5CamSRatgNC+Gl"
+    "QvihX1etsTWh01Wezi+10VY0nSwqN0/Kyqx66XnvC01/KhfyqhHsALuof95m9Laby8hm9+jXJacG"
+    "wEoWRbJN+hXo3bQ0n6vZFMOKX+ZA55/4/AzTjZhWHHsDlq1rszziMY31+uSx2O2LzelfnQg+0H6H"
+    "uoO+A8alxfj13P5MtDfQvVj0l1Pve/uLDbgfVrfvULsBZtlT6c3eoHR10wtcjdLbHboD4udrsdp9"
+    "rmbX+508195pO2ApARuaYdpSzEZg8q6KfJPzY16/rka+cr4+41Qm/xySRmkexGQDbMRLl98h931S"
+    "5rl/4vOaslhvp3FvtmgLvS3+kJL1zsZ49bFaukWfL66NqjOnxa9d2LqIYfT/XvtkdW0jfC1ZjL/j"
+    "491Lwm3Oc7e9TPP5quOoF3h7vicu353GtHCxXysDnI7mvtjYNP50iUe7lfHsYrAc0MvwlwvvtQ97"
+    "jHlt3Tb7JN0dAuZBXLMMLqaXzOjTu/ZaRQua4lLD0h6c2P583tYunEEvcAtj+X2dalJZ3SCtTJfD"
+    "eplFDBpiIC07rrlMM0gQr1Zet5CoDvNMK/3JZjrNdKbZIzAC69ZY5EwviBr0/tvxx7/8/Z//8a9/"
+    "/OWvf72OcMQj0Y/zUY56NPpbP8YRCEBaPf2LNC1SaWg7Qsa/ykFoQ1IrdPxrHPE6SGGMkf4V8ZuK"
+    "Fys9wa/py7RLtG4YJfh3PwiR03Uk0C1hED1PB60x4ddkOtDhkF5DLIWwNl8HnWGOB+kLOR+kueR6"
+    "kOpPpkfGxMp10JpLPAqmT/MgOUL0HTE0fYXkEK03YR+IZPDjdPCC4kFjHPhVOVhDpf/Q0unfNHea"
+    "OZlPNCl6Xgue1YOwjWyoinfbdRCO0iE0fJPws5WDCKph2+jc2zj6dRCe0xF0/KLngyRpr0fnje0H"
+    "MZpxHQNfJ4lAfIwU+oHvEJqNdtDBD970i7Y10SbSQeC3NEWaB/1vYLY8VuKPBPy7H5ydEci+Ix4E"
+    "IP6Bdwt9DVOjn5F5GIjftcjD0ytEUwHHHPgDOGMcMqnTIfCE6NRw1AGz4l/QO3TggXaaVH7eJvov"
+    "hodLj/7HwMQ/pS2hvcEIjeH0D3qb0CFEbDR+SMCIWTCcHhBW4BlZYIgkBUKKwFhBJtcBosWNGSSq"
+    "ePY0x4SduLBE3p4GtMNmAKf4hi75BVASJ3zJJuKvjX/CuCrvMhrgGf3B+MCGDBwgejuI29AfHpBQ"
+    "jWaMCTLGIXSA6yxIMNAfXichGrI+ghABf4d+Q9sUGP2Rt9uZrgDhj2NGFTRFY/C5BpwmDhMrkoVg"
+    "wpgvxuK3gKf0TgMh8jvYXMK9QMgXWCQi45s4N/2hdzp/iZAQ2RDEl+kP4xghIngQbp0Ig1dEyBhI"
+    "9oHnkaDgJ/TrASqn02FMJPvwgFxEjh5seLILD1gvCDkhgywGMASif0Io9BohI/CAJU+K9YGIADHE"
+    "Az7ACMbBnAO4Q78jHIHVG8EwCBHgBEaOSARe0J7DcYLQF7H8A65M5JVEQgnoH7DvIx8xnNqRdiES"
+    "YSArBCHN2JkVER1G2oNIexB7F6ThU8exYwNzY+5AtBNpZyLtDNnbzEtoDNoZmLVxVH5CYwzwMjAz"
+    "/m7GDAg5yIxIF96iz6ErGNweHe+kCw+IvV1gSp2f0NsBvJDeCXgH6gNClbjBJAV+i3YM1/8i6JTi"
+    "xUyTfk17hqhJYiaLuwqQgpVo11LkkcFkwWVp31LiNRByI0EngdcKswW3BbsFv2WySiAYxgB6wrsJ"
+    "6Sq/oxlkniETFNAMCdMp80hEQAljZ7zX+WvATGAt3k38G5oRUVIijp0Kj0TsOBEFJaKgVHitYNdE"
+    "QYnIIwlfgShDTBe3w6BxLdQl9EdMRC6ohechMTQRTSKiSUQ0iZgdUjIRU04tyzD4K73GB95F1tBI"
+    "dPRwhtMU8IRQJ9HKEhbWeYogIGAGP+G3cKqERKlDSPGmdaAAjhYyi1EBiMHIxgjCI2eZJTGQxKw/"
+    "0ryBMvBlJ0Yy5JGg+WAiJEuMZLjmEPIBv8DYEIgkEQnBkBmVCbcy4RY6FeM6GaiyUAmgKWVmqqh4"
+    "yUSEmZAqB0EUGou3HcjCMp8QDeFlpEzmIEiJX9MYRJ6Eu/gNIxz+0NdYzuNCA143kUmO8hsah1AQ"
+    "Kk5mFMwRY0B8Q36zDKKfED5mouOG9SEZJBMx5wSAPAF7Apuidxklke4syEyjMEryEFALWC/g2WQc"
+    "Ls4Ov5HzBpxGZa4ujJeYGrNEZrX8Fs0UmgSdQi48MqEm2XMHen3mwuN0/I3GAYPn80dqODIxCU1U"
+    "OaqYasN0wbGZF9MTYtDQgYgfC/qxhKksuoGAPAFC6cwyhnCXebbwLtqQij+FfwNUo8Pv0H3Aj4Vb"
+    "0kTppcwaCWhYpAjomHk2IyeOCLyftxFkAVrGprFMAScUbsMckX8DGC2YkFVkE28PHyxvEy8fWwxt"
+    "DOqY0DVUMvwB7fMM6S1wG+Iy4IY8Mphr55XTSMxlwULAQUDgmTUl5AzIRvU6dRz8VVCK/l9mCYTF"
+    "KEARoB9xaUQBUf+F8gpYbvBmk6JMf6AokiIIshFuSjhYiIAKyC7zGmNmNGbyvfAFMgpJkaTf0F6V"
+    "nPgJ6ZWETkjGLVnkLVQzPMGpM2kB/w6ESEvRM6dhoJ4WaAEsb8FE24GboYvor6yv0ijQVFl/QLYT"
+    "7owqhD+lshyHEgFMYkUCOMM6EjQwFlYN2jUNQQCy9PjDA+9mZpvgn/KMJlJl55Dhy2+SQKC34eEs"
+    "TBGQfwdSd5GyJH/o36xXNSARstsLIQlCG4VmgzsdCkZocuw0NWwbHXbhIy60A1CX6deikuCMeCqc"
+    "ZEz/YbFM7+BuXFy4VuQ7HW/Q+IQMhUkFAUr4XwvU2szacsEqsSoaCcUDqNIpdPa4LazQ2eM+nEJn"
+    "X+ns6wU1lb5ItAOzuDJbE52T1DxioPUS7Z/0fMKDSiy0il5Ko+Lmshqg69KbAf+m30Mv5nkgyxJh"
+    "YMT1axRNgDQFopHKKjK2ukb8i94kWqqEybhpohJNVT5C1j2wzTXhD72UYH/QK5gc8cZKBF4JcRAk"
+    "hjFfs2AWoxjkMRyWEIY1RxaMCLmIkMwsNGvOLEAr5HQNjB1AE0wt4+d4lcZmpKwFuiXNgvC2MonX"
+    "AkuI5kFoWkXNBYXBD1FZkWVFsUInhT2ADzEm8lby+DgGHhuMLV/MzSuUbLZpwBcG46VgNLGPBiSs"
+    "wAmeI82PR8dSmJ1dMA8LZlpF3SBpm7HBINmuLKcy+go/AWMBg6nYZ8LjSnhc2QRgrlIYhD9AuSKm"
+    "KKbdYPzx8gLQD4hZcdZ4gk8QxVQ6hcoIXiFgIGdgxPC0wCWA1sAN/gW2kUap+F4RTRJv42mFxqmK"
+    "AJwMlRAeN29V/IIwPTG5wI2IClzCYcJvxjfWhelfhFElMimylgyzmBBFcQyCBnwwgP2xRoZLWCtR"
+    "TMVZDnkvsLZd+F2e74DZO4iMQcq8Jta26XgIl4uIftr8RtTVoDjkqnok4mUBbDYgvRs0FHj+kIzI"
+    "dUFuXK6ySxfr76h1LEwvAfE81tk4kYz+WdjyJtuVUKoRdTamTmQaIR0XsaDG+jNSqhDVbHQMjTk+"
+    "/OtIV21En43ps0XY7zRf+l7jFfDsaT2NaLOx+Yx8YSRWIKO5sfIiVg6tGXggNi0bDgVWNViuMkmx"
+    "UgL2D/uPsehvDToPnUqjc0KAFAYgioOCfJ/2E3dMw73ZxIqBDUXrLLSWEsTTQKMQLiHZqrGSA6kr"
+    "a4G85vNjq4zOLsIrIuMktsNw0XjhPYOCi5LPBn1dsJaJsDBRJj11qERQhjJOnk8Ub9EsYeHwbxrU"
+    "JqhQRIStiHpHc6ETgSOssfoEZyt+1/g3VWmmEU0i77MVPkfSBUGS7Fsh9tEqtEMaofIIFfR44Jcs"
+    "ohoxC1RXort6a4L9jS1BRGUJJ9k5UNlFw39oMKLyxr4Imgx7amgITIOIsmEzSAlBmLgRuqG7fIPm"
+    "TpjH625ElXBnokqrsQxvdNTIKUIiUmObGamq4lMIeERfYe2dj2eojwNbMoBOrA7xtuA4oURVXWbD"
+    "pndVdaB0sW7adAMLaZzXgXvLOx1wp4OGakGkyjjHVjgwBRjT+XTwIzI8QWmsw0SaAugFUenO0g6J"
+    "fri4vhOedaEnWNHQYiK4Cb/Ftjs+Rp9iFt4JkzrGoKfI/400JfgGkKfbeecj0yMKjNi4YXaT2e6E"
+    "NQgfBrQmsGpISPDGMsV/neoIxq8HMlLhQ+60rk7mCNKI4YRGdhcyqeBchxO2E7V22mYkzHbC1M4Y"
+    "Gi6oGxedDmMLu8fg2sBdgAELov8w/4FOVYO8HcW9BAMYhjc8XVdWDgoaH0zt7M4Ubnixj6LQ6koS"
+    "xxrOmdFmHEP8Sxd/mp1t8LZd8B/B21bgbivsbwOjDBe8bxf/E/iQGMkC++0Cq6ZAT8hwyH1YGdDE"
+    "2WAJzKXBrQN79sS1J769gP9gHHbu8dcgpMS1Bz+u+PVg8sHHQJNgAYjs6AHXF7v7gjhV2Y2TgQr0"
+    "R+QshqIzGUSjmV2LoM8Rg+x2YxNFXD4kNGgpwszh0hA2jyB9YoHa4SgFvw+gP2GNAS5DxlQs5mKm"
+    "FnCVhPAK9nDqM6wEtCaKcWAdmZ2JFzTwq6iTk72cNF86ziHeYPiq6yWYo0o1LZPwFDhYxG0NfxU4"
+    "PyQAa4/i4YIDGtTB62Z5gQkA1aFZBvZcsusyJHHm8EMy63GK7GRFCUSEQQm6Erxl72cgOsT9ekP8"
+    "IOz7hENzEN8eWd4k6iOqBtV1HotfCnCKotx0CIayV462HmuRL7IfDuvAeliSseMUSA9kx3+6aiZk"
+    "lbB1Etitys5U/U+G1sIaDX8STtDA/6n6H/aosksVpZ6BPansSkXJTYArNYAtBjhRodeD94EHghcG"
+    "9qoGUZCIIYBEhcBZzNFhYdtQ99CTbE/mgWlj6deDjwyEAuc7OCh7nAkbx2DfNqZTxEKBIcmmJeYg"
+    "jms4+KFFwFvOxh5EkqDTBRHHui07L8FuwXZZZSCyxiZCoLEkkXhIZpdlAYsQ1sK2HBt18AVzLVNg"
+    "5wQcwFB5YBAH2PKZuRP0EkZ4IDo0FF4K4QVsXvgOxUvLTmN2r1/Ms4IsprALH4woY2sYHwZ7anFa"
+    "RQI6EgYAUjLr4RdJTaa9wXeqOIWqOLlwUOrh55ACcw56U5SmyIoVfI5wgkL5hg6uihG7i7EXIBqZ"
+    "HsQz9DOeclKyhWaEQ7uA62yD8Y51XhV81azVQX+AvgFdb8wpB/aSs5ucZQ07yINEITBTeMjZRQ6H"
+    "XmB/ELA5SbCE1sbOkgKpC68aOD5egYeQXeninWIvFcQJ7zkA7GSHa6mI/ss7Ci8Gv8IOd7i0Ajvc"
+    "sZ4k8pY95NDMWENjmYyBwPUvoLuENoKILvCDgpNkjRWeCEhSnqrozCzRWCXl/7AtwbgOOch+XXBl"
+    "5uY8P3URCrIx1sF3AtcZNFYoDhz/gRcSS5H/YD0sZqCuMN+D9cKMJ7EVo14W8QnD4SFnCC6XWUuI"
+    "olkxK2S+k6Gdi8ihr4HyoVAEiTYEKLSwGwcQgnGEAxCwgSOruvykcRgCyy+s9sNTCo8papQHnyoK"
+    "QzqWBCQM4s1iHxFxz4oIHe8rK4ZNFcXCiqNY7EUteFjyQ633popjEEWSdVjuahKgkeHGzC42G3Ak"
+    "MoVFmH5yXGCUQBTeerHGmcuDOkNkFIp8Zhxt42gl+zXACsA/LuHvOFwgUoCeFiCdOW8ygM0HCN0A"
+    "wYVb6OD/wFiMBZHdIXiDP4K4yxA/1mB380CQUlgiAjIBERlCSv4P8yDCLDQlCQjT0H9kPyv733rl"
+    "PZV38RPmncxQmYHD6cvWM/x/qbDoJ37D1Ak0FR1WPDngaGCUl8TPmNxAd8R9ugbhsLLCK4O07xyb"
+    "hhmG25XwH6wPgjiywcVbDHSFthuARwEuqABDPcBiD+xJgKpML4nBltSACzPSCNeBuBACuxTYTIVv"
+    "t/KYcGIK8ma28fBJCEF4/ANc/wFma4A+HiDCQ+RI4pXEZIbtnBjVYU/he8iLaOKMAWYllrRjxkeB"
+    "bRKLbMA6PonC3tBOU+pVggnQyg4WghJxRaScQ10kW1mIwEHY4QRmaSxHUNixxnWhOAfeb2wlUWpn"
+    "PZqJjf2upInAkc1+W/HG8bHxAco0GV0Kh4GxD7fD6FIXVFXvG34GMRlZTJahMhuaAP0nMzFDsvM/"
+    "mV1wyLvAJ9/UtmasQjSew86BMUs8V0S97NACOcohQcHBdtA2YFWMj/Q3MHCmwygBA/Yw02bRGXeW"
+    "igE9mIU8LvkPczHEcWhwCE+eK4L/vUxyZitKPJZMxEzORaNfAbUnAfY7iEDJAfw7Ff0gNgNq4YU/"
+    "Fy+S2Rn/J/OGsB8ZqjSPB9eyTD+ys7xDtFfx9OErB9pHBOHSsTHfhSjEH1FrWPIyXkPii4dGDFFQ"
+    "Nds2bApgqIsNZ1jiHG2ihTPGXxybnIEwDstFDdNdErZD+C6LNk7aKRCRbTsxAdiO4Q+B+i9WrQZ7"
+    "kCV+OwNeNEMQFOMFOH3hfBQoAhxwL7z/+Gfk5U4/9iBKGhJa5S1D4tkB9AOL4iNEcb94ugu/oYQs"
+    "JM3EzdunmhT2C/zg4rAGpoN5iSHbJg6yyxO+T7hfEKZtPFobIilEZEBVQSA7IJIdEMquEpdSEUxY"
+    "Roc1GP2rOHVhIQDx2LnLU63Mswt8m7xHHWEZBJ5pTqphk/QEy2aTmg9dRQaNH7E3fQYiIPpgbjDf"
+    "AQKwiwf0c10PPyOneSBSytwfki4yMfH2QhsC4wkwMKC2iC+eRMGB11i/+2GIg2TZEJGeg6goA65D"
+    "iephs2H1InkXmw7EgD7KMpNpomugMcQxXfdZXflRMz6AQ/zloi9FcLbIvhtEkHixQCgcpfgkmKN2"
+    "9psCRRAOZlIkGDzGUBL4HYQ2LvFdiJaKhAEyJaDbEj/OkhNEhNOvSfESryuI7nF2j0QQUX/OFgY0"
+    "jsq0FOBaCUlSftg4li9MGYNCsBH6baPJKcGNP6YhIhFiYJAwQtEM6FWi3CHOtMB+CwgPHMYlyyLb"
+    "B0yQ3TGYHrL30V2gMV+X4DV7wcEPEifrsIjSuAtnDSFsQl8auhSk91wc2erIYTjgjIwaAQ3AV8Q9"
+    "EU3D/yQkylod3BW8BXj5YscWv6qDNEFEQcksAoy9BCmIisnKplhBhSNbg9cfpqN4iPdObBq1cPjQ"
+    "6HDEiOBDwyoGHSIaJUi8RhRaSNzA7hN8UrKSAoLwDRkORIAS04yiUI+Lo/WMxUB9wdDKajaYIrJ6"
+    "xeHFo0fMNt4qnFCuJGeBakG9Etfrg8OQHDRC0BcRJI4kcUSp8YwDOycSu4bEgGJTSnJqEHUM4odj"
+    "jAKBjWvcpJI0C4Qd/ggpJ+GIqmYGYBP9kbyLS4NVCEcnOX1+CwfI/pqkCspQdeECvUhWHJtMnI5D"
+    "GJqUF+JtZgCRU+C62qKIAUE4NMl06IE5h1g5Yp6T1AHzE39ilMNh3GChBhYupj1oh320VWiIf4mN"
+    "TkIxXVGJkUqdUJL2Vi/RdlDlNTiLDpSDD4sjUxzwQbShwSIhToIAEtN5syIIOdphTrFOwj5j1mGZ"
+    "3yN6IDmDTG7gz/COiMbA2Zsyr+laQxpIkPyPIKovokBIcQzI8QjIJ+KeToEJiJ1o8H+Ibz6IP4ID"
+    "JsBXdkbBs4JijJB49UWQhLA/cJwSeMwqGmQO5/exBaomQhJ7BEnVQ50L4rW8WNrjP0w5QwKvlc0b"
+    "6JwpzVVfUTMgORcSTGSyE5HM4vZkfzC7ugTD2CYKUIzxRxwp6q1T5x3Oj3UHcd4A6+h/oFQxuuEk"
+    "hmgVs1tyBKEWc5AeWwYiSZzSyBaJuENJBEteGqc5YtdgpCTOc5QTZgCPgZUkVvXFMyMWeMUMIP0l"
+    "7RS5oGzYCGoiDI+wCbza4j9E4kfg3K3C8QjsP8KD9AxfhvxDJkdIrM7EoVjN+C1pZ9MUJimEbWTX"
+    "ERxQnG/E+535P0Nj1llj2FFj2hfHuDml4E4vaDPnDkiLpCLOxpB91M9EjZZz9AgSGvwDXbrwH6wJ"
+    "5lNibSE91NPIsRJopiwaOJuVTq114XNV042yiPgp7KsEpYoEqWoTCmJ7BHyEF1h4DnC/iOSD8tEk"
+    "kMWClfM0sIOwkHMTDIWVWacymiSGrn4pOFjoJJtmuvInwH4w1UuSO28GIw4SfbuKk2vICLcLiLUq"
+    "1q8Qxg2ITASUpweNWvLokD00unxnGtGN/angHoJFoPTEngbOQhbK5JNmz2W8OEbBwYoZtkgayuCg"
+    "hoY3ooY8OPjBYZBLWXkTL8VIkLhDQ6ViJWEWVWaB42bzs8ucmdswbhQO7gVJeZT8NxqNiGowv0BP"
+    "O+SPIeMgSBaijDSznC/WrSR5jjaSiGhIugxnSrPP4pDAiyTZEXvq+CM5Qbw7hcX6FPCVz4RjfJyZ"
+    "hwExsJwt0B2GTmdHo+CWaBfsDY+K9gjqcUpEgSeZP1XFuyhsE/ZSgOFEb0KzkcxoKCdyvswAYXAM"
+    "+HDFpiJ+g8xjjpPVH1uct1W0J1FNYD/BPkN/rs5MsjC6AKcT427jr2ElnNTFsU9YlvCkB8Ub5MqA"
+    "ZlkpZT7BuYo4F5wPm+bIVESGIIIugg+IaAnSXRx/lUxDhC0QXmRtVRbIZw6HEXsuWFO7oJ824bRN"
+    "Uk0454d99iAk0bM4bZLIqCOjne18JFZyQsqYVhwniw2Y+DD12YnKy+08MZisrFJfF6cX0cj8H8ZA"
+    "uEQHXCBwhUjW4SHpNIh9MreAp/ViP3+QODprI5wIiYyievtsaRjJhGXW1ZjMp1Nb0AkT4j27ItOo"
+    "eAgHZz4RBvPSZWPZjIQdAh+NJH8R/4SNgChtY7UUmSyNYx+30LpUjhVGGUmoaux35PF5xZ0T7Tr0"
+    "UlauJTsVrsOObb4FIrSegXMcQz/Gz9EapzIVSh4Xj8zf4E9ysq5mBGp+fZB8fHErMCKwYJOcWrJj"
+    "4Zji0DQ7CWjjB0uJwPJCLBrWPYSlzjxxVB4w8wbHIEULoaMsNRZgauiA1CW1UsIHLEsInyU9n/2b"
+    "HCG4WIll8xCyZgiLZ72aJTVJ1yECC+71PlUIZdDCquM0j8VQbtN4hkZI/5P0/8yJbLPsAvZRlhw+"
+    "9f0Sm0KQk1EMJW8Hcg453RElNWhz2tVnIaFhNp9ZMxK7Whx0NAKrO0LXHOQ4MHTVV6vGki8uNxGW"
+    "pvUb2Aes9CqSgJgk3jJYR8szbMClGc+wYpRwY2SrTwILrEnCCSCpeEHDbTPjgicgclYqCBCJR0Re"
+    "GOwoYt2zd2WkiUNQkTobYOP2qyWpOglCnlyQoZG5fEfrODbHyMZVCmTxIBdKRBXHkxBZGg0R2DET"
+    "5QI8BYF9SzBc0WIK56w8nnMa2Xur4dB4h0ivGTaVAGrToOpPjJVDrlheVf2UXeiMeAkIyiQaOE8W"
+    "NXZd8pOR7hoS01rmIKeQBWIoyHtg54SwGLasWKsfXHCD8+AFgQ/Ao4wLu1BbA4qEsMysh3OAhVO4"
+    "oBpkzpACd2Y1MXPMg6vLGJvYyOXiMojkzKeJtSEjnf6DN8J0hXPIj5O5mK7wJoQM0szRkwb/wUDQ"
+    "IDIb/GzDhKZuEjYSYS4izCbJVIHzu6VQJmohTtayiMIp07n9RGYQo8dJ8XnDi8w+OfbOVWYuSIiC"
+    "05M+kWe+33TeBXHo1S4WjjgP4DFghNHk35DZZYF5sGxlKavytt4yGGnDrDZzCh8vnl/leidsCGgw"
+    "c3UdeArruVJgImwKGffEpjikKo4r1KfxNw/xkXDKACdCo0BN3hSDEG8W/o/40yG3OAF+6r1iQ6g1"
+    "UdTCKCJNhtofbIkk9eFJaBYiLgNxWRggsRdpj+wiF6epnCozZHxeQx8ceIGRBE1vxlsRrFa6jhJL"
+    "GOyRZ28nJo8KDbiwQ54hRjG81ATLYpZBcawSF2R7jv3f+BkrXqyCiTLGEkUSPpLmDXax4nEYHMmG"
+    "nc7mP1c6IfMfPEoy4Q9mx2DLgmq3jc7WepYyNhYGSpYctOXUJE7ZUMafJQY4Ev5oHiWCedBZ8kwF"
+    "R0qP5LCJDs++LJLefX5JC/gQE4PeUlk1zfmOjQlTuThKhGhRZxnYONoxZLVNdQzikIhDBMR9Rftm"
+    "mmYjMrHbMqg1DOuWJg3qkRM5GLEGq8xiv17TDhaLuN05CKJ1c4iHXTIcLZTg9sEH2CHvNEGHTXtc"
+    "HdAk04drzMDBwckFoYWPsB+KPVK6uxpmRenykIqmIVQFJx6qdmZNEbyFXJ4VtP5laJpd0wwNjl9y"
+    "2d2lpMhEyVqExEtFY2qckiyZ8EmTzJuaZGKcscaM2qQm2WGdiwtQz1WnH0AUJFaVhKtgtRpMypyD"
+    "itgIwtdIh+QN4CpK+AsuHPulPrqsFZlRKjS7hls58Cr5HJWDSRfHTSuL/SYyjzUG5FBKjIaHxyGB"
+    "gC6Vk5yW0BgpoEsknQrwlpOLEltKjGBgOOy4h1gEkwpsjKFeo6He4CfbD9MfohkErjdERCFL7C5J"
+    "rB0nSrSpxUYHc25wcJGJnCjBfBIi/GLTBZUgDa4d7KTQnjrMOBuNM3VEYeLkc0moYmErRVlDku0w"
+    "GoqsRIFsd3i63CHrpGHsJgaERqmvGbmWLdLkPWBq5/+Ix5dJsTCL4IMMU8RzOiHnFYpZLC6DofnH"
+    "mmTG6WZSh5i0ZrJovSObMRWFaczahVDlBKtK3SsxkxbmLkmHkTVL9r7J9MBtClvX/B/le5nLrFl1"
+    "VA2zaMriNdgXqLhSVMjjLgR8juMNyDklxo9gqZS/IZkFejz9SdPxjMoIVEMUnQcrOLxNhfGdmRsK"
+    "zDtYh0RFeaKZkwgZQUXpz6y3sabHqYyCsNgVrqplY0BPqGm25dUZk5qa1VJ7Bz+YxHHpow1m86HJ"
+    "llwLm6HJQsuUmWC/Wa1u/B+JldWswXEOk8MDK0nPUZKgYRIfKMYRxza7uJHajQaiog8HTYjl1NgZ"
+    "CJFSH5lJ46pcyL4izqHIpkDifOnG+a6coSS5SpJ2xil5nJDI+YzskC+iJnAGleANV/iicgEVDEky"
+    "lQnPkMnAWcZBa2AlPRHuasnvTyoCWRjyEfJhCvNiCxEkICTYisaCOSqs8WH2uFQNCHNomP1mnLON"
+    "uLIoMOx+iFwzxroXmwbljmhpbAsoJ+dfGLG50D7zKXGgkKNVGru6JMIsEcOAhAXx+l1Q8i7GuAGu"
+    "jHAPq/Nirrbph51ZI+HOJMmcRKIVHRy1RiyVQ6oIpx53kwMgBNKh4ecc5bgr/tkpJo429vawHso7"
+    "J3+rx1xYVLJlAp75AOp6ZSesumPj7aKFEsdZp0PTjDha1dh9hQNT1n0pO1fGXpXZM9tnATALO2Uy"
+    "vF+Fd5nDCgWh7EO0QQlsSCiGNSVOumNqBf1xlJUzLBCFYQRJom/kW12Otwp9TbUaCV8jSDEOinK4"
+    "OAdyX4xRsUA4jbGz5qCF5JxXIhkmRZN0OFtHssRYg2TCZJ8We9/YfYciPHgz2AUHy3doxLpqDLGr"
+    "ecyGsiSpsGd2FjCyi1qd1UE9lSWHmciO0pdetN4hiSEqJikbp2qmNjVdMyvOzFzgFOOglKa8sh2R"
+    "tcBCDZuD8yYbHFhyZBOdrsaEwUL0ms0A6kxC1qJybrjA9aLiW5E0tgJfBjzF8kumaq654fASC29o"
+    "MmD1ML9EnDSNYl2FJbOeVFJb8UqshxYtoYKrCy6pqOJMeAjL7cRi9G9/+7/HH//l7//9f/79P5HU"
+    "/Df688df/v2P//OP//W//6u2UuGmkWlIizswY21eF0Vx0EsSGrd2gUap9yB/g2czyn1cgUBgS2Pe"
+    "3LVD72PEMJv5xqF9gD6B7pDc5AZRujJbF3ZtWaXDAZq63hXzCXCH0pVW7a4E8VbfU74IXaXB5ChD"
+    "2sh9Q91B5xakrLd3j1HztkEbVAHEBRlw/2UFnH8O8vzUPuI+kVNnUv4E+HnE2s03BxMBFuiyX6ds"
+    "2IamO3T2ppdbisBuW1ixAL2LuJcRnATa9v8L6I04Oz1lBBPe+yz/FGT7E4DnmoTAPLrdoc9BrTGx"
+    "lgqHnEUQGcnb8/agFzAMVIdyd+UxVhYBaJjdnHB1xWsbEe/U/lBt2+LeZv/g8T6aFqqyHRJfegPK"
+    "D5TkyVDWk4beV/4DTehUqywrbFDYh4L0pLasU5KuZVdTcL1a2dhh0cuGYBzF7W1SFnKSiTW9oWTB"
+    "0nRJry7YHm3nFdpja7SWtqFHznpCPdW20c1Vq4LJRN/ehmaqvejyyNuqoQbNq6fRjm0Dl6btzSBg"
+    "kw12oTy2Dl3tiem8mr0qZ1G6Jc6OXHqpnLmZchB6DtE+RT3EbqOAYkCz8UfRJ5u4Z6HejbaKtcXE"
+    "eEX4YhKLQytCZNiI2dh5o04mzrYBhbCVrpvJExyWINzEYCZ8alGb63VcXWzLy/NbnJ6GPN2HnTiU"
+    "q/S3rDVemzzdobJtY0hn6pZ1+55bWvT+mT70nrlPoDOgnt0l/RZRSpQ2Ppfkfg24Z678K9Ab8TGB"
+    "U2ewIcKoun24dKL+DvXGfArP0xGtIkJPlaHxd6g7qOJiy9oCETJxk147dFEqT09RFdQ4vzHnfKGO"
+    "M+6mI+BO3o1lGeDnWZ962Bv984mfeuTJRMhTMXIj1dmC0dKfZeucfRWksDDmZym6EtuoUJuimgzC"
+    "4g/2Ytw98IZzt9TbEW8zvH3wtsBd/VS4xxANYNfUR5d7E+A3WWwtoomsOnxb7vBAnoJqMrk/b+rk"
+    "H4oWkpfbr3jsY34u2YYCT9FUeh+QVbd9AWoOcfvKPf/XtHT24b0Od+U6bt42y93fxxT359Jpdh9I"
+    "Lj3kL/f3VPeZ6vzu95atuI/XUOHX3X5YZG+A2ErLQD9H/fryD3IYuGGt7HyMbCDgtnd/tplrUL8t"
+    "/B8Hp2rNTq7s8EBMSnq5SuISUks0bQl/Ra35IT0hKqeTSCn20s6VWxRKM9dD6mkKd44tEo9CF4jG"
+    "vWIln/SY/VK5rcSRD2SnaWNT7ZrKfvFjdk1lX9gxu6ZyMPOYXVO1nSonbh9auRRmQ1T4b/hJ4QI4"
+    "zo/izjOa4ofF3dF7iRtILEhCiNLbCyWhXBQL33pUt7qkTXMZz3F3DZ2NUdG3BGm4jVvRFm5Pm7hf"
+    "Lffu4EDD0ou1znapKAJEd47ZzbVr31FpQdK1p67mQqKjaNCGJYiYSPdZKfCVJrBJA3zoD3lwSJ37"
+    "zDatBJY+r8jgTpL3GMQZfmnFcOT+tUg3xjlIbTeHppGtW7nlUZaUNXTWZZRClFvTSrhCXEuPxX/N"
+    "+Z13/1dt/frq+3q8ur7+9Hu9m7zOzq5L99Zny1bJqyxa9MFJ0lzJKu2B2fWNRobaQeCQ7sPad4LL"
+    "SbpuzpD2vBI/Q+qXJDpJFinnq85Wv403ScJ/kprE0RbpeDs3VT4YxAEfZ7wHKMBRdJwG/s3de3FW"
+    "4nr8z3//b/+DFvZv9OfteGSDLs7rO3p+XnvTx30ZR3reKWIAcN1inLflvId7AGMtwg9zGfV5/Vrt"
+    "83lcbkTcnn8O9gBKb+7UrzgcSHDfCc+pvQZS3VevJxt5ewiXZXEfPr72GuO5sBj0JpDcwrNNfwzz"
+    "WvFclwvvDMD3eA+otoHPsT4vQ5pPr6W3+frwY5AHqIRR9Qac2J6baACek9aW/Gm5Q1SfXu15iefr"
+    "4ccgD5D4jJa72X95dGnKu/9Yrr+J+SrrlNlNGqL/cJ3yc4wJ4QUmxFF//vZU7+bNnstlb+/Hvwz2"
+    "PLSEYLCMEZ9XchqAFQ0cLLj0diu9kc2HmAPdcxb7sKeW9/UIrLRef4Pd90wXcXSFmsJyV8681QFB"
+    "yuVahumbeaLlCugxbOtACUY1lx3bdNm4EHOgeTVfCgJItcYVwE9LX8za19PnFu0jPWckIZ2wXPsg"
+    "jDHjvvDt4eJimCx8tOdVJKis7nrj2fOp3vFYODHrcaGJeLhCGU/eHJvc9VFCX59fcjNQebolgp7l"
+    "+8eXNfQ1utgqr4lcQy+XX6/NGkGevhapG7fzKpJndWdrqcUw/Kc7Y7uHeQrgGTKLoT1RcX++828k"
+    "xzyXFUecN8BdMX0CPgZ74tl96XwN0YHN+4Q/QM5gy+dTb73YM7tB90UX8wrn52mfN5aey3mbz5fJ"
+    "7sO9uNGLvh9PpxfEfvoxzALK6vG6ws+tbzZgo3JiucttLfKwX6m6D/0xll2Z90M+CM18vgnDnSzY"
+    "+Z8XDXJ96I+x7NPK1wzQ+Hpuj7Jodys9TZWvLqHP9eGuIb7JiE/d2oLmbUErx/nUbN6PHipMSlUD"
+    "uyRj1wXpzbi4y7Z9PV9WsI32omq5i2mJEOjTvN7u+Hr6McwT9F75+bH0yveVzwsLnzpPm5HThPsc"
+    "PwHf4z2gk3xHtVUl0khq/YaYA+m3laheAxCOaQh35M0QqFfVe517C++TLC2KOym2UsIbGLPMiDSs"
+    "9gbmqr71nPTyxCeCjDI0rIguPi9gkDOi98dm0+g9qiO8h+SaEEk1uDYxl5t8pSaDQwFaXKg7rl5y"
+    "Lvrfe0Ln1zrOzx04dfO6uXnn576fn0d2fp72qYhi4snpINf90qlvFfuDp/dFme2p0432Uk9vrbJP"
+    "p7dRssmn7nIzD+jUE0r22Z7O4TJanB5eCEqdFk7d6OhB/ZEV/0+bAPzVfO/ETaunQ6wfZ/B9gN+n"
+    "f/MlE3VEwMoh3jf77aDN9J+Q1nr2QPkKDui+W3wHXdUGxH45E0c0bJiK0tVniPcNMT+jM2s2xF4O"
+    "Q9SW2SEj9fRt7O2Qfai38bMAV3tpAb1NrCfyv6yyJ2gz5J7A1fRbIG9j8QlM/uc2k3QBrlbsAnob"
+    "vpurMdu+ydum3n2TrWxiWyGlZ+ed2Da80JsLe9g0NoWUlBxIKsGGIG/bnhuu8nYgV944lBp1m6b3"
+    "AI00ug2iiYfqgHrozlvYIudbqV/ZmaF5THzop556M7HldNDFNRp/MZIEsc9PgjhNimBCcl+8/E8K"
+    "6XqTFZo/HaIPCrM2SBlmdpi5aan9HFRKHqxd3YXVK3ueiFRSH54r4k0iD9hGCg8YiKE4Fswbr0+f"
+    "7M4nrXqWleNJ+fC/fCya9yokb8B2dWdZOJlsgzYSOh3eeH4y1PODE5+fLPz84P0amZBPbRQi0F3S"
+    "nJ8SSnIzs9oK1hd9qXh+iNPzUw6fD4FvTFdB/bK+Z6oWD1Bu7oBXHY7/5K0rnd+uo6kslW6Nd1qK"
+    "1LkoZqk6sHQ1D+Is7PzYD4GNWDzYuEpyYb15Y3oeqtNxUbks9vzizuc3Y/9B3dOlFl+gKLmcNr0w"
+    "lfnv+UL1wVizx6lNJqNB6lBHjx4sxGaAxNVUkwOqPXUbxCWONoRmEWxQTLU5s4gtRe+tXnYDXEEj"
+    "xmiDiGCbs6yUQnC+tTkcz8/A/amR+2ZG7gWq3JoswZ3go9zDnttV90PNyvhySxZUQNZ0kzJs+8X4"
+    "8cmg7NqebFB2bS80TIZtbtIMKdobPKGmY/sHWgxy+4HmWw+3oClc1YfGkP3vxhGqv6KY0a7ThV61"
+    "+N+9A6w29B3pX6DvDIEVeJWdOQtUuMGVywe4tOBDaUnX+AD7+3HqZn58+uMkJLJ7hY/BkyHKHlBD"
+    "RjygPu6Z0UlB+qjFRFDY9sH9TJbzO5VFwLhDTMCGzzOiwYxAm8GLMzBLwP3aUSGjIa+Aq0FUZYY6"
+    "iIfsGgAxtSnDat/jFLRRkgtL4JgMhokGcLJpJTVHYOXcRnZgGwN/xJfLtVnaE5T3TA4FObkrp5W8"
+    "8gBdtTQzQIfYZDYhG+X9QEoLNuDNJH4Sa96U+BMhfJPRA1KjPTXsj53AA8LZJ+3x+09R8SllRDwJ"
+    "CW8C6lOy+RJRJWlzX3NE8Kfs9lWJRf/IDiQ1OwYaW938M4569NCp2mXPLRj5cVN528KzjsL30BKz"
+    "tZzTUAV/IM6s1a2enbcSshY9UNtR9IMnOKzkmwkpBys2B/tmf9+885vxfnPtT46v0iLb0uJbUP3k"
+    "deaw+VYV0kKy39nSr37LvkpJOUNqyXhTOUNqY4u+Z2UMqect1JNmahsNsAMlqtiNmVZlDOZrrbif"
+    "68oYrHn2MnVZY4FdLQlza4a7o6IOtrqxNoWUHJMNiTEb3xE7NW1+4jQVpbKD+pjGfY0bk0hdy3gI"
+    "OtKGRR1t2UTJ2oktMSGcltdGxut9ZkqWvEHR8UegZXOW0zqm7O95c2+n3JUF0PwMKLp8TCfIjqnT"
+    "39qjDQLNVAeUr+EMSDtbmg0inrMvf4LMfBs3b+0xj+7B3tM/P1Z9fqbOnJo7U/zcGWx2sDf7/D6p"
+    "8/uYz28cOb8R7PzGTp2QBrY31D6/6eJUouo2UZ0f5PiAbUxBh80zGX1Pw/Do/wG7WruyC0u7yg/G"
+    "Jrt01dTcYcvuoVQjthhWoQzKY+bqvdhSjh6o1GyDUMybHNCbl54+Az59rn1+cntFRoW+BcWpIiZY"
+    "Iub8EE1Kfq2aMu30ZeH5KUOFBD8+6Ynt81Pgn75+cS5KSXRA8crVAfGtVCZo45UPUA4GZk8++gFz"
+    "hlS32O6IIVVGTbsxWrGhMvDYWSmB+8zEK7tTIaO9rHz52v1wudx503kYiUdw3agncBcbZAbNPjmo"
+    "h9rAbEKpY2MnL9J3ww3eXSm5B+WUNPjOfPyE7/O7iuv8LOM6tXQn2aU753eRyATLO9nIa8bYUpUR"
+    "jTQxzEtim5fhaMeixIfIl3UYGyLtLkK7urWbCp2tO15H0YWEwu6dxDlOqHHKtUSFXi1bGBTluz0V"
+    "C/vEcYG+ZibmCuKmbGO9IP2mI35QzCe16bjDH9eZ0edadBuSuQ26g8Pcwc/N/zw3PfJiHrliSzGx"
+    "5RPRPnH0E70/KeOb3L95xTej0e1tNpf6ZnH3oZr88ZO13ohksuWfErAreGnQvW9INCGp2ZVppHNc"
+    "drp1sCrT4gxGjj2F6oozANqH8eYMnva0Yd2dFWVk5V0zvjm7cP3A5PFrlufXS+fHx87PWZ6fCzw/"
+    "9+b09/QB4q6Z25hDnW35MpIA7GqIRylMTdWGpNC9OXr1gh9lhhJSLt0DtT02PEHDHfBdMnn6NZPL"
+    "9hdu4+odHTEb61099hKLkaAhCFPSZeSQTExD7lMx8LMkg4q+XvK+9jnNzxV+bo5/FMv5VXPAU0cs"
+    "5lxOdzIhzvw7Yx2ao2BuwHXn9aW0QRXg8gPzvfPrk+f3bM/vpZ7f+/Qowy0OWzg/6EDLzmvwSnsd"
+    "Cj+tGpsHbKvMfcJ8wjtdxndvkMM15/aC5TbvaIhbf5yqJRtOSzj89pb3ue+Jfq/ye4s+NvcBesuG"
+    "x1HWVJ0BtxrJJ3KYpVSnKgQeyNIiykym3So5vgornTL8X6vwrzhzodOWpc8XFN01nRY67DjPc7Pe"
+    "OT8+pmNZBT/3MO9FL+N4vQesRT93yZrH/SFj0dua722yX3C+8zk/f11f27HrrK4R5mrGnj7tauGu"
+    "8u7q/K6p4FoYrmHimTOeDeQZTp615Zlonl3nGYOeBemZnZ6t6hm4jlHsGdKe9W1zOpvJmbFGL8xo"
+    "ZmCYyRdeLNLWzk3F3LTrjFRqN4va10J8BcTLrvASK6ygvxnvd9L6nUoAt+LCKbZwihSc+gQ7IGZH"
+    "0OwUADv67yhZN29VJpXCeJLHxZdvC6rmpX9Q7DOlrdbadsye4n3+vEWNyaTUF8Bsc0yUsL5Qy9Tr"
+    "8k45t2ZhqyKu+uJqPa6yZCtYnk5mKXGu2ufoir6G6aumvk7raMKO8vwzTprnEpf2OBdf7SdBgbFC"
+    "rqI6SWi9pAWS83Tav98Z2uY2pvGagQbNCUGysZBXlfwrHcjMBHILQdxqDreQw8wGtxPB3TIrs+R0"
+    "PqxlLrMvrXZIDOhO1kW+vYvm7Cq7WUcWNaB89VqXTjlBo71XL3Wb41214SWruUa0az/bhW1mjpmX"
+    "eOebyp6V7BQLuSV4tufnhx6EmDNpiGUlh57eAFVuaZDwZKZXv3+68BxjaHMic9g40j7htRvcK6HN"
+    "ruEyyrfcyi2naMut17LLL+zKC9dn49RQmSVzdrWcncli58XOBLSh1BHrQpRT+d6Yz/niPusgIRqf"
+    "fDScO92OfvpMUyqez64RDF55u1ucok4vv9RxbLnln2YqqpeFaieg+s4rs9j+Zpda7dIXXQS3YovN"
+    "N5bOZFG5G1rqx3fHs7eetxZt3jqeUCZpRwujdJnQu9TUzcO0XIJmNqLnIPW8qp4r1vbeeg5fw0Hs"
+    "epQdN7Tru3Zd3q6n3Paue/nLdoWuXZzrZsLawYPdueInUPm5U3bC/p3+qn01SCKWXfu/FrX6nWc8"
+    "iW3q7F0b1EzihK2vd5FcYZ9KXNS5WLRRWeAL656A0NTUHGuzxap5ILhmrm2KRVp0wleS0k8umTa5"
+    "SelaOiG2Jo6BUOqCFWTXamYLneIyVNXsYuipy1D1Egyi6S+yPJVaZ4/XHheAXpJCRsrS35JOK6tf"
+    "IaxD5SQyFo6LBR9ykKFjzIu2j7Ie0W5jS1sLyDtFyM4p+lmAfhVZgPtmtx89UHO3dIfqtX5zzRKz"
+    "6xtvbNBWLjEv92bBUhcZQWhotuS8S87cSrW7kEedVE+8NcoqzXIOsy7ELAkxe7PMXg/X7Nu06Cyv"
+    "Anyzv8edMS8vPqmJn2eZZwjL9SUxx6i/X3lVCEOfh9B2JWBvy2o8fdXPuOXobtmjW/Ho5hX/5Oa9"
+    "WWcpTW3ZkseLhrTBBu66fWH/kq9mZ7gtw1ijFO3Ev3343f7L7fzll/b5NYF+RpafjGWHQOyisPl0"
+    "qG2ZcGpPe663KWEW8ySmUCagPduHE4UX7SIVlkaIRE1jAlJYhHKdkiasKverxMXNXbMLu3/q/mYz"
+    "0wdxnDd1nAZ5GHWhbj3pT+yiq8EUS9gNs7WpX0zTimumPdkWJvjuWeC0K3CbynmFsm7C3n0FUJ7h"
+    "iMWuSHVSLH3gaTm1S306oaUnQ4U8noW0dfFetln8g4t4n0P1WZ4Tcn0i3jtX26zt+PlqnVrA8lzb"
+    "34Xankcl09fZ5+dym9BEaON9q6E6/tfnSU3B0OvTJCHZIc48+u61jJ9Vk1j9nagbkHmGlJ8Ms89k"
+    "q5kFfj8XU7m0tPy80HTyP7V/nE+LJ80Kgu3nl6bK34nrz+mcxnx4/nIqdWkqygs+dcXlvUPSLm6x"
+    "rN6VHX5Nsl+O/DSqd5v6fvyw153CZb9m2ent4bT18AvC/Upyu3PDjxYliwCLjQuv04MhmbC+EfU+"
+    "zrsnwA1QsiPBtwLC0AT3XOwm6XfzAbdnwV2XrfolNM6yr2715i2NT5z2WG5PLacRl9u9a+34NfZH"
+    "a/9z52S33qFe21C3b4TbQsHtnuAm+bn5fW5TA23SmPUiJ/i8n4ELA/BsdLt2GvxxGld9XpYTixqh"
+    "bOPaleBZnjJPXbUBYhbl+ePQtdpjhCe7D3xBt9wMtnw0hBrnZJ6unUtri9PI69a9My6dZMufliUy"
+    "T5ICK6XEUNUKuhanzWZfmVaU0a9yPi3p1gieshE3uauKFZ/O4XcfPLtx3tytWVMbSZ9dsdYJpq6V"
+    "91NxTFmD3HGJyRANqmXeV0eqPkyLsqpRV3qe99h1Wbjuq4eZ3b5s1RRt6/R0zdPTsE/5jE895B0t"
+    "TsWLbOipdTy13QKvgMqTxT1sACb9nTan0hr02K37FsFN06wdrFcy4s6z195rt3peNqve/a/7y8Ah"
+    "i+hu3X9FW47PtiWL1X7aZvv5stuNirYfj5Dm7Yy8+n1UgkLFWk3MLKF3Ei2X6azB9Zer3ahtNVch"
+    "96rAullGarNkcY0RvTo52U2c3J49TvePReCelsTdWr/ceJxuCzDWsF6jktU8zy/LipWK6Y7K62mG"
+    "ObWrrhpKSxM3yuI2I6upT9fi8rymWeoa0qJ+3fZhfXJXoxWx24X4DvLeNTLrxTsE0ApW3MK7AvTS"
+    "9EfaldqL82Lg9bHiawrXQou0ZqHoeY/1HZCeVZz5Wtvn3xlvKe1e2bsBi1Nz55Q7+1XFfkHx3S08"
+    "/ph2C7GXMVTJJ1a4fL5M7Mx9WVvuKJeU/tRx0X8I8zTPrcyA/JwZ3/LDkJrLqnZOvkmSqaxRXuU1"
+    "NfU1LBFnUXZdzBLitpryUvNy6wodn/LSih4YT9/FUFO49P4MqpAo0lZAhGrlmX83r+pE4GvB24I8"
+    "vYcj7NbJDF0t9Ol7Nu44MK44YNmyy5x59+V7LjL7ffKyXF3ttj+6Pf29oa/9/DmB9QDuIzNOTA7Z"
+    "OOM0b38CWvQNlQxMEuwzkE+bh7yxVfDbQG8hCaWI50A1z0aAJS5iQgCnATGC0efHdR3P3v1+owG/"
+    "x4DVc9Fv0+j3d7RaQvpdJP32k37fSq/dpd8l02qsaVHY846PjcwewFf3a7Pxtd9wYaq9lqR2gxVW"
+    "aMPuzX8fQFdv7DOufd5x8HMNhJ934Px8Rc6tZqx2+9afA9BmPn3lvZxo9MozUpGqpw9p+4LMGWG3"
+    "F1wa6pJiJ9TCLxS1ifNsQfR1vVvavJMx/wp/hjyM2OpyXnsWv5347xYL2AUGXk2CVcTgpK6bue5e"
+    "dryZT+8k4L+T9b3MfrsYwC0gsIsOvDoFt8OT2xjKayflNqFye1e5La/cTll22wyvk4TbRMIuiXzm"
+    "8hqpvGvZ7GK0qM2yJ48971k057336XukGrDR85O9uXd6MxvDzfMp4u5ICCEtTAWXuup+dcMXq42g"
+    "b+bQwjRdx+56fAdU4kxeCW2pN3hdwGDevWBc+jE7MRnRd7NFitdFy+m8Zffq8tp7mQ3BvBZiXt8x"
+    "p1fZz+Hcabuv7MlXB+8fW1RDrX3Nx4lZ7wBDnDAZzoC0pNEbfYx+vpCna2a1v9k9db78U+ftizp3"
+    "Z9S7PdTzeE/jfF9diu5TnxnUdbmTd/589QvSOlWERNIJljMoXQH01zWVZEOI0zvk00QJu5eO04DH"
+    "a9rjtvpxOwS93ECvJKKSpiuUkGVPFJ4tJ+3CdbfY3SjJdyr47Zp/r02A11vAa0hgtjC4f6wpIo9k"
+    "/DsXX1Pxn2KdM/Ffifh3Hr6m4S+/H+JefSbhzxz8Vwq+1GZI8gFqNFanuTrjn8Uisutx6P1lbRU/"
+    "UQ3mZxWJ3UDgBswA7aOQRK3JOqbbb31ByP5ZSGK0L7DvinFuH/lxvN7u1XxZYfx5TYBzs8D9eKim"
+    "kFore7Life+GfV3IMorcErXmR663QtjXSPwsSZWNvpRd2HfIn94ttadbTHi69YenW7Lo9F/yGze5"
+    "DZ/cPlF+fym/MZXb0Mpt2+M1+3FbBLmdhdyGRG4fI7f9kds1yW225PZocls7uR2hXE/NM+6xu2ue"
+    "0GZeDUosaz6ui5xqLWhpWasLIrfaNL6Dv/UFoiJY3n1eQFrVjJDv7VeTWje1rs+sEfSbYfuoO01v"
+    "Ye5WWBv3M7m2vW+9rvN6fY7nZ0yvarLUez1z1PcGyNjvC1+NZ8b7z13YDs2a4Oks6PQ24DQ26/QL"
+    "L+1Uf6dhvN9p3m9R7/e295viu830/Sb8fvf+23d41VnT2pfcM+J2apmmUb999E/y3h31z5SE7RpY"
+    "9wbYO5Hk4Qg1Aud0xnvgnOzgdfl7vGGJ015FQjPP+pDTvJh7v0npxzdXNJe7v+vWVKqsJYD7ZaHu"
+    "PaHeFcIzWWLMzmHP/Zn9OlYnm7jlXl6525Gnfrwlb8HOnzGiPs8dNUI/m3v2VVwjtujLFPWSdT+S"
+    "e41I1XNmW4DrCTQiZsu7e9hsWfTaONbuGeuHFZ4bxDHM8xXEvGOYm8ORY5jnK4h5xzDPVxDzjmGe"
+    "GsR8vvHjFl2CmO+7Ie95zpTbsMTermneY3krQDXwd9h2D8A89sMIwD1vTt/jdg+oEe577vQeJXyy"
+    "qz24uKPLM5q0Y4uHLO/I1U49zwDZE7rH1RZe9o7G7bzZYc1b3G/bpmewcNvhZ4RxOxznbPZY5gO4"
+    "B0CfwC1qut3/bl3/bnTdtRvuPmNAewjodQeBd926e9e0d820e9uz0+/cvJHdvVDavtPZ7sBut2y3"
+    "bxl0GoA7vb9vw9VI/dNSgKG5f2saD5IL20wuXADxtoH7WjropCnCizkDZkupPbyYeVaqPL16qIib"
+    "DTEWofy6VuSZ57KnudjVha471Lxn3r1KwL6d/Kfy485KzkuQRIgzxbRsg9YypliX0IGVwyyl1DIq"
+    "4Xdb9lkLYpCEtJQt3deg5bIkFWq2PbIq85a2JhMae6bbHrggbWaieVvSj1FSpJl3zww/Or86X4hL"
+    "JmaY6fCEdUvC8myV3+MzvEZ4ExRJa8vvOLCGgcOWiHzumcged0go91FUXBJMkDY2o8PxGQojBfRW"
+    "GtpSbVH6zIh6PZ+3Zb4G4k+/vuzcHOBeteHesmFetu7eW+heWThlc5wk/soos5PQjFsV3QsV7WtY"
+    "p1w3A/7qBpu6ZVx4C9eenxrEqoYxs1Yl5uuWDi+DzS7O3+9mnFN15YzUKZ1GoZLYaadhwTmyYr8X"
+    "4afeV/D9WVqjmdPqMu5rxUVV5vK0f04ns8Y0ok7P7Do9Vnt+ke5eNPpjUL9KTE+zINW64tK9F9O+"
+    "S3NBagOnjbsulv1/lwb9HMC7BOh0q4ZOtwLp9IqZVHJtx2aUSZ1eudX5Vbe1XwA0w3NXGK/q7Dtv"
+    "30vb37L275wvVJ63d6zQLsReripxbinxb1pxbwFyLw+yL0l6VhJoIcFWd34ahecSxjei+EbRn32r"
+    "y+v3r5p0O8o6eyTJl6/VqSapAmumwGl0EV2LYfp2LZVA8nU5t18TJAzvUu9e23cndLux9U/uu+JR"
+    "6etBtDqbIVyv4p13xOjBWdYQp7kNxG6U/6W8aIixpWNpX2DvgbmZt4I+3Y+kJrwCb10braSZe/YT"
+    "UZwQEmZxCaK2vgFmiV25y5gXZ2qd3pGl58Zt8aRhJJS07pQzLo0DUr5mz86a2spPZri/xVcJc7jr"
+    "s/PatmuqPiO19+laUcUXst0ZNxq/T0sBDnI95PEayozTerL2eX+OEiy1vn+q2jUTVM2zVssbJSYV"
+    "/e1vxx//8vd//se//vGXv/71OsIRj0S/y0c56tHob/0YRyBAoL+HeBDPpT0JBf+qByEgUXYY9K94"
+    "HbRKUjQi3ofwO9IR8Tviy7TfsR8Rv0v0PBxk/CT8jowa0gnIRk74FnFQOvl8HRlfyzRWpiGOzDPK"
+    "B+kzxKEyfkkrJnun0LxKgLuAWCBhK+1jyfhXOUhLLu0oDBtHvY4ajgrCJ7uFdBLaEBLWdEpEF2RP"
+    "tOsgTYKkLp0yESERHiliDR+iLSda7dfReQMO4gJEMBiIsJEkTa9H523qBwm+cR0Dv6NtoCOi7Y/4"
+    "18gHYTvx64Ffko46sKU09wvQhH/QxhIbyDgi+AXR6xJVKuFq/IReoTFosy9sYeDzCAciBSQg+Am9"
+    "QzgZcCaB38G5ECcIdC6BZ0FQmhax/6PyUdLO01HQcfIhoSMXKlMCnVPggyKb/ECGWEg4df4KnRbe"
+    "ozfoCb9FJwd/U6CTC4nfotNDdDrQ6QU+OAQ/0WsWdYYkpekP/ZYOL8jpHWAzqKyA3R7o5BA8DXR2"
+    "xGnpD/2ODg/OJ3ghAp0eXExw0SK+jboxiDsY9YEOEW1y4K0MdI6BDhIqZGjAU/odHSXp7YSw9DuS"
+    "jOgKA+YHXz+pT9ghoBTNDt5rlNIDW2jClR8REtGEK00YrgF4yNAVp9KEMQ5hO21MBoDQimaPBI4K"
+    "zAPqAfdo9uh1U4F8jH30O+AfELBi51CFXImESD+iPzixSitBHnGm0818zrBUawPBEKXUxk9oTJSm"
+    "0+nT7/gJjUprLTR6qZXXRf/CQmj1tDb8hvag0h6QyUR/eBxaBZnoBxLkygDZyDKJrjKoikmHdqoS"
+    "ziOzLDF1EF88wIwqkUFlOoi0UREbRQRB9hjeIqKoJPehH0Um84o3QBw0p8jzQf1Ypu9UQvM6cBay"
+    "VyBp/GF2QFyeuNYBxacyJckhRMyO/vCODZDzwP7xPrYLf4iyicCEXhuRGVQ7KMWkydOfdiD4jhZz"
+    "LYAN0K+JrqBcNtr3RvvaiKqgrEOLQeVbI5qCs6LRiTWiJyjhcHJCAyXRwvtCLG7gV/QGU1NL2JML"
+    "u01/+AwIdYBChSimMO3gREjXJ/jAyfBbeEJ8sOFNGYe+B65Jc08X79TAbwrt7cAe829oHkSVUM3R"
+    "pYIMmQNOl0b71JgmcYqN6BLetcT+VhiL8H7CGivj4ieEMbQGRKVikhlnRnzaa8yaGXZhjgLO0rKM"
+    "Q7vfMXKjP3irETYgyAdPedGzLUwHhfakyO4UsF6skWRFLfwEnJi/TH+Y1+BkMuYLHhf5N2DVNG+i"
+    "uUY0h3QyyONGNEevojdfY55PYv0AqhKK0hNsAFLgIRVRpkfKCD+hQfhwCDH5LfyrMYFkPOUnNDgd"
+    "BTz36ZIn+GTEpPE7PIEgoc2kTSTxw8fKpE8bQEdH6MwHRMttONaAo+W3aLkN0o7GYRkGZowweAZD"
+    "jby1LJPwlL5JB9cInRqLpUbE2yCWWAZDT2rM0IAWyDOOGcfIG50Bo6Ohd+nweXaBmVRJOBBeE6EB"
+    "OuYWItMyZHw8IfSig4988Bij0QqRKkZj8TgXM7xC36Sx8BsQAAiBZpd4nswQ6ZCQkF74UAFvA/CE"
+    "3/Gh4gkYUQPK8G9oziRA0YgEEUN0e0ErlM4ilL8E6XsBxfAeC+cLTAkzxh9mZ/RmZxlLrIYFb2OM"
+    "wBqxVhbiNEans0WWH43FmENzwxwj0Lryb4B0F1AZv8NvICMzJOLBpyusn2af8EfeIYSn84ajMAvq"
+    "Ek4APwlNabfRXQj2Yr+wDlpZgL5BcyFG1Okd+Fg7MaJOjKgHYfukEnRoEODzvBj8lPgyaK9j6p04"
+    "VQdGAD1L4GnQUBFclLcBSIZGRZ2IF2XgRTARRAXGS9hIxj2vp7FYKwknx19nIQZsBlaL0kKfh2qB"
+    "jVDKgBIFcgZ18Of5W4TRtD+58H7ThOlrmDTDaXWE9Z2YJhnNpGfRLtAXutBMw79oAfQFpGq1JHOr"
+    "kLoQUcz6OrM+YhC0HYFxF/2W4d6BB46WC/0C3yGKQB5ezxAMNCrRBeK36CCGEu1OIhNZu51OGvZ1"
+    "p01Eymdn2uyQ+vRlNBFHLA7d7jrhf5d1QlFhFY1wuhV+Qm9WMEX8YbwCsoDiQHT8C6iSNCLxHNhq"
+    "ATcP0H+6Cn2E+sG9OnGgjp2g8+qsHvD4UAK6YDOwmmkIMydcBU6DPpiqweT5zQxeAZbRmOhoNghC"
+    "wu/ECAv2iG5O0Cc7s53IcgjyCFIKkgz8mvk2WCCzSjBQmQ5NFDpCBEUwgar8JUSKF/8Cmik0TlL3"
+    "mTFB6WPVkU6StWQoQ1AI6RdMiR06OH26QwOniXeMBwVcqBJ701VhZK0fAaYODkUnnFjowfkA473Q"
+    "2RRWpDs4AFQFVr3kNzTqAJJA+wV+d+I6HbxjQMOHik86PvgEYymwFd8fWCBE5wWrpPOTRL8jrZ1o"
+    "H725kaXUWISD3uA2gjoG59eA2gGxxeKrqTijt9jmQnA/gRKAY7wyOLjQpQxto0aQvSFuABMAqnJh"
+    "KwsmFXNiAvCZwB6h0yzEVmgD+AwuRieglbA2aF+DTn0EDEcTIxxB+4rB5gyNRAeC1J5BJ4cs4kFb"
+    "gJpH2ISwdujXNNmR8Hf6NaH3oCkMmgpyCQYRIQz7QceMpIlBBzOyGIGEK0R0cESNXMQsHMDXOFiF"
+    "GgRkcQHzfEAHKDhYNjvB5LF8ejKYyyGAhk5sZPDTH3kCA4xmQhs7aINHwe9pJrRdg5gwivqGCHjo"
+    "l6w3RuiNwiFhaCk5iPhGWwuIQxaLtEJoYNCUoK9Ab0EDdSRiDaIKBEEG7fKgUQdr9aJJkg57wS5l"
+    "VCHqQlKPWD2MTg3E0kA99IdnxnoosV06v8rnhyacqOVHauxgTQvNhgbvJe2QaGOssTZ8h/4wXdGo"
+    "g60DSA7Bg6p2I6FV4/UxYgKBaCymzgGbiW09gojKQXPGm1HUGP4NzYUIEzlOKBWjiQ7aIKT0ImaK"
+    "bKYxmKiwHrSDgkkPopDVwCMQmJ0OZmqDdhVOzwKloshqBuvgtBL6gxUnwkRwGXCbwcwXujHCBYMN"
+    "5qLsuSm7Zu0TzAMM84IQH+xooLkAp2Gli8rBGn/BTuOceDa0DDbd2XaH5kFMIMCL0pllBvjxcG6o"
+    "Kk6R9xE012CFXVgFs/LCbFvY98V2E5AcyM6Sk21/Nv7Z+r9g8l+Q82L4X4G9BqSF0bJiEecAvAAX"
+    "aBD9I8DyQAEB3q6AywfoP/w7mOkI7gY4CANLS5LaTDVMPQGB7gA1MECHQ20r/pPkd5hX5KcYEXyv"
+    "s98C47EKDwQGFxazXWYGHooU8oAk64DAE+dl038wUqoiYlnUNhW9RUVxUtEcWFSzzGbpDTEu4pw/"
+    "UbAgqJMB2hZLCzB1Gpy2HXiF4CX6AcPkyDIpTJlGSQGKvDBL+hv42JWZz4oTBtNmFoUJZ4wpf8PU"
+    "4SC44MtAszs42vB9nglG4c1kXhQuPgp4N0ARrOawX+Uq7OTBWJB8FygfLY/pPxgBfPyCzyMJD+It"
+    "wIwg4rr4pTC/CnlNqMNiF1VDaKtJjzFbXW7lB6QlFTjQmJXA+OvYFnioeM9093gf2Z8GoXOJs4d1"
+    "ee5HGthHRavLWfYI62J3VZ4ulMCeK7iuMq08yyYEoDE7scCfDvwN6XHwYbEjCwyWXVlAYuG17MsK"
+    "lZETWCpeMOxl519jQJ4ogm9o9BLY2RX4l2KmgKczn5YpYJcrlE8sIcrWsCFJ+nDBczFZ8CSyjwFC"
+    "HsIeQl+Ef2NlgLUC1g+gKHQxAQrLKMiqwPYwdq432REmG+ABO5rE/Obv8OexEnkNzxKrjVhigj4/"
+    "xAPHqCBIweghiNL+v6bOJEFOJAiCH6oDubE8Rk+Zv0+aeYB0KKReioLMWN096M94VhlUw8PsRWhG"
+    "GhH7vHV0vR+UjofvnbEqQTsiOgzGaWZjwG1o5pafoj5z29ykvKKgzMZTqd1eJaiC7ShtqYUYd3/Q"
+    "NP3e078fxBWAClLjNU1GWFBcUGBQZFBoUGxQcFB0UHhQfFCAUITQZJlSD2DPwg8wkFzGm1kyIUMx"
+    "Q0FDUEP6H/og2kF22e22Eb79JDwFOK327tDCMQ/MRDMUcwR0nDt4z7J68EcBSG8QFFIYslnsk1sm"
+    "VgAk+QiBEND5mpp7B5/UhV6o2Ri4UrwSwPLWkx/OeR9WfU38EgBTpIaUxBWs00wR9JcUuM9Cxi0X"
+    "2OYnnFfVAqL1riOZrK0AeZwBPLeIUQADfkiUBQRNz8i908h3VkAQiLbz7xUHmmvipai0VmBgsVgS"
+    "3NjLM664tJ/MZRqlfOMh2LqAUKZ45n3HlF+jfg1dk7f7vHOe2wzuKu+vWBTuvrly9IPMPe0DP/X3"
+    "3H7s4Dp/wVFf6MCH2rbmwuqX8dArXhtcEzCIoh4uiD+0wqFVewqY4w32IPvgUXu5rvgdebYbSgmT"
+    "MYd2fdl6/d4Slsk6Dn4A9MFTrcSq1iIQ9SNEvUDvZrB8Ai6D+/tAo9XkAFoV8b2K+iNFvsU+v49h"
+    "AfY2Nq2ZNLXV9L7NAEAl88T84wjk133gCrn6njPxyZIPsg9W0GKeXU6HOomqOzCXpET3Y5cxp6JP"
+    "VRrWHPxmZ6MmsPfPtnhs9xvimHxaz8lEOEh0F6vr6gDe72KgY4jBmrcrg9Q/LuuVi5AdOS2NLZEp"
+    "3TCcLiciKYIhdLMioQ/93j7sdpWfyYwMwVBWgVgH3t0AZVuvxraCwxFvffwJZ+LbrAqgDuh9624A"
+    "ywEl38DJW1CsiqD7/CeteLCXCqgE9r1DVmNcZy542nskmJl39/Ltj+7P/U/g2neR+CHkBaz3JJFd"
+    "LnUD0W9MGTXQpNa1TdBgwTa2/069b/Mmvni6KQaFnAE4CCAVROpJZ0VXAE6zP6wuJwlhn3j/7OzZ"
+    "G9rhCy4ReHR8ZXAnAXRXf4kmpDROqLGuAcA6uDNPE8skZBO4WvXENO0070hrOPg/7o6EAarbwKRb"
+    "19axesD5Bh7vOCxPEufAOwg7jOftg1wa7yAidsGOWxiXd3DLSBFbmvg0DxqjaDordzxnsRlQ1Tza"
+    "+zxCgu6oYZcsV5L7OuOAPMBjiuYQEExxd2pgOp1TGIjOo/jCM+kXDdgphBHIDNQdhsF+8od3sxCJ"
+    "Zbf0IHeEeXSCa9dHeCd/VcJnhziY0BC9NATf+yCjSClDkBy0TUhQ9mH8FMHvA4QiJRrPmEAMzMHi"
+    "Rw7SQph3UCCOliqamMOc7j7wHmLOsGAi5vAImYbsrdGONfpocIPgB+st6gk1M8R2ItiOHDevke/d"
+    "CWiMjE5BbtPGAZNNv5mFnKloThDinpIUHvwQo75CpblAa8ZzHu+igxuIfnSQsks0Yn875GwCzg5b"
+    "4MjrfHs1+rEf0WEkzcfF9y8v8NmkkiqWdjTYweUMpYxxY+XrwCTSnJmOsVk+fB/ipvieLes+35lk"
+    "IkcMDQfVtgJhDEkyHip+ime/TsNH7HdKTPEsgaoSvQhbrCGuZqD/p7NhF4XRwzWbDCxA00TdhJYD"
+    "5MHaP5fPDuJ3Y+QeLD5ZQsLwEKyQmZaaNgyvWtvL0M5fGlppVFNzmiloE2NfXNmw54JXri7CfqgX"
+    "nz1fMA9M7RJEzzttAI7qSaynKaz34czPXe+nGO9ENMLIcckkcL3VYE1JjkvnIQQP26FUDNy7bwPu"
+    "YRWyWT35iUGWlT4H1T7PKy22PQaRFAYuMfndnJGTX36Ml2w2gGsEzbvOaCuqNrfoIDjEVRLOwFYp"
+    "Mut0NrFeunqB6kepUYmmPM5hHxLjE2N3ybdjwjrqslmIHdrnySt4xWl37A88hRySNK2WCDzmpoRB"
+    "GDv+jKfeaQ/KAutnsYVhj03QH9jvINYNgj5ddRu+R5ua/pTP9YZMqKS33t+9Dh2fj1DcMa58WO5F"
+    "0QSIXQL0DiiET+ilfRivqAOisuqZ347oMjowO6HJDqk7KDz4W1jWS8MVJhZB+goot4XSimB0Wcy2"
+    "pEELmA6kttj8MI0tKW0+yGriX7JLxG844haSWO8FrYxGI3YoIMZvIwto0QVkBfwRRDBr4du5Q3QK"
+    "6EP8xqMN9IhBqrlMn3B9GFjahjDAMygByaY/FXgqeTPMt45sq9fNNan7qAyrfOasDDvKo9Nj0nOg"
+    "C5JoKlUA41NnFo2LpseYDQ5PC9tpATaOvwqw0itWXgdeX/hB3mgdtUpokgu2HACCbbwuwdD9P7lp"
+    "uAUhyb2xU6EMC9niEQJ3gfDEY9OuyAtS6uxzXNdXTByk4pGqo3rUmWZ4gs4kiBgVEFZEhNMi4NEm"
+    "nxLICO1CJVG5g4L4mad85CJTpJnEQW45nFE499vOU18QVQNRQWj7a6BGR9z3UH2BtPmUq6BEoEKA"
+    "Qin0kvWyoppHAnu2fqZa47GF6yhbvlN7rb1YwbIev9VJaB3c2wDRAgdwHfNIDEslh2eCo5XRkGWo"
+    "bCC6W5juFrQcuBxZyxMhBHjH/bbuvc54pRhcO0CsmJLKJbZiHn66C9CUnpwCzomSYpgGh9tDbG7K"
+    "Bq9tQCv+eCQfHIU8ikGKRhYueX1Y5frwy1ExwnarR7whWm0hKUhAHM8WBpHbW78XoleceormwbRS"
+    "iYlU2R6MmDhIFzmBR42t/FYBOZQkliYxNXd0Bx3AhLOSPZEjMWe8Rv7W35QWlBip2QyU6Y3Or1+a"
+    "0fjtpacd76mTXMrjcQvdzPgT3ziMw7fOEtp8yLuvfR3LIBF50BsQql+0vUFmSOtkE6T4ohL19cRN"
+    "ujT+Iii8prMCcVIz9xDUEv2IRfjQrEFAtF5IvJg86PyTNqx/vVjdHCt2C+ov7yUrdqdt4UFjy2VA"
+    "+3S/sif+ja2x1kdi93TVY6cj+Bl7NBNW/QyevNJs78YbV3rgNjeyisvWqiOzN1uJZA/KQOWBxH8K"
+    "+il1mESSnopc//BKOZpOaq9zR+BZMLABUNGhhzPgAH+FigOVGaY82xXa/LJOQ1IBOYtV3oVjtYCF"
+    "XNk8kuAs7gixRikvbLKrc28vf4luWmeJK90fEGeUByI2Tr/gMTF0lv2xvEcy4XKhPbFNCikJl01/"
+    "z+fsA5KGkw+0QdixhYZgiIhEfwNJSTmx93G4j5Kc+3ZplEYrV8L/s1VuWmzXnEAMaUTJ2lnOHOvR"
+    "jupa8JV5RDZZFQBZ1R8op4xq5lG5sogd8aGuMHLJ1YhszkCZgQjFBWYO7Ba3Nd1B7nLJplgPUCPP"
+    "IXiyfeSM07KK/MXLNnKI8VgZnPRqdMLz1ba0Zc1rdkOeMs+i3SkQ+9syADHQmfUVAPBWjcNT4FY5"
+    "Uxp3ojgUut2Nep391c3LRIaE8DBGkMwS4KzorxK4enYMQGIlREGgXpQfqZrZhMNwlMAUZLhFX7KK"
+    "pPKvdLQZQi2eIiwBMntQxxm3lDFCF0MbR4pLRuW5XA1bbtjYPrDyglVpJHo1Y7Zl0fkFU0dWg7Ng"
+    "k1ga9IpwtXRALykEQ3O/0OaIN3H+eBZOf/TS3pYrywZZFuoKfhedHEwxjPG+MK2B1Ys+OEUn75EP"
+    "Uuc8nqQT/dbl4ZbOylbimr9QQyp3TsqL3XQX9heQZ1JB0H+4t6dKc/Y/++hJuSUjmQp0ZOrCd4dC"
+    "vdom+UWwi5GAoqXaa8eFU4wWpDtFeR8LwgqxvVjVV74iqfvSu9Eybo9/oggixuXyuDJCl5pnSb4V"
+    "YQkCkzDsVXOJQyrJTg+LBbhcVmu3hM/e5Tv6J1jakpsJUQpWVmwOyHl+wCfe/xOUU7Joyx09KqLd"
+    "H1B0d1FuvZ4Kl+5uJdbo8LAse/dnygiZAXhEkfpnFQ1/q+9qcBsKQHaWv4+XOxP9ZPBhAu6pEaqq"
+    "5QriT1qYLXKJUSKU9taibVoQb0sDWRqtvsflrldtfkbD/8K2iBQcOaDnLjB4WHU2RR/xKv2rPO38"
+    "vM8aOMr6wFfIXLb5pCkGxPYvlfMMsKEDU1GaE1m5lrSMNItCh4InxqqWSodFGX+VahjR3C1OfbQQ"
+    "FjAXwASUez/5Ibp89SRPVBRXUIWkc6Wp1Hl38c8KUK8nqfZNuiuJmIkPL4O1pUI4Er5lsQV3hHmm"
+    "Vmx6yD4xAtyY72RFRmp/uGocnsjxxAk62piz1Dux7lOfvzMHEEU94qYf7Ec/InVFBgCx0VOT6jLT"
+    "2QHmBNJjhinahkgS7q0EqJnKgKmymlCWeAgyQIImW4b5S+oKby/Qlbg1EsuUwSiHuZTHUPfv8Jx7"
+    "R5EFiqv5TpnD7SCqrFBexVKCbB4/UJWAKvzGFNVCl5UZgKK22JQZM35FG2AZY86PnZp0/9BTbVpw"
+    "WypjpKXSmJ9yo39qjqw4wWayck5jpKTROO26iUbq9pnVsRM5tfej5I7i//JsIg6oDPfmHKiYszmX"
+    "ofapwQ9PhVSt/cyEh04Hw/gkt7d8HIB5hPirhPmjhPqoeFM7Md3Dvfc0EoUTN5ZzvwqNeSJUIGrl"
+    "AifTQUTuftS9GjZbTZvkoolE4MVtCgeEnpDbSx4N8cg8x97Zdn9JWSCUeFcJ5/Tmz5poOUpfZW5s"
+    "tLYtUeeI1OUTMjL7YHiuOp8n5XhGSsPo3JpqqVsdmGojLPP2wP7c5X/licvhnZFA1GZFJp0e63Ue"
+    "J8E6vOq2XCrlljC8/3c/ZU4jXBEzEHZ3YXRtnoXpzsgJ7gwfkQqsvImSs8aPvASTwu3/ntK6TJn3"
+    "xwNvw4Rxon3g8lnzKdL0vAauqZfRN2HGV7CEXpifztrQxyBM8U9NHk/PUlBrr99LR0QJOQXCQvEb"
+    "WISi3EdLRLgVrsnXeKudChTdgaggTipvUJLt6DwEZhgU2kEV8ddrSyPENoXJTHlz9hTLVTb3t5TW"
+    "Syyvq9A+v+J7piAXdhxuYqH1RwgVcNoArUqpkRFdvBKylkvtNNcRKUEkzBS0qu0YcSLecuXpgHs0"
+    "P9BE/ZkvvubSuYY0rJGWXiU1XQmAim/AhZ6i++8k7XD9XBTq8h6F9lSzTXia1W2REc0S7EuN1zDz"
+    "B7Xec6ZXP3bSK/TKBy1CApqe2dPgrfDjYcrlzLti3Otl5ZY+DbiEoMSVUKBrUHOYLSE0c3DMNR5U"
+    "Q3Eu/e4dcAtExoQihH7x1RFOJTTtV0DPqIUsH34vvh3yCxPSlBKiDNGzBulihAwgXGqx98siELtK"
+    "Ua7WOp/aotmC3Osx8mLgGEkjJUVOh2z0ijgiJUm3hHJ2NG1/e6GA44UH7BVs2bNbBp4T/7ooxj7N"
+    "TMkh7ZriZrYboBR4brSYfOlNUXfNoIVG6VLltEoZaQwzhFis4hVWEeJhpDSFNDMO4Fizcp8oFUux"
+    "FzvEEkUNQC4V91nocnACcjjGOT5sBz4dvCpw1atEAWC+f6npGUFFpM8rAwN7GVBSIw+JktduDYHw"
+    "InOlFt7WLCJhXfKk6LkcNiTbrhpOgxm5VbA/R8bmipGEmiyBUU2yWmwfqlhgkJkmc6rsKo44XUWY"
+    "UqDdr25fCpywNfVFhgcDRanvwD+VgVMUKQ8/Sy4+xBej57urMakW5fzalq+VCYSK6oZ6aO/7qCo4"
+    "JlCdBi3HbahT0dVbRJGRRyoOLOGieq9euPuKid7vICgaCUC/igwKgM/r95JaT9FnRaT130vSzd9L"
+    "t56/F8C4C+UM3mn5f6mxVmutzLEEj+P3Nsrr9yI11+/FwZ6CMAvM7L8XPBa5XsV5FPtxFykTlRgD"
+    "Z23pi7YTfFzVLmnP2Rp7oYZatmaKlCa+IsXjo1pZ37Bi26zNXsyEzIyG3c66MtOyeuC6HbqEHEPR"
+    "1o7d35IfVS4mvQsE3G/yJ6xWgLW1NxA7lF79mnTWod5qv75bactYZdtwZADAQYCrBgPQXSk0YlRd"
+    "BVIU3hZfyvkZstwOaTUC1qtCQBsfrzbwjN6J2nCm11cQjVrxRI451itpy9r9AuJCdSAoQxMxUv8W"
+    "vD3h4fcrUVFjOBSY75e+6yAxRolx3u+2EqACayVFRo+JIqBqKeXh+2so0GIpS2EJTLa7koxzl6qF"
+    "LpGX7CW6fb1QF7bZdcqBaU3m/9urA+XWeebPOSoDnykwLStS/NbuAf+TLPPsAAIjQ779w7ipM2wa"
+    "1DTGXFKushY8T+Awaa1fSr5wz57tRi92fqKlXngkpdJQf1m8dK9GdToS+gqUHMRiIouRhow2MOKQ"
+    "ibRVI/NJniacpB5zUqBcwWOL2VCcGvCnzMv/gpkjjUQd+QtbykWjCHqCkVeennEC6pgZSR1dk5uU"
+    "6tgiO/qnXqm19FZVEfevSj5+X8uZqSqmq/j6rMmqWSXzDEZtkTZf3aZaBFUJekDF+wDCPzj127nN"
+    "mnoweUOej1Re/Bz8GWz/mu90K9Ok5HytHWUTupzHojKtkog/84Pob88wgwyhrDd8redTnCOYQXLU"
+    "n7LkEbkWd1PT/SAEYKaQg73UM2dUxqdi6UxOGB0TTFAjKKlajKC84+BeB6DHeNVoKR1KpIzf6/+B"
+    "qp9IJHHR6QIRWRgc6o5xz1f1FtlKCVhe7hPU/iqOJmJo4ANE3LVCK52cEEGezLGjTbRbykqPF5lg"
+    "0Nks5/UjYmH2c+HrGQMy9lJMNmkFdzKzUWdHaNj+SifRnwKhnkV8rujhsMGV35MBF+kR82GEhlma"
+    "zNRcb2/khHpTfxz5RQkx1ifOGJ9goynEeCUZijOUaagmit5mRoOTieGrJoiZJHaNr8jGLUTvbzZE"
+    "VF18XaRd0sXMcUQQrW+1dzvMnOTQ6yo56xHtKz3yvMoKmBX7oSJrSSaX82Eoq3pBndG/n2jx4Mtz"
+    "qhYFLU3DTih//vz33/89CtFF"
+)
+
+ASSETS_CACHE: dict = {}
+
+
+def assets() -> dict:
+    """As peças de cobertura: ``{nome: {"vertices": [...], "faces": [...]}}``.
+
+    Os vértices estão em METROS e a peça está centrada em X/Y, apoiada em
+    z = 0. Lido uma vez só (é sempre o mesmo conteúdo).
+    """
+    if "d" not in ASSETS_CACHE:
+        import base64
+        import json
+        import zlib
+
+        try:
+            cru = zlib.decompress(base64.b64decode(ASSETS_B64))
+            ASSETS_CACHE["d"] = json.loads(cru.decode("utf-8"))
+        except Exception:  # noqa: BLE001
+            ASSETS_CACHE["d"] = {}
+    return ASSETS_CACHE["d"]
+
+
+def nome_asset(lado_mm: float, ralo: bool) -> str:
+    """A peça de cobertura que serve a um corpo de ``lado_mm``.
+
+    O ralo vai sobre a caixa sifonada; a tampa, sobre a gordura e a de
+    inspeção. A escolha é pela MEDIDA mais próxima entre as que existem.
+    """
+    tabela = assets() or {}
+    prefixo = "Ralo" if ralo else "Tampa"
+    melhor = None
+    for nome, dado in tabela.items():
+        if not nome.startswith(prefixo):
+            continue
+        vs = dado.get("vertices") or []
+        if not vs:
+            continue
+        xs = [v[0] for v in vs]
+        lado = (max(xs) - min(xs)) * 1000.0
+        dif = abs(lado - lado_mm)
+        if melhor is None or dif < melhor[0]:
+            melhor = (dif, nome)
+    return melhor[1] if melhor else ""
+
+
+def malha_do_asset(nome: str):
+    """A malha do asset, centrada na origem. ``None`` se não existir."""
+    from core.mesh import Mesh
+
+    dado = (assets() or {}).get(nome) or {}
+    vs = dado.get("vertices") or []
+    if not vs:
+        return None
+    m = Mesh()
+    mapa = []
+    for p in vs:
+        mapa.append(len(mapa))
+    # add_face cria os vértices: a lista acima só numera
+    for f in dado.get("faces") or []:
+        try:
+            m.add_face([QVector3D(vs[i][0], vs[i][1], vs[i][2]) for i in f])
+        except Exception:  # noqa: BLE001
+            continue
+    return m if m.faces else None
 
 
 #: O ListaMateriais.html, EMBUTIDO na extensão (comprimido em zlib e em
@@ -6205,14 +7278,37 @@ def _tampa_do_desenho(scene, tipo: str, lado_mm: float):
     return melhor[1]
 
 
+class _PecaDeAsset:
+    """Um asset (tampa/ralo embutido) com a mesma cara de um grupo da cena.
+
+    ``_acoplar_tampa`` lê ``fonte.mesh.vertices`` e ``.faces``; aqui a
+    peça embutida responde igual, para o acoplamento ter UM caminho só —
+    venha a tampa do desenho do usuário ou dos assets da extensão.
+    """
+
+    def __init__(self, malha):
+        self.mesh = malha
+        self.name = ""
+
+
 def _acoplar_tampa(scene, grupo, tipo: str, bitola: str, C, c) -> None:
     """Põe a tampa/ralo sobre a caixa, 7 mm acima, DENTRO do mesmo grupo."""
     from core.group import Group
 
     lado = _diametro_do_corpo(c)
     fonte = _tampa_do_desenho(scene, tipo, lado)
+    nome_asset_usado = ""
     if fonte is None:
-        return                      # o usuário não desenhou a tampa: sem ela
+        # O usuário não desenhou a tampa neste projeto: usa a peça que já
+        # existe embutida (foi desenhada à mão no projeto de referência).
+        # É o que faz um projeto novo já sair com a cobertura certa, sem
+        # depender de o usuário ter o componente.
+        nome_p = nome_asset(lado, tipo.startswith("sifonada"))
+        malha_p = malha_do_asset(nome_p) if nome_p else None
+        if malha_p is None:
+            return
+        fonte = _PecaDeAsset(malha_p)
+        nome_asset_usado = nome_p
     # A altura do topo da caixa, CALCULADA COMO NO gerar_caixa:
     #   sifonada/inspeção: fundo = centro − B; topo = fundo + A
     #   gordura (topo=True): o centro é o eixo das ENTRADAS, a C abaixo do
@@ -7012,7 +8108,7 @@ def tubular_sobre_linhas(viewport, sis: str, dn: int, arestas=None):
         nomes = ", ".join(g.name for g in feitos[:4])
         if len(feitos) > 4:
             nomes += f" e mais {len(feitos) - 4}"
-        _flash(vp, f"{len(feitos)} ramal(is) — {total:.2f} m: {nomes}")
+        _flash(vp, tr("m_ramais", n=len(feitos), total=f"{total:.2f}", nomes=nomes))
     else:
         _flash(vp, tr("m_nenhum_tubo"))
     return feitos
@@ -7076,7 +8172,7 @@ def criar_tubo(viewport, nos, sis: str, dn: int):
     vp.update()
     g = criado.get("g")
     if g is not None:
-        _flash(vp, f"Criado «{g.name}» — {comp:.2f} m de eixo.")
+        _flash(vp, tr("m_ramal_criado", nome=g.name, comp=f"{comp:.2f}"))
     return g
 
 
@@ -7575,7 +8671,7 @@ class HidraulicaPanel(QWidget):
         try:
             self.app.viewport.set_active_tool(InserirRegistroTool())
         except Exception as exc:  # noqa: BLE001
-            self.mostrar_dica(f"Não consegui ativar a ferramenta: {exc}")
+            self.mostrar_dica(tr("m_erro_ferramenta", erro=exc))
 
     def _trocar_tipo_caixa(self) -> None:
         """Recarrega a lista de BITOLAS do tipo de caixa escolhido.
@@ -7600,17 +8696,16 @@ class HidraulicaPanel(QWidget):
         try:
             self.app.viewport.set_active_tool(InserirCaixaTool())
             self.mostrar_dica(
-                "Clique no ponto da caixa. Se houver um círculo desenhado "
-                "ali, a bitola sai do diâmetro dele.")
+                tr("m_caixa_clique"))
         except Exception as exc:  # noqa: BLE001
-            self.mostrar_dica(f"Não consegui ativar a ferramenta: {exc}")
+            self.mostrar_dica(tr("m_erro_ferramenta", erro=exc))
 
     def _inserir_transposicao(self) -> None:
         """Ativa a ferramenta da curva de transposição."""
         try:
             self.app.viewport.set_active_tool(InserirTransposicaoTool())
         except Exception as exc:  # noqa: BLE001
-            self.mostrar_dica(f"Não consegui ativar a ferramenta: {exc}")
+            self.mostrar_dica(tr("m_erro_ferramenta", erro=exc))
 
     def _trocar_sistema(self) -> None:
         sis = self.cmb.currentData()
@@ -7647,8 +8742,7 @@ class HidraulicaPanel(QWidget):
             if selecao:
                 nomes = [getattr(g, "name", str(g)) for g in selecao[:3]]
                 self.mostrar_dica(
-                    "Seleção não é um ramal desta extensão: "
-                    f"{', '.join(nomes)}")
+                    tr("m_sel_nao_ramal", nomes=", ".join(nomes)))
             else:
                 self.mostrar_dica(
                     tr("m_selecione_ramal"))
@@ -7674,10 +8768,10 @@ class HidraulicaPanel(QWidget):
                 notify()
             self.app.viewport.update()
         except Exception as exc:  # noqa: BLE001
-            self.mostrar_dica(f"Não consegui aplicar: {exc}")
+            self.mostrar_dica(tr("m_erro_aplicar", erro=exc))
             return
         self.mostrar_dica(
-            f"Aplicado sistema {sis} DN{dn} a {len(alvos)} ramal(is).")
+            tr("m_aplicado", sis=nome_sistema(sis), dn=dn, n=len(alvos)))
         self.refresh()
 
     def mostrar_dica(self, texto: str) -> None:
@@ -7695,15 +8789,12 @@ class HidraulicaPanel(QWidget):
             vp.set_active_tool(tool)
             if seguir:
                 self.mostrar_dica(
-                    "Mire uma LINHA já desenhada e clique num ponto de snap "
-                    "(ponta, meio ou cruzamento). O eixo segue o caminho da "
-                    "linha. Enter cria o ramal; Esc cancela.")
+                    tr("m_mire_linha"))
             else:
                 self.mostrar_dica(
-                    "Clique os pontos do eixo. Enter ou duplo clique cria o "
-                    "ramal; Esc cancela.")
+                    tr("m_clique_pontos"))
         except Exception as exc:  # noqa: BLE001 — o host decide
-            self.mostrar_dica(f"Não consegui ativar a ferramenta: {exc}")
+            self.mostrar_dica(tr("m_erro_ferramenta", erro=exc))
 
     def criar_tubo(self, nos, sis, dn) -> None:
         criar_tubo(self.app.viewport, nos, sis, dn)
@@ -7733,8 +8824,7 @@ class HidraulicaPanel(QWidget):
             if tubos:
                 alvo = tubos[-1][0]
         if alvo is None:
-            self.mostrar_dica("Selecione um ramal para definir a peça da "
-                              "bifurcação.")
+            self.mostrar_dica(tr("m_sel_para_bif"))
             return
         try:
             d = dict(alvo.ext[KEY])
@@ -7742,11 +8832,10 @@ class HidraulicaPanel(QWidget):
             alvo.ext = dict(alvo.ext)
             alvo.ext[KEY] = d
         except Exception as exc:  # noqa: BLE001
-            self.mostrar_dica(f"Não consegui gravar: {exc}")
+            self.mostrar_dica(tr("m_erro_gravar", erro=exc))
             return
         self.mostrar_dica(
-            f"{alvo.name}: bifurcação em "
-            f"{'tê' if escolha == 'TE' else 'junção Y'}.")
+            tr("m_bif_gravada", nome=alvo.name, peca=(tr("bif_te") if escolha == "TE" else tr("bif_y"))))
         self.refresh()
 
     def _tubular_linhas(self) -> None:
@@ -7755,17 +8844,13 @@ class HidraulicaPanel(QWidget):
             feitos = tubular_sobre_linhas(self.app.viewport,
                                           _Estado.sistema, _Estado.dn)
         except Exception as exc:  # noqa: BLE001 — o host decide
-            self.mostrar_dica(f"Não consegui tubular as linhas: {exc}")
+            self.mostrar_dica(tr("m_erro_tubular", erro=exc))
             return
         if feitos:
             self.mostrar_dica(
-                f"{len(feitos)} tubo(s) criado(s) sobre as linhas "
-                f"selecionadas. As linhas de origem continuam no modelo — "
-                f"apague-as ou coloque-as em outra camada.")
+                tr("m_linhas_tubuladas", n=len(feitos)))
         else:
-            self.mostrar_dica("Selecione as linhas que serão os eixos e "
-                              "clique de novo (só valem linhas soltas, não "
-                              "bordas de faces).")
+            self.mostrar_dica(tr("m_linhas_instrucao"))
         self.refresh()
 
     # ---- leitura do documento ----------------------------------------------
@@ -7824,7 +8909,7 @@ class HidraulicaPanel(QWidget):
         candidatas = pecas_da_selecao(self.app.viewport)
         if not candidatas:
             self.mostrar_dica(
-                "Selecione uma conexão (uma peça do ramal) e clique de novo.")
+                tr("m_selec_peca"))
             return
         grupo = candidatas[0]
         if len(candidatas) > 1:
@@ -7848,18 +8933,17 @@ class HidraulicaPanel(QWidget):
                                      fixacao=d.get("fixacao"))
         if not alts:
             self.mostrar_dica(
-                f"Nenhuma alternativa no catálogo para "
-                f"{nome_peca(d.get('tipo'))} DN{d.get('dn')}.")
+                tr("m_sem_alternativa", nome=nome_peca(d.get("tipo")), dn=d.get("dn")))
             return
         dlg = QDialog(self.app.window)
         dlg.setWindowTitle("Alternativas da peça")
         lay = QVBoxLayout(dlg)
         lay.addWidget(QLabel(
-            f"{nome_peca(d.get("tipo"))} DN{d.get("dn")}"
+            f"{nome_peca(d.get('tipo'))} DN{d.get('dn')}"
             f" · {', '.join(d.get('ramais') or [])}"))
         for a in alts:
             b = QPushButton(
-                f"{nome_peca(a["tipo"])} · {a['codigo']}"
+                f"{nome_peca(a['tipo'])} · {a['codigo']}"
                 + (f" ({FIXACOES.get(a.get('fixacao'), a.get('fixacao'))})"
                    if a.get("fixacao") else ""))
             b.clicked.connect(
@@ -7873,7 +8957,7 @@ class HidraulicaPanel(QWidget):
         try:
             feitos = regenerar_pecas(self.app.viewport)
         except Exception as exc:  # noqa: BLE001
-            self.mostrar_dica(f"Não consegui regenerar as peças: {exc}")
+            self.mostrar_dica(tr("m_erro_regenerar", erro=exc))
             return
         self.refresh()
 
@@ -7888,7 +8972,7 @@ class HidraulicaPanel(QWidget):
         try:
             juntas = propor_juntas(self.app.scene)
         except Exception as exc:  # noqa: BLE001
-            self.mostrar_dica(f"Não consegui propor as juntas: {exc}")
+            self.mostrar_dica(tr("m_erro_propor", erro=exc))
             return
         if not juntas:
             self.mostrar_dica(
@@ -8143,10 +9227,9 @@ class InserirCaixaTool(Tool):
             # inserção simplesmente não acontecia (a bitola do tipo anterior
             # ficava selecionada, não existia no novo tipo, e nada avisava).
             tabela = (CAIXAS.get(tipo) or {}).get("bitolas") or {}
-            opcoes = ", ".join(tabela) if tabela else "nenhuma"
-            _flash(vp, f"Bitola não escolhida para "
-                       f"«{(CAIXAS.get(tipo) or {}).get('nome', tipo)}». "
-                       f"Bitolas: {opcoes}. Selecione no painel.")
+            opcoes = ", ".join(tabela) if tabela else "—"
+            _flash(vp, tr("m_caixa_sem_bitola", tipo=nome_caixa(tipo),
+                          opcoes=opcoes))
             return
         # O PONTO VEM DO EIXO, NÃO DO CURSOR. O projetista desenha os eixos
         # abaixo do piso; a caixa tem de sentar exatamente na cota em que a
@@ -8161,11 +9244,10 @@ class InserirCaixaTool(Tool):
             acomodado = True
         g = inserir_caixa(vp, tipo, bitola, ponto)
         if g is None:
-            _flash(vp, f"Não consegui inserir «{tipo} {bitola}»: essa bitola "
-                       f"não está no catálogo desse tipo.")
+            _flash(vp, tr("m_caixa_falhou", tipo=tipo, bitola=bitola))
             return
         if g is not None:
-            _flash(vp, f"{g.name} inserida.")
+            _flash(vp, tr("m_caixa_ok", nome=g.name))
             if painel is not None:
                 painel.refresh()
 
@@ -8223,7 +9305,7 @@ class InserirTransposicaoTool(Tool):
         if novo is None:
             _flash(vp, tr("m_transp_curto"))
             return
-        _flash(vp, f"{novo.name} inserida.")
+        _flash(vp, tr("m_transp_ok", nome=novo.name))
         if painel is not None:
             painel.refresh()
 

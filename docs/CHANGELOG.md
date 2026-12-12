@@ -3,6 +3,65 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 Versionamento semântico [SemVer](https://semver.org/lang/pt-BR/).
 
+## [3.10] — 2026-12-12
+
+### Corrigido
+- **CI quebrado em Python 3.11** (e 3.10): havia *f-string com aspas duplas
+  aninhadas*, sintaxe liberada só no **3.12** (PEP 701). Agora
+  `verificar_ci.py` confere a sintaxe nas três versões **antes** da
+  bateria, e o CI roda esse passo primeiro — a falha diz a linha exata.
+- **A resposta ao inserir uma caixa não era traduzida**: as chaves
+  existiam (`m_caixa_ok`, `m_caixa_sem_bitola`, `m_caixa_falhou`), mas o
+  código ainda usava texto fixo. O mesmo em 20 outras mensagens do painel.
+- **O repositório estava desatualizado**: os assets das tampas e o HTML
+  embutido estavam na pasta de trabalho, mas não no `src/`. Entraram.
+
+### Adicionado
+- Passo no CI conferindo que o **HTML embutido** e os **5 assets**
+  (tampas e ralos) viajam no `.py` — é o que garante o pacote completo
+  para quem instala pelo catálogo.
+- Seção **Idiomas** no README, com a nota «idioma ≠ norma».
+- `fail-fast: false` no CI: uma versão quebrada não cancela as outras,
+  e dá para ver o erro realmente.
+
+### Geometria
+- Redução e luva de redução com o perfil medido no sólido do usuário
+  («resolvido 100x75»): bolsa → corpo maior → angulação → corpo menor →
+  bolsa, com os raios de fábrica (1,126 / 1,184 / 1,356 / 1,429).
+
+## [3.9] — 2026-12-12
+
+### Adicionado
+- **Tampas e ralos embutidos** como assets da extensão (5 peças, 33,6 KB
+  comprimidos): um projeto novo já nasce com a cobertura certa, sem
+  depender de o usuário ter o componente na cena.
+- **Cotas reais** de comprimento e de bolsa para reduções, buchas e luvas
+  (tabelas do fabricante), no lugar do comprimento por fórmula.
+- Reduções **excêntricas de esgoto** (50x40 a 150x100) e **buchas de
+  redução** completas — antes bucha e luva tinham o mesmo preço.
+- Tê com redução **100x40** (ramal DN40 em coletor DN100).
+
+### Corrigido
+- O HTML embutido podia ficar **desatualizado**: agora
+  `sincronizar_html.py --check` acusa, e `publicar.py` recusa publicar.
+
+## [3.8] — 2026-12-12
+
+### Adicionado
+- **Seletor de idioma no painel** (Português / Español / English), que
+  troca na hora, sem reiniciar; segue o idioma do IngeTrazo por padrão.
+- Nomes de **caixa**, de **camada** e de **ramal** traduzidos.
+- **Nomes de arquivo** acompanham o idioma (`presupuesto_hidraulico`,
+  `ListaMateriales.html`, `lista_materiales.pdf`) — e não duplicam o
+  pacote se a pasta já tiver um de outro idioma.
+- PDF e HTML da lista de materiais traduzidos (119 chaves em cada idioma).
+
+### Corrigido
+- **O campo de carregar o JSON sumia do HTML**: `data-i18n` num `<label>`
+  que continha o `<input>` apagava o próprio campo ao traduzir.
+- O PDF não listava **caixas** nem **curvas de transposição**.
+- Uma função de tradução chamada `t()` sombreava a variável `t` dos laços.
+
 ## [3.7] — 2026-12-12
 
 ### Adicionado

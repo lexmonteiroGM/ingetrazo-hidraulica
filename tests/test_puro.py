@@ -1053,6 +1053,118 @@ def teste_html_embutido(hid):
     print(f"  ok  HTML embutido ({len(texto)} caracteres) gravado no pacote")
 
 
+def teste_te_reducao_100x40(hid):
+    """A ligação de um ramal DN40 num coletor DN100 (Tê 100x40).
+
+    Faltava no catálogo: um ramal de lavatório/tanque em DN40 entrando num
+    coletor DN100 não tinha peça, e a junta saía como «sem peça». A NBR 8160
+    admite a entrada reduzida desde que o ramal não passe da metade do
+    coletor — 40 ≤ 100/2.
+    """
+    cod = [p["codigo"] for p in hid.CATALOGO
+           if p["tipo"] == "te_reducao" and 100 in p["dn"]
+           and p.get("dn_j") == 40 and "EG" in p["sistema"]]
+    assert cod, "falta o tê com redução 100 x 40 no catálogo de esgoto"
+
+    # a DETECÇÃO escolhe essa peça quando DN100 e DN40 se encontram
+    import types
+
+    class G:
+        def __init__(s, n, e):
+            s.name, s.ext, s.children = n, e, []
+
+    r2 = G("Esgoto · Ramal 2 — DN100", {"hidraulica": {
+        "ramal": "Ramal 2", "sistema": "EG", "dn": 100,
+        "nos": [[0, 0, 0], [4, 0, 0]], "versao": 4}})
+    r5 = G("Esgoto · Ramal 5 — DN40", {"hidraulica": {
+        "ramal": "Ramal 5", "sistema": "EG", "dn": 40,
+        "nos": [[2, 2, 0], [2, 0, 0]], "versao": 4}})
+    juntas = hid.propor_juntas(types.SimpleNamespace(groups=[r2, r5]))
+    te = [j for j in juntas if j.get("tipo") == "te_reducao"
+          and j.get("dn") == 100 and j.get("dn_jusante") == 40]
+    assert te, f"a junta 100x40 não foi proposta: {juntas}"
+    assert te[0].get("catalogo") == "te-reducao-100x40-sold", te[0]
+    print("  ok  te com reducao 100x40 detectado e no catalogo")
+
+
+def teste_reducoes_completas(hid):
+    """Bucha, luva de redução e redução excêntrica: as três, com preços.
+
+    O catálogo trazia bucha e luva com o MESMO preço (erro): são peças
+    diferentes — a bucha encaixa dentro da bolsa de outra conexão, a luva
+    tem bolsa nas duas pontas e une dois tubos. E a redução de esgoto é
+    EXCÊNTRICA (mantém a geratriz alinhada, para não acumular sólido).
+    """
+    from collections import defaultdict
+
+    preco = defaultdict(dict)
+    for p in hid.CATALOGO:
+        if p["tipo"] in ("bucha_reducao", "luva_reducao"):
+            k = (p["dn"][0], p["dn_j"])
+            preco[k][p["tipo"]] = p["preco"]["valor"]
+
+    # nas bitolas em que existem as duas, os preços diferem
+    comparadas = [k for k, v in preco.items()
+                  if "bucha_reducao" in v and "luva_reducao" in v]
+    assert comparadas, "nenhuma bitola tem bucha e luva para comparar"
+    iguais = [k for k in comparadas
+              if abs(preco[k]["bucha_reducao"]
+                     - preco[k]["luva_reducao"]) < 0.01]
+    assert not iguais, f"bucha e luva com o mesmo preço em {iguais}"
+
+    # a bucha é mais barata que a luva (é a peça menor)
+    for k in comparadas:
+        assert preco[k]["bucha_reducao"] < preco[k]["luva_reducao"], k
+
+    # as reduções de esgoto são excêntricas e cobrem as bitolas da norma
+    eg = {(p["dn"][0], p["dn_j"]): p for p in hid.CATALOGO
+          if p["tipo"] == "reducao" and "EG" in p["sistema"]}
+    for par in ((50, 40), (75, 50), (100, 50), (100, 75), (150, 100)):
+        assert par in eg, f"falta a redução excentrica {par[0]}x{par[1]}"
+        assert eg[par].get("excentrica") is True, par
+    print(f"  ok  bucha/luva distintas em {len(comparadas)} bitolas + "
+          f"{len(eg)} reducoes excentricas")
+
+
+def teste_assets_cobertura(hid):
+    """As tampas e os ralos viajam na extensão, como as caixas.
+
+    Eles foram desenhados à mão no projeto de referência. Guardados como
+    asset (geometria comprimida no .py), um projeto novo já nasce com a
+    cobertura certa — não depende de o usuário ter o componente na cena.
+    """
+    if not hasattr(hid, "ASSETS_B64"):
+        print("  --  assets ausentes nesta versão: teste pulado")
+        return
+    d = hid.assets()
+    assert d, "os assets não carregaram"
+    # os dois ralos e as três tampas
+    nomes = set(d)
+    for esperado in ("Ralo100x100", "Ralo150x150", "Tampa 100x100",
+                     "Tampa 150x150", "Tampa 300x300"):
+        assert esperado in nomes, f"falta o asset {esperado}: {sorted(nomes)}"
+
+    # medidas de fábrica conferem (a peça não foi distorcida)
+    medidas = {"Ralo100x100": 102.1, "Ralo150x150": 155.0,
+               "Tampa 300x300": 300.0}
+    for nome, esperado in medidas.items():
+        vs = d[nome]["vertices"]
+        xs = [p[0] for p in vs]
+        lado = (max(xs) - min(xs)) * 1000
+        assert abs(lado - esperado) < 1.0, f"{nome}: {lado:.1f} mm"
+
+    # a escolha: ralo na sifonada, tampa na gordura e na inspeção
+    assert hid.nome_asset(101.6, True) == "Ralo100x100"
+    assert hid.nome_asset(150.4, True) == "Ralo150x150"
+    assert hid.nome_asset(300.0, False) == "Tampa 300x300"
+    assert hid.nome_asset(340.0, False) == "Tampa 300x300"
+
+    # e a malha sai com faces
+    m = hid.malha_do_asset("Ralo150x150")
+    assert m is not None and len(m.faces) > 100, "malha do asset vazia"
+    print(f"  ok  {len(d)} assets de cobertura embutidos e escolhidos por corpo")
+
+
 def teste_tubo_fechado(hid):
     """O tubo também é sólido: toda aresta usada por 2 faces (pontas fechadas)."""
     from collections import Counter

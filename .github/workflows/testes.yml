@@ -10,6 +10,7 @@ jobs:
   testar:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         python-version: ["3.10", "3.11", "3.12"]
 
@@ -21,8 +22,32 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
+      # A v3.9 falhou no CI (3.11) por f-string com aspas duplas aninhadas,
+      # sintaxe que só existe a partir do 3.12 (PEP 701). Este passo pega
+      # isso antes da bateria, e diz a linha exata.
+      - name: Conferir a sintaxe desta versao do Python
+        run: python verificar_ci.py
+
       - name: Rodar os testes do miolo
         run: python tests/test_puro.py
 
-      - name: Conferir que o JSON de cotas é válido
+      - name: Conferir que o JSON de cotas e valido
         run: python -c "import json; json.load(open('data/dimensoes_tigre.json', encoding='utf-8'))"
+
+      - name: Conferir que o HTML embutido e o dos assets existem
+        # O pacote do usuario tem de sair completo: a pagina de orcamento e
+        # as tampas/ralos viajam DENTRO do .py (sao um arquivo so).
+        run: |
+          python - <<'PY'
+          import sys
+          sys.path.insert(0, "tests")
+          import test_puro as t
+          h = t.carregar_modulo()
+          assert getattr(h, "HTML_EMBUTIDO_B64", ""), "HTML embutido ausente"
+          assert h._html_embutido().startswith("<!DOCTYPE html"), "HTML vazio"
+          nomes = set(h.assets())
+          for esperado in ("Ralo100x100", "Ralo150x150", "Tampa 100x100",
+                           "Tampa 150x150", "Tampa 300x300"):
+              assert esperado in nomes, f"asset ausente: {esperado}"
+          print(f"OK: HTML + {len(nomes)} assets embutidos")
+          PY

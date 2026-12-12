@@ -117,6 +117,25 @@ Detalhes: [docs/MANUAL.md § 5.1](docs/MANUAL.md).
 
 ---
 
+## Idiomas
+
+A interface fala **português, espanhol e inglês**. O idioma vem do IngeTrazo
+e pode ser trocado no seletor do próprio painel, sem reiniciar.
+
+Também acompanham o idioma:
+
+- os **nomes de grupo e de camada** («Drainage · Run 1» / «Desagüe · Ramal 1»);
+- os **nomes dos arquivos** (`presupuesto_hidraulico.json`,
+  `lista_materiales.pdf`, `ListaMateriales.html`);
+- a **página de orçamento** (HTML) e o **PDF**.
+
+> **Idioma ≠ norma.** O idioma muda só o que o usuário lê. As **chaves dos
+> dados** continuam em português, para os documentos já feitos abrirem nas
+> versões novas. A escolha de **perfil normativo** (NBR / ASTM / EN) é um
+> recurso separado, ainda por vir.
+
+---
+
 ## Regras automáticas
 
 | Regra | Quando | Resultado |
