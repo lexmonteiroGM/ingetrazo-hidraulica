@@ -64,87 +64,251 @@
 </header>
 <main>
   <div class="barra">
-    <label>1. Lista de materiais (JSON do IngeTrazo)
+    <label><span data-i18n="l1">1. Lista de materiais (JSON do IngeTrazo)</span>
       <input type="file" id="fDados" accept=".json,application/json"></label>
-    <label>2. Preços (JSON ou CSV)
+    <label><span data-i18n="l2">2. Preços (JSON ou CSV)</span>
       <input type="file" id="fPrecos" accept=".json,.csv,text/csv"></label>
-    <button id="bDemo">Ver exemplo</button>
-    <button class="principal" id="bImprimir">Imprimir / PDF</button>
+    <button id="bDemo" data-i18n="demo">Ver exemplo</button>
+    <button class="principal" id="bImprimir" data-i18n="imprimir">Imprimir / PDF</button>
+    <select id="idioma" title="Idioma / Language">
+      <option value="pt">Português</option>
+      <option value="es">Español</option>
+      <option value="en">English</option>
+    </select>
   </div>
 
   <div class="barra">
-    <label>Mão de obra (% sobre material)
+    <label><span data-i18n="mo">Mão de obra (% sobre material)</span>
       <input type="number" id="mo" value="35" min="0" step="1" style="width:70px"></label>
-    <label>BDI (%)
+    <label><span data-i18n="bdi">BDI (%)</span>
       <input type="number" id="bdi" value="30" min="0" step="1" style="width:70px"></label>
-    <label>Frete (%)
+    <label><span data-i18n="frete">Frete (%)</span>
       <input type="number" id="frete" value="5" min="0" step="1" style="width:70px"></label>
-    <span class="nota">Os três incidem sobre o valor dos materiais.</span>
+    <span class="nota" data-i18n="nota3">Os três incidem sobre o valor dos materiais.</span>
   </div>
 
   <div class="resumo" id="kpis"></div>
 
   <div class="cartao">
-    <h2>Materiais por tipo <small>tubo (m e barras de 6 m), conexões,
-      registros e luvas</small></h2>
+    <h2><span data-i18n="h_itens">Materiais por tipo</span>
+      <small data-i18n="h_itens_sub">tubo (m e barras de 6 m),
+      conexões, registros e luvas</small></h2>
     <table id="tabelaItens">
       <thead><tr>
-        <th>Código</th><th>Descrição</th><th>Sistema</th><th class="num">DN</th>
-        <th class="num">Qtd</th><th>Un</th><th class="num">Barras 6 m</th>
-        <th class="num">Preço unit.</th><th>Origem</th><th class="num">Total</th>
+        <th data-i18n="th_cod">Código</th><th data-i18n="th_desc">Descrição</th>
+        <th data-i18n="th_sis">Sistema</th><th class="num">DN</th>
+        <th class="num" data-i18n="th_qtd">Qtd</th>
+        <th data-i18n="th_un">Un</th><th class="num" data-i18n="th_barras">Barras 6 m</th>
+        <th class="num" data-i18n="th_preco">Preço unit.</th>
+        <th data-i18n="th_origem">Origem</th>
+        <th class="num" data-i18n="th_total">Total</th>
       </tr></thead>
       <tbody></tbody><tfoot></tfoot>
     </table>
-    <p class="nota">Clique num <strong>preço</strong> para editar. O valor
-      editado vale para o item e é guardado no navegador.</p>
+    <p class="nota" data-i18n="nota_preco">Clique num preço para editar. O valor fica guardado no navegador.</p>
   </div>
 
   <div class="cartao">
-    <h2>Por sistema</h2>
+    <h2 data-i18n="h_sis">Por sistema</h2>
     <table id="tabelaSistema">
-      <thead><tr><th>Sistema</th><th class="num">Tubo (m)</th>
-        <th class="num">Barras</th><th class="num">Itens</th>
-        <th class="num">Materiais</th><th class="num">%</th></tr></thead>
+      <thead><tr><th data-i18n="th_sis">Sistema</th>
+        <th class="num" data-i18n="th_tubo">Tubo (m)</th>
+        <th class="num" data-i18n="th_barras">Barras</th>
+        <th class="num" data-i18n="th_itens">Itens</th>
+        <th class="num" data-i18n="th_mat">Materiais</th>
+        <th class="num">%</th></tr></thead>
       <tbody></tbody><tfoot></tfoot>
     </table>
   </div>
 
   <div class="cartao">
-    <h2>Por ramal</h2>
+    <h2 data-i18n="h_ramal">Por ramal</h2>
     <table id="tabelaRamal">
-      <thead><tr><th>Ramal</th><th>Sistema</th><th class="num">DN</th>
-        <th class="num">Tubo (m)</th><th class="num">Barras</th>
-        <th>Peças</th><th class="num">Materiais</th></tr></thead>
+      <thead><tr><th data-i18n="th_ramal">Ramal</th>
+        <th data-i18n="th_sis">Sistema</th><th class="num">DN</th>
+        <th class="num" data-i18n="th_tubo">Tubo (m)</th>
+        <th class="num" data-i18n="th_barras">Barras</th>
+        <th data-i18n="th_pecas">Peças</th>
+        <th class="num" data-i18n="th_mat">Materiais</th></tr></thead>
       <tbody></tbody><tfoot></tfoot>
     </table>
   </div>
 
   <div class="cartao">
-    <h2>Resumo financeiro</h2>
+    <h2 data-i18n="h_fin">Resumo financeiro</h2>
     <table id="tabelaTotais"><tbody></tbody></table>
-    <p class="nota">Itens sem preço aparecem como <span class="nc">SEM
-      PREÇO</span> e não entram no total — preencha os preços para o valor
-      fechar.</p>
+    <p class="nota" data-i18n="nota_nc">Itens sem preço aparecem como SEM
+      PREÇO e não entram no total.</p>
   </div>
 
   <div class="cartao">
-    <h2>Para a IA pesquisar preços</h2>
-    <p class="nota">Baixe esta lista e envie junto com o pedido de cotação.
-      Cada linha já traz código, descrição, DN e unidade — é o que basta
-      para pesquisar.</p>
-    <button id="bCotacao">Baixar lista de cotação (CSV)</button>
-    <button id="bCsvPrecos">Baixar modelo de preços (CSV)</button>
+    <h2 data-i18n="h_ia">Para a IA pesquisar preços</h2>
+    <p class="nota" data-i18n="nota_ia">Baixe esta lista e envie junto com o
+      pedido de cotação.</p>
+    <button id="bCotacao" data-i18n="b_cotacao">Baixar lista de cotação (CSV)</button>
+    <button id="bCsvPrecos" data-i18n="b_modelo">Baixar modelo de preços (CSV)</button>
   </div>
 </main>
 
 <script>
-const CATEG = {tubo:"Tubo", peca:"Conexão", registro:"Registro", luva:"Luva",
-               transposicao:"Curva de transposição", caixa:"Caixa"};
-const SIST = {AF:"Água fria", AQ:"Água quente", EG:"Esgoto", PL:"Água pluvial"};
+// ---- IDIOMA ------------------------------------------------------------
+// pt / es / en. Vem do navegador; o seletor no alto troca e fica guardado.
+// O mesmo esquema da extensão: chave estável, tradução faltando cai no inglês
+// e depois no português — nunca quebra a página.
+const I18N = {
+  pt: {
+    titulo:"Lista de materiais hidráulicos e orçamento",
+    meta:"Carregue o orcamento_hidraulico.json gerado pelo IngeTrazo, ou uma lista de preços.",
+    l1:"1. Lista de materiais (JSON do IngeTrazo)",
+    l2:"2. Preços (JSON ou CSV)",
+    demo:"Ver exemplo", imprimir:"Imprimir / PDF",
+    mo:"Mão de obra (% sobre material)", bdi:"BDI (%)", frete:"Frete (%)",
+    nota3:"Os três incidem sobre o valor dos materiais.",
+    h_itens:"Materiais por tipo", h_itens_sub:"tubo (m e barras de 6 m), conexões, registros e luvas",
+    th_cod:"Código", th_desc:"Descrição", th_sis:"Sistema", th_dn:"DN",
+    th_qtd:"Qtd", th_un:"Un", th_barras:"Barras 6 m", th_preco:"Preço unit.",
+    th_origem:"Origem", th_total:"Total",
+    nota_preco:"Clique num preço para editar. O valor fica guardado no navegador.",
+    h_sis:"Por sistema", th_tubo:"Tubo (m)", th_barras:"Barras", th_itens:"Itens",
+    th_mat:"Materiais",
+    h_ramal:"Por ramal", th_ramal:"Ramal", th_pecas:"Peças",
+    h_fin:"Resumo financeiro",
+    nota_nc:"Itens sem preço aparecem como SEM PREÇO e não entram no total.",
+    h_ia:"Para a IA pesquisar preços",
+    nota_ia:"Baixe esta lista e envie junto com o pedido de cotação.",
+    b_cotacao:"Baixar lista de cotação (CSV)",
+    b_modelo:"Baixar modelo de preços (CSV)",
+    subtotal:"Subtotal", totalmat:"Total de materiais", totalgeral:"TOTAL DO ORÇAMENTO",
+    kpi_tub:"Tubulação", kpi_barras:"Barras de 6 m", kpi_itens:"Itens",
+    kpi_total:"Total do orçamento", definir:"definir", sempreco:"SEM PREÇO",
+    mao:"Mão de obra", sub:"Subtotal", sem_preco_aviso:"item(ns) sem preço não entram no total.",
+    sistema:"Sistema", ramal:"Ramal", pecas:"Peças", un_itens:"itens", un_barras:"barras",
+  },
+  es: {
+    titulo:"Lista de materiales hidráulicos y presupuesto",
+    meta:"Cargue el orcamento_hidraulico.json generado por IngeTrazo, o una lista de precios.",
+    l1:"1. Lista de materiales (JSON de IngeTrazo)",
+    l2:"2. Precios (JSON o CSV)",
+    demo:"Ver ejemplo", imprimir:"Imprimir / PDF",
+    mo:"Mano de obra (% sobre material)", bdi:"BDI (%)", frete:"Flete (%)",
+    nota3:"Los tres inciden sobre el valor de los materiales.",
+    h_itens:"Materiales por tipo", h_itens_sub:"tubo (m y barras de 6 m), conexiones, válvulas y manguitos",
+    th_cod:"Código", th_desc:"Descripción", th_sis:"Sistema", th_dn:"DN",
+    th_qtd:"Cant.", th_un:"Un", th_barras:"Barras 6 m", th_preco:"Precio un.",
+    th_origem:"Origen", th_total:"Total",
+    nota_preco:"Haga clic en un precio para editarlo. Se guarda en el navegador.",
+    h_sis:"Por sistema", th_tubo:"Tubo (m)", th_barras:"Barras", th_itens:"Ítems",
+    th_mat:"Materiales",
+    h_ramal:"Por ramal", th_ramal:"Ramal", th_pecas:"Piezas",
+    h_fin:"Resumen económico",
+    nota_nc:"Los ítems sin precio aparecen como SIN PRECIO y no entran en el total.",
+    h_ia:"Para que la IA busque precios",
+    nota_ia:"Descargue esta lista y envíela con la solicitud de cotización.",
+    b_cotacao:"Descargar lista de cotización (CSV)",
+    b_modelo:"Descargar modelo de precios (CSV)",
+    subtotal:"Subtotal", totalmat:"Total de materiales", totalgeral:"TOTAL DEL PRESUPUESTO",
+    kpi_tub:"Tubería", kpi_barras:"Barras de 6 m", kpi_itens:"Ítems",
+    kpi_total:"Total del presupuesto", definir:"definir", sempreco:"SIN PRECIO",
+    mao:"Mano de obra", sub:"Subtotal", sem_preco_aviso:"ítem(s) sin precio no entran en el total.",
+    sistema:"Sistema", ramal:"Ramal", pecas:"Piezas", un_itens:"ítems", un_barras:"barras",
+  },
+  en: {
+    titulo:"Hydraulic bill of materials and costing",
+    meta:"Load the orcamento_hidraulico.json generated by IngeTrazo, or a price list.",
+    l1:"1. Bill of materials (IngeTrazo JSON)",
+    l2:"2. Prices (JSON or CSV)",
+    demo:"See example", imprimir:"Print / PDF",
+    mo:"Labour (% over material)", bdi:"Markup (%)", frete:"Freight (%)",
+    nota3:"All three apply to the material value.",
+    h_itens:"Materials by type", h_itens_sub:"pipe (m and 6 m lengths), fittings, valves and couplings",
+    th_cod:"Code", th_desc:"Description", th_sis:"System", th_dn:"DN",
+    th_qtd:"Qty", th_un:"Un", th_barras:"6 m lengths", th_preco:"Unit price",
+    th_origem:"Source", th_total:"Total",
+    nota_preco:"Click a price to edit it. It is kept in your browser.",
+    h_sis:"By system", th_tubo:"Pipe (m)", th_barras:"Lengths", th_itens:"Items",
+    th_mat:"Materials",
+    h_ramal:"By run", th_ramal:"Run", th_pecas:"Parts",
+    h_fin:"Cost summary",
+    nota_nc:"Items without a price show NO PRICE and are left out of the total.",
+    h_ia:"For an AI to research prices",
+    nota_ia:"Download this list and send it with your quotation request.",
+    b_cotacao:"Download quotation list (CSV)",
+    b_modelo:"Download price template (CSV)",
+    subtotal:"Subtotal", totalmat:"Total materials", totalgeral:"TOTAL BUDGET",
+    kpi_tub:"Piping", kpi_barras:"6 m lengths", kpi_itens:"Items",
+    kpi_total:"Budget total", definir:"set", sempreco:"NO PRICE",
+    mao:"Labour", sub:"Subtotal", sem_preco_aviso:"item(s) without a price are left out of the total.",
+    sistema:"System", ramal:"Run", pecas:"Parts", un_itens:"items", un_barras:"lengths",
+  },
+};
+
+const NOME_SIS = {
+  pt:{AF:"Água fria",AQ:"Água quente",EG:"Esgoto",PL:"Água pluvial"},
+  es:{AF:"Agua fría",AQ:"Agua caliente",EG:"Desagüe",PL:"Agua pluvial"},
+  en:{AF:"Cold water",AQ:"Hot water",EG:"Drainage",PL:"Rainwater"},
+};
+const NOME_CAT = {
+  pt:{tubo:"Tubo",peca:"Conexão",registro:"Registro",luva:"Luva",
+      transposicao:"Curva de transposição",caixa:"Caixa"},
+  es:{tubo:"Tubo",peca:"Conexión",registro:"Válvula",luva:"Manguito",
+      transposicao:"Curva de trasposición",caixa:"Caja"},
+  en:{tubo:"Pipe",peca:"Fitting",registro:"Valve",luva:"Coupling",
+      transposicao:"Crossover bend",caixa:"Pit"},
+};
+let LANG = "pt";
+function L(chave){ return (I18N[LANG]||I18N.pt)[chave] ?? (I18N.en[chave] ?? chave); }
+function SIS(cod){ return (NOME_SIS[LANG]||NOME_SIS.pt)[cod] || cod; }
+function CAT(cod){ return (NOME_CAT[LANG]||NOME_CAT.pt)[cod] || cod; }
+
+// Moeda por idioma: BRL no português, USD nos outros (o usuário edita os
+// preços na moeda dele; o valor numérico não muda).
+function moeda(){ return new Intl.NumberFormat(
+  LANG==="pt" ? "pt-BR" : (LANG==="es" ? "es-ES" : "en-US"),
+  {style:"currency", currency: LANG==="pt" ? "BRL" : "USD"}); }
+
+function aplicarIdioma(codigo){
+  LANG = (I18N[codigo] ? codigo : "pt");
+  MOEDA = moeda();          // a moeda acompanha o idioma (o VALOR não muda)
+  // textos marcados com data-i18n
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const k = el.dataset.i18n;
+    el.textContent = L(k);
+  });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el=>{
+    el.placeholder = L(el.dataset.i18nPh);
+  });
+  try{ localStorage.setItem("hidraulica_lang", LANG); }catch(e){}
+  if(DADOS) render();
+  else atualizarCabecalhos();
+}
+
+// Troca idioma pela lista do alto (e lembra a escolha)
+function iniciar(){
+  let inicial = "pt";
+  try{
+    const salvo = localStorage.getItem("hidraulica_lang");
+    if(salvo && I18N[salvo]) inicial = salvo;
+    else {
+      const nav = (navigator.language||"pt").slice(0,2).toLowerCase();
+      if(I18N[nav]) inicial = nav;
+    }
+  }catch(e){}
+  const sel2 = document.getElementById("idioma");
+  if(sel2){ sel2.value = inicial; }
+  aplicarIdioma(inicial);
+}
+
+// Os cabeçalhos das tabelas também têm data-i18n; isto só garante que o
+// primeiro render já saia traduzido.
+function atualizarCabecalhos(){
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    el.textContent = L(el.dataset.i18n);
+  });
+}
+
 let DADOS = null;
 let PRECOS = {};                     // codigo -> {valor, origem}
-const MOEDA = new Intl.NumberFormat("pt-BR",
-  {style:"currency", currency:"BRL"});
+let MOEDA = moeda();
 
 function n(v){ return (v==null||isNaN(v)) ? null : Number(v); }
 function fmtMoeda(v){ return v==null ? "—" : MOEDA.format(v); }
@@ -162,13 +326,12 @@ function precoDe(cod){
 function carregar(json){
   DADOS = json;
   document.getElementById("titulo").textContent =
-    json.obra ? "Materiais e orçamento · " + json.obra
-              : "Materiais e orçamento hidráulico";
+    json.obra ? (L("titulo") + " · " + json.obra) : L("titulo");
   const itens = json.itens || [];
   const m = itens.filter(i=>i.categoria==="tubo")
                  .reduce((s,i)=>s+(i.quantidade||0),0);
   document.getElementById("meta").textContent =
-    (itens.length||0) + " itens · " + m.toFixed(2).replace(".",",") +
+    (itens.length||0) + " " + L("un_itens") + " · " + m.toFixed(2).replace(".",",") +
     " m de tubo" + (json.gerado_em ? " · gerado em " +
     json.gerado_em.replace("T"," ") : "");
   // preços que vieram no próprio JSON viram o padrão
@@ -210,7 +373,7 @@ function render(){
     linha.className = "grupo";
     linha.innerHTML = `<td colspan="10" style="background:#eef3f7;
       font-weight:700;font-size:12px;letter-spacing:.04em">
-      ${CATEG[cat]||cat} · ${SIST[sis]||sis}</td>`;
+      ${CAT(cat)} · ${SIS(sis)}</td>`;
     tb.appendChild(linha);
     let sub = 0;
     for(const i of grupos[k]){
@@ -230,20 +393,20 @@ function render(){
          <td class="num">${i.barras_6m ? i.barras_6m : ""}</td>
          <td class="num"><a href="#" data-cod="${i.codigo}"
              style="color:inherit">${t.preco!=null
-               ? fmtMoeda(t.preco) : '<span class="nc">definir</span>'}</a></td>
-         <td>${t.origem||"<span class='nc'>SEM PREÇO</span>"}</td>
+               ? fmtMoeda(t.preco) : '<span class="nc">'+L("definir")+'</span>'}</a></td>
+         <td>${t.origem||"<span class='nc'>"+L("sempreco")+"</span>"}</td>
          <td class="num">${t.total!=null ? fmtMoeda(t.total) : "—"}</td>`;
       tb.appendChild(tr);
     }
     const trf = document.createElement("tr");
     trf.innerHTML = `<td colspan="8" style="text-align:right">
-      Subtotal ${CATEG[cat]||cat} · ${SIST[sis]||sis}</td>
+      ${L("subtotal")} ${CAT(cat)} · ${SIS(sis)}</td>
       <td></td><td class="num">${fmtMoeda(sub)}</td>`;
     tb.appendChild(trf);
   }
   document.querySelector("#tabelaItens tfoot").innerHTML =
-    `<tr><td colspan="6">Total de materiais</td>
-      <td class="num">${somaBarras} barras</td><td></td><td></td>
+    `<tr><td colspan="6">${L("totalmat")}</td>
+      <td class="num">${somaBarras} ${L("un_barras")}</td><td></td><td></td>
       <td class="num">${fmtMoeda(totalMat)}</td></tr>`;
 
   // ---- por sistema ----
@@ -264,7 +427,7 @@ function render(){
     const pct = totalMat ? (100*o.valor/totalMat) : 0;
     tbS.insertAdjacentHTML("beforeend",
       `<tr class="sis-${s}"><td><span class="tag ${s}">${s}</span>
-       ${SIST[s]||s}</td>
+       ${SIS(s)}</td>
        <td class="num">${o.m.toFixed(2).replace(".",",")}</td>
        <td class="num">${o.barras}</td><td class="num">${o.itens}</td>
        <td class="num">${fmtMoeda(o.valor)}</td>
@@ -329,7 +492,7 @@ function render(){
     [`Frete (${fr}%)`, frete],
     ["Subtotal", sub],
     [`BDI (${bdi}%)`, bdiV],
-    ["TOTAL DO ORÇAMENTO", total],
+    [L("totalgeral"), total],
   ].map(([r,v],i)=>`<tr><td${i===5?' style="font-size:15px;font-weight:800"':''}>
      ${r}</td><td class="num"${i===5?' style="font-size:15px;font-weight:800"':''}>
      ${fmtMoeda(v)}</td></tr>`).join("") +
@@ -340,10 +503,10 @@ function render(){
   const metros = itens.filter(i=>i.unidade==="m")
                       .reduce((s,i)=>s+(i.quantidade||0),0);
   document.getElementById("kpis").innerHTML = [
-    ["Tubulação", metros.toFixed(2).replace(".",",")+" m"],
-    ["Barras de 6 m", somaBarras + " un"],
-    ["Itens", itens.length + " itens"],
-    ["Total do orçamento", fmtMoeda(total)],
+    [L("kpi_tub"), metros.toFixed(2).replace(".",",")+" m"],
+    [L("kpi_barras"), somaBarras + " un"],
+    [L("kpi_itens"), itens.length + " " + L("un_itens")],
+    [L("kpi_total"), fmtMoeda(total)],
   ].map(([r,v])=>`<div class="kpi"><div class="rot">${r}</div>
      <div class="val">${v}</div></div>`).join("");
 
@@ -488,6 +651,12 @@ fetch("orcamento_hidraulico.json").then(r=>r.ok?r.json():null)
   .then(j=>{ if(j && j.itens) carregar(j); }).catch(()=>{});
 
 lerPrecos();
+// idioma: o salvo no navegador, senão o do navegador, senão português
+iniciar();
+const _selIdioma = document.getElementById("idioma");
+if (_selIdioma) {
+  _selIdioma.onchange = () => aplicarIdioma(_selIdioma.value);
+}
 </script>
 </body>
 </html>

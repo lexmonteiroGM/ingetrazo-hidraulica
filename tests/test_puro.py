@@ -999,7 +999,58 @@ def teste_traducao(hid):
     # as CHAVES dos dados não são traduzidas (documento antigo continua abrindo)
     assert "AF" in hid.SISTEMAS and hid.SISTEMAS["AF"]["nome"] == "Água fria"
     assert "joelho90" in hid.PECAS_NOMES
+
+    # os NOMES DAS CAIXAS também traduzem (ficavam sempre em português no
+    # combo da seção 3 e no nome do grupo)
+    if hasattr(hid, "NOMES_CAIXA"):
+        hid.NOMES_CAIXA["pt"] = {k: v.get("nome", k)
+                                 for k, v in hid.CAIXAS.items()}
+        esperado_cx = {
+            "pt": "Caixa de gordura",
+            "es": "Caja de grasas",
+            "en": "Grease trap",
+        }
+        for lang, nome in esperado_cx.items():
+            hid.definir_idioma(lang)
+            assert hid.nome_caixa("gordura") == nome, \
+                f"{lang}: {hid.nome_caixa('gordura')}"
+        hid.definir_idioma("pt")
     print("  ok  traducao pt/es/en + fallback (dados seguem em pt)")
+
+
+def teste_html_embutido(hid):
+    """O pacote da lista sai COMPLETO em qualquer instalação.
+
+    A extensão é um arquivo .py só: quem instala pelo catálogo não recebe o
+    ListaMateriais.html ao lado. Sem ele o pacote saía sem a página de
+    orçamento, e a cópia falhava em silêncio. Agora o HTML viaja embutido
+    (zlib+base64) e é escrito na pasta do projeto junto com o JSON.
+    """
+    if not hasattr(hid, "HTML_EMBUTIDO_B64"):
+        print("  --  HTML embutido ausente nesta versão: teste pulado")
+        return
+    import os
+    import shutil
+
+    texto = hid._html_embutido()
+    assert len(texto) > 5000, f"HTML embutido vazio ou truncado: {len(texto)}"
+    # é a página de orçamento de verdade, não um fragmento
+    for marca in ("<!DOCTYPE html>", "function carregar", "function render",
+                  "I18N"):
+        assert marca in texto, f"falta {marca} no HTML embutido"
+    # comprime de fato (senão o .py ficaria enorme)
+    assert len(hid.HTML_EMBUTIDO_B64) < len(texto), "não está comprimido"
+
+    pasta = os.path.join(RAIZ, "_teste_html_tmp")
+    os.makedirs(pasta, exist_ok=True)
+    try:
+        destino = hid._escrever_html_embutido(pasta)
+        assert destino and os.path.isfile(destino), destino
+        escrito = open(destino, encoding="utf-8").read()
+        assert escrito == texto, "o arquivo escrito difere do embutido"
+    finally:
+        shutil.rmtree(pasta, ignore_errors=True)
+    print(f"  ok  HTML embutido ({len(texto)} caracteres) gravado no pacote")
 
 
 def teste_tubo_fechado(hid):

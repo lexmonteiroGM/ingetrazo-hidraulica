@@ -66,7 +66,7 @@ KEY = "hidraulica"
 #: Versão da extensão. Aparece no painel: se o número não bater com o do
 #: arquivo instalado, o IngeTrazo ainda está com a versão antiga carregada
 #: (extensão só é lida no startup).
-VERSAO = "3.7"
+VERSAO = "3.9"
 
 # ---------------------------------------------------------------------------
 # IDIOMA
@@ -126,6 +126,134 @@ TEXTOS = {
         "juntas_titulo": "Juntas detectadas",
         "sem_ramal": "Nenhum ramal ainda. Use «Tubular linhas selecionadas».",
         "total_eixo": "Total de eixo: {v} m",
+        "guia": (
+            "COMO PROCEDER\n"
+            "1. Desenhe as LINHAS de eixo do ramal (ferramenta Linha) — elas "
+            "são o caminho da tubulação. Uma linha contínua = um ramal.\n"
+            "2. Selecione as linhas na viewport (ou no navegador) e clique em "
+            "«Tubular linhas selecionadas». Cada caminho vira um grupo "
+            "«Sistema · Ramal N», com camada e IFC próprios.\n"
+            "3. As conexões são DETECTADAS pelos ângulos do eixo e criadas "
+            "dentro do grupo do ramal com «Materializar juntas».\n"
+            "4. Para a lista de materiais, use «Salvar lista» (JSON/CSV) ou "
+            "«Gerar PDF» — os arquivos vão para a pasta do .igz.\n"
+            "5. CAIXAS: desenhe um CÍRCULO no local da caixa e clique em "
+            "«Inserir caixa» — o diâmetro do círculo vira a bitola."),
+        # ---- mensagens de status / dica ----
+        "m_pecas_criadas": "{n} peça(s) criada(s).",
+        "m_pecas_refeitas": "{n} peça(s) refeita(s).",
+        "m_sem_juntas_novas": (
+            "Nenhuma junta nova — as existentes já estão materializadas. "
+            "Para refazer todas, use «Regenerar peças»."),
+        "m_sel_sem_juntas": (
+            "A seleção não tem juntas novas (há {n} no documento). "
+            "Selecione o grupo do ramal ou nada (para todas)."),
+        "m_sem_catalogo": (
+            "{criadas} peça(s) criada(s). {faltando} junta(s) sem peça no "
+            "catálogo: {tipos} DN{dns}. Acrescente a peça em CATALOGO e use "
+            "«Regenerar peças»."),
+        "m_ramais": "{n} ramal(is) — {total} m: {nomes}",
+        "m_ramal_criado": "Criado «{nome}» — {comp} m de eixo.",
+        "m_selecione_linhas": (
+            "Selecione as LINHAS de apoio (linhas soltas, sem face). "
+            "Bordas de face não servem como eixo."),
+        "m_sem_ramal": "As linhas selecionadas não formam nenhum ramal.",
+        "m_nenhum_tubo": "Nenhum tubo criado: as linhas não formam caminho.",
+        "m_sel_nao_ramal": "Seleção não é um ramal desta extensão: {nomes}",
+        "m_selecione_ramal": (
+            "Selecione um ou mais grupos de ramal no navegador para alterar "
+            "sistema e DN."),
+        "m_escolha_sis_dn": "Escolha sistema e DN antes de aplicar.",
+        "m_aplicado": "Aplicado sistema {sis} DN{dn} a {n} ramal(is).",
+        "m_erro_aplicar": "Não consegui aplicar: {erro}",
+        "m_erro_ferramenta": "Não consegui ativar a ferramenta: {erro}",
+        "m_mire_linha": (
+            "Mire uma LINHA já desenhada e clique num ponto de snap. O eixo "
+            "segue o caminho da linha. Enter cria o ramal; Esc cancela."),
+        "m_clique_pontos": (
+            "Clique os pontos do eixo. Enter ou duplo clique cria o ramal; "
+            "Esc cancela."),
+        "m_sel_para_bif": "Selecione um ramal para definir a peça da bifurcação.",
+        "m_bif_gravada": "{nome}: bifurcação em {peca}.",
+        "m_linhas_tubuladas": (
+            "{n} tubo(s) criado(s) sobre as linhas selecionadas. As linhas de "
+            "origem continuam no modelo — apague-as ou mude de camada."),
+        "m_linhas_instrucao": (
+            "Selecione as linhas que serão os eixos e clique de novo (só "
+            "valem linhas soltas, não bordas de faces)."),
+        "m_erro_tubular": "Não consegui tubular as linhas: {erro}",
+        "m_erro_propor": "Não consegui propor as juntas: {erro}",
+        "m_erro_regenerar": "Não consegui regenerar as peças: {erro}",
+        "m_erro_derivar": "(erro ao derivar: {erro})",
+        "m_erro_salvar": "Não consegui salvar a lista: {erro}",
+        "m_erro_pdf": "Não consegui gerar o PDF: {erro}",
+        "m_lista_salva": "Lista salva em {caminho}",
+        "m_pdf_salvo": "PDF salvo em {caminho}",
+        "m_pdf": "PDF: {caminho}",
+        "m_registro_inserido": "Registro {tipo} DN{dn} inserido.",
+        "m_peca_trocada": "Peça trocada por {nome}.",
+        "m_clique_eixo": "Clique mais perto do eixo de um ramal (até 15 cm).",
+        "m_registro_lado": (
+            "Clique no eixo. «Lado da manopla» gira a manopla em 90°."),
+        "m_transp_clique": (
+            "Clique no eixo de um ramal para inserir a curva de transposição."),
+        "m_transp_curto": "Trecho curto demais para a curva de transposição.",
+        "m_transp_ok": "{nome} inserida.",
+        "m_caixa_clique": (
+            "Clique no ponto da caixa. Se houver um CÍRCULO ali, a bitola sai "
+            "do diâmetro dele."),
+        "m_caixa_sem_bitola": (
+            "Bitola não escolhida para «{tipo}». Bitolas: {opcoes}. Selecione "
+            "no painel."),
+        "m_caixa_ok": "{nome} inserida.",
+        "m_caixa_falhou": (
+            "Não consegui inserir «{tipo} {bitola}»: essa bitola não está no "
+            "catálogo desse tipo."),
+        "m_selec_peca": (
+            "Selecione uma conexão (uma peça do ramal) e clique de novo."),
+        "m_qual_peca": "Qual peça?",
+        "m_peca_do_ramal": "Peça deste ramal:",
+        "m_sem_alternativa": (
+            "Nenhuma alternativa no catálogo para {nome} DN{dn}."),
+        "m_nenhum_ramal": "Nenhum ramal: os ramais estão retos.",
+        "m_pecas_retas": "Nenhuma peça: os ramais estão retos ou sem ângulo.",
+        "m_encontros": "{n} encontro(s) entre ramais -> tê.",
+        "m_sem_ramal2": "Nenhum ramal ainda. Crie as linhas e tubule.",
+        "m_lista_completa": "Lista salva em {pasta}. Inclui o ListaMateriais.html (abra e carregue o JSON).",
+        "m_lista_sem_html": "Lista salva em {pasta}. O ListaMateriais.html NAO foi encontrado: copie ele para a pasta (senao o pacote sai sem a pagina de orcamento).",
+        "idioma": "Idioma",
+        "idioma_dica": "Idioma da interface. Segue o IngeTrazo; trocar aqui vale na hora.",
+        "pdf_titulo": "Lista de materiais hidráulicos",
+        "pdf_obra": "Obra",
+        "pdf_gerado": "Gerado em",
+        "pdf_codigo": "Código",
+        "pdf_descricao": "Descrição",
+        "pdf_sist": "Sist.",
+        "pdf_qtd": "Qtd",
+        "pdf_un": "Un",
+        "pdf_barras": "Barras 6m",
+        "pdf_preco": "Preço un.",
+        "pdf_totalcol": "Total",
+        "pdf_total": "TOTAL DE MATERIAIS",
+        "pdf_sem_preco": "SEM PREÇO",
+        "pdf_resumo": "Resumo financeiro",
+        "pdf_por_ramal": "Por ramal",
+        "pdf_ramal": "Ramal",
+        "pdf_pecas": "Peças",
+        "cat_tubo": "Tubos",
+        "cat_peca": "Conexões",
+        "cat_registro": "Registros",
+        "cat_luva": "Luvas",
+        "cat_transposicao": "Curvas de transposição",
+        "cat_caixa": "Caixas",
+        "m_sem_linha_cursor": "Nenhuma linha sob o cursor — usando o ponto livre. Para seguir uma linha, mire nela.",
+        "m_eixo_inicio": "Eixo {sis} DN{dn} ({modo}) — clique o 1º ponto.",
+        "m_ponto1": "Clique o 1º ponto do eixo.",
+        "m_ponto2": "Clique o 2º ponto. Enter cria o tubo.",
+        "m_pontos": "{n} pontos · {comp} m · Enter ou duplo clique cria o ramal.",
+        "m_deslocamento": "Deslocamento {x}; {y}; {z}",
+        "m_comprimento": "Comprimento {v} m",
+        "m_nenhuma_peca": "Nenhuma peça criada: verifique o catálogo e a bitola.",
     },
     "es": {
         "titulo": "Tubería hidráulica · v{versao}",
@@ -165,6 +293,126 @@ TEXTOS = {
         "juntas_titulo": "Uniones detectadas",
         "sem_ramal": "Ningún ramal todavía. Use «Tubular líneas seleccionadas».",
         "total_eixo": "Longitud total: {v} m",
+        "guia": (
+            "CÓMO PROCEDER\n"
+            "1. Dibuje las LÍNEAS de eje del ramal (herramienta Línea) — son "
+            "el recorrido de la tubería. Una línea continua = un ramal.\n"
+            "2. Seleccione las líneas y pulse «Tubular líneas seleccionadas». "
+            "Cada recorrido se vuelve un grupo «Sistema · Ramal N».\n"
+            "3. Las conexiones se DETECTAN por los ángulos del eje y se crean "
+            "dentro del grupo del ramal con «Crear uniones».\n"
+            "4. Para la lista de materiales use «Guardar lista» o «Generar "
+            "PDF» — los archivos van a la carpeta del .igz.\n"
+            "5. CAJAS: dibuje un CÍRCULO en el lugar de la caja y pulse "
+            "«Insertar caja» — el diámetro del círculo da la medida."),
+        "m_pecas_criadas": "{n} pieza(s) creada(s).",
+        "m_pecas_refeitas": "{n} pieza(s) rehecha(s).",
+        "m_sem_juntas_novas": (
+            "Ninguna unión nueva — las existentes ya están creadas. Para "
+            "rehacerlas todas use «Regenerar piezas»."),
+        "m_sel_sem_juntas": (
+            "La selección no tiene uniones nuevas (hay {n} en el documento). "
+            "Seleccione el grupo del ramal o nada (para todas)."),
+        "m_sem_catalogo": (
+            "{criadas} pieza(s) creada(s). {faltando} unión(es) sin pieza en "
+            "el catálogo: {tipos} DN{dns}."),
+        "m_ramais": "{n} ramal(es) — {total} m: {nomes}",
+        "m_ramal_criado": "Creado «{nome}» — {comp} m de eje.",
+        "m_selecione_linhas": (
+            "Seleccione las LÍNEAS de apoyo (líneas sueltas, sin cara). Las "
+            "aristas de cara no sirven como eje."),
+        "m_sem_ramal": "Las líneas seleccionadas no forman ningún ramal.",
+        "m_nenhum_tubo": "Ningún tubo creado: las líneas no forman recorrido.",
+        "m_sel_nao_ramal": "La selección no es un ramal de esta extensión: {nomes}",
+        "m_selecione_ramal": (
+            "Seleccione uno o más grupos de ramal para cambiar sistema y DN."),
+        "m_escolha_sis_dn": "Elija sistema y DN antes de aplicar.",
+        "m_aplicado": "Sistema {sis} DN{dn} aplicado a {n} ramal(es).",
+        "m_erro_aplicar": "No pude aplicar: {erro}",
+        "m_erro_ferramenta": "No pude activar la herramienta: {erro}",
+        "m_mire_linha": (
+            "Apunte a una LÍNEA ya dibujada y haga clic en un punto de "
+            "enganche. Enter crea el ramal; Esc cancela."),
+        "m_clique_pontos": (
+            "Haga clic en los puntos del eje. Enter o doble clic crea el "
+            "ramal; Esc cancela."),
+        "m_sel_para_bif": "Seleccione un ramal para definir la pieza de bifurcación.",
+        "m_bif_gravada": "{nome}: bifurcación en {peca}.",
+        "m_linhas_tubuladas": (
+            "{n} tubo(s) creado(s) sobre las líneas seleccionadas. Las líneas "
+            "de origen siguen en el modelo — bórrelas o cámbielas de capa."),
+        "m_linhas_instrucao": (
+            "Seleccione las líneas que serán los ejes y pulse de nuevo."),
+        "m_erro_tubular": "No pude tubular las líneas: {erro}",
+        "m_erro_propor": "No pude proponer las uniones: {erro}",
+        "m_erro_regenerar": "No pude regenerar las piezas: {erro}",
+        "m_erro_derivar": "(error al derivar: {erro})",
+        "m_erro_salvar": "No pude guardar la lista: {erro}",
+        "m_erro_pdf": "No pude generar el PDF: {erro}",
+        "m_lista_salva": "Lista guardada en {caminho}",
+        "m_pdf_salvo": "PDF guardado en {caminho}",
+        "m_pdf": "PDF: {caminho}",
+        "m_registro_inserido": "Válvula {tipo} DN{dn} insertada.",
+        "m_peca_trocada": "Pieza cambiada por {nome}.",
+        "m_clique_eixo": "Haga clic más cerca del eje de un ramal (hasta 15 cm).",
+        "m_registro_lado": (
+            "Haga clic en el eje. «Lado del volante» lo gira en 90°."),
+        "m_transp_clique": (
+            "Haga clic en el eje para insertar la curva de trasposición."),
+        "m_transp_curto": "Tramo demasiado corto para la curva de trasposición.",
+        "m_transp_ok": "{nome} insertada.",
+        "m_caixa_clique": (
+            "Haga clic en el punto de la caja. Si hay un CÍRCULO allí, la "
+            "medida sale de su diámetro."),
+        "m_caixa_sem_bitola": (
+            "Medida no elegida para «{tipo}». Medidas: {opcoes}."),
+        "m_caixa_ok": "{nome} insertada.",
+        "m_caixa_falhou": (
+            "No pude insertar «{tipo} {bitola}»: esa medida no está en el "
+            "catálogo de ese tipo."),
+        "m_selec_peca": "Seleccione una conexión (una pieza del ramal).",
+        "m_qual_peca": "¿Qué pieza?",
+        "m_peca_do_ramal": "Pieza de este ramal:",
+        "m_sem_alternativa": "Ninguna alternativa para {nome} DN{dn}.",
+        "m_nenhum_ramal": "Ningún ramal: los ramales están rectos.",
+        "m_pecas_retas": "Ninguna pieza: los ramales están rectos o sin ángulo.",
+        "m_encontros": "{n} encuentro(s) entre ramales -> tee.",
+        "m_sem_ramal2": "Ningún ramal todavía. Cree las líneas y tubule.",
+        "m_lista_completa": "Lista guardada en {pasta}. Incluye ListaMateriais.html (ábralo y cargue el JSON).",
+        "m_lista_sem_html": "Lista guardada en {pasta}. NO se encontró ListaMateriais.html: cópielo a la carpeta.",
+        "idioma": "Idioma",
+        "idioma_dica": "Idioma de la interfaz. Sigue a IngeTrazo; cambiarlo aquí vale al instante.",
+        "pdf_titulo": "Lista de materiales hidráulicos",
+        "pdf_obra": "Obra",
+        "pdf_gerado": "Generado el",
+        "pdf_codigo": "Código",
+        "pdf_descricao": "Descripción",
+        "pdf_sist": "Sist.",
+        "pdf_qtd": "Cant.",
+        "pdf_un": "Un",
+        "pdf_barras": "Barras 6m",
+        "pdf_preco": "Precio un.",
+        "pdf_totalcol": "Total",
+        "pdf_total": "TOTAL DE MATERIALES",
+        "pdf_sem_preco": "SIN PRECIO",
+        "pdf_resumo": "Resumen económico",
+        "pdf_por_ramal": "Por ramal",
+        "pdf_ramal": "Ramal",
+        "pdf_pecas": "Piezas",
+        "cat_tubo": "Tubos",
+        "cat_peca": "Conexiones",
+        "cat_registro": "Válvulas",
+        "cat_luva": "Manguitos",
+        "cat_transposicao": "Curvas de trasposición",
+        "cat_caixa": "Cajas",
+        "m_sem_linha_cursor": "Ninguna línea bajo el cursor — usando el punto libre. Para seguir una línea, apunte a ella.",
+        "m_eixo_inicio": "Eje {sis} DN{dn} ({modo}) — haga clic en el 1er punto.",
+        "m_ponto1": "Haga clic en el 1er punto del eje.",
+        "m_ponto2": "Haga clic en el 2º punto. Enter crea el tubo.",
+        "m_pontos": "{n} puntos · {comp} m · Enter o doble clic crea el ramal.",
+        "m_deslocamento": "Desplazamiento {x}; {y}; {z}",
+        "m_comprimento": "Longitud {v} m",
+        "m_nenhuma_peca": "Ninguna pieza creada: revise el catálogo y la medida.",
     },
     "en": {
         "titulo": "Hydraulic piping · v{versao}",
@@ -204,28 +452,153 @@ TEXTOS = {
         "juntas_titulo": "Detected joints",
         "sem_ramal": "No run yet. Use «Pipe selected lines».",
         "total_eixo": "Total axis: {v} m",
+        "guia": (
+            "HOW TO PROCEED\n"
+            "1. Draw the run's axis LINES (Line tool) — they are the pipe "
+            "path. One continuous line = one run.\n"
+            "2. Select the lines and click «Pipe selected lines». Each path "
+            "becomes a group «System · Run N».\n"
+            "3. Fittings are DETECTED from the axis angles and created inside "
+            "the run's group with «Create joints».\n"
+            "4. For the bill of materials use «Save list» or «Generate PDF» — "
+            "the files go to the .igz folder.\n"
+            "5. PITS: draw a CIRCLE where the pit goes and click «Insert pit» "
+            "— the circle's diameter sets the size."),
+        "m_pecas_criadas": "{n} part(s) created.",
+        "m_pecas_refeitas": "{n} part(s) rebuilt.",
+        "m_sem_juntas_novas": (
+            "No new joints — the existing ones are already created. To redo "
+            "all of them use «Regenerate parts»."),
+        "m_sel_sem_juntas": (
+            "The selection has no new joints (there are {n} in the document)."),
+        "m_sem_catalogo": (
+            "{criadas} part(s) created. {faltando} joint(s) without a part in "
+            "the catalogue: {tipos} DN{dns}."),
+        "m_ramais": "{n} run(s) — {total} m: {nomes}",
+        "m_ramal_criado": "Created «{nome}» — {comp} m of axis.",
+        "m_selecione_linhas": (
+            "Select the guide LINES (loose lines, no face). Face edges cannot "
+            "be used as an axis."),
+        "m_sem_ramal": "The selected lines do not form any run.",
+        "m_nenhum_tubo": "No pipe created: the lines do not form a path.",
+        "m_sel_nao_ramal": "The selection is not a run of this extension: {nomes}",
+        "m_selecione_ramal": (
+            "Select one or more run groups to change system and DN."),
+        "m_escolha_sis_dn": "Choose system and DN before applying.",
+        "m_aplicado": "System {sis} DN{dn} applied to {n} run(s).",
+        "m_erro_aplicar": "Could not apply: {erro}",
+        "m_erro_ferramenta": "Could not start the tool: {erro}",
+        "m_mire_linha": (
+            "Aim at a drawn LINE and click a snap point. Enter creates the "
+            "run; Esc cancels."),
+        "m_clique_pontos": (
+            "Click the axis points. Enter or double click creates the run; "
+            "Esc cancels."),
+        "m_sel_para_bif": "Select a run to set its branch fitting.",
+        "m_bif_gravada": "{nome}: branch fitting is {peca}.",
+        "m_linhas_tubuladas": (
+            "{n} pipe(s) created over the selected lines. The source lines "
+            "stay in the model — delete them or move them to another layer."),
+        "m_linhas_instrucao": "Select the lines that will be the axes and click again.",
+        "m_erro_tubular": "Could not pipe the lines: {erro}",
+        "m_erro_propor": "Could not propose the joints: {erro}",
+        "m_erro_regenerar": "Could not regenerate the parts: {erro}",
+        "m_erro_derivar": "(error deriving: {erro})",
+        "m_erro_salvar": "Could not save the list: {erro}",
+        "m_erro_pdf": "Could not generate the PDF: {erro}",
+        "m_lista_salva": "List saved to {caminho}",
+        "m_pdf_salvo": "PDF saved to {caminho}",
+        "m_pdf": "PDF: {caminho}",
+        "m_registro_inserido": "Valve {tipo} DN{dn} inserted.",
+        "m_peca_trocada": "Part changed to {nome}.",
+        "m_clique_eixo": "Click closer to a run's axis (up to 15 cm).",
+        "m_registro_lado": "Click the axis. «Handle side» turns it by 90°.",
+        "m_transp_clique": "Click the run's axis to insert the crossover bend.",
+        "m_transp_curto": "Segment too short for the crossover bend.",
+        "m_transp_ok": "{nome} inserted.",
+        "m_caixa_clique": (
+            "Click the pit's point. If there is a CIRCLE there, the size "
+            "comes from its diameter."),
+        "m_caixa_sem_bitola": "Size not chosen for «{tipo}». Sizes: {opcoes}.",
+        "m_caixa_ok": "{nome} inserted.",
+        "m_caixa_falhou": (
+            "Could not insert «{tipo} {bitola}»: that size is not in the "
+            "catalogue for that type."),
+        "m_selec_peca": "Select a fitting (a part of the run).",
+        "m_qual_peca": "Which part?",
+        "m_peca_do_ramal": "Part of this run:",
+        "m_sem_alternativa": "No alternative for {nome} DN{dn}.",
+        "m_nenhum_ramal": "No joints: the runs are straight.",
+        "m_pecas_retas": "No parts: the runs are straight or have no angle.",
+        "m_encontros": "{n} meeting(s) between runs -> tee.",
+        "m_sem_ramal2": "No run yet. Create the lines and pipe them.",
+        "m_lista_completa": "List saved to {pasta}. Includes ListaMateriais.html (open it and load the JSON).",
+        "m_lista_sem_html": "List saved to {pasta}. ListaMateriais.html was NOT found: copy it into the folder.",
+        "idioma": "Language",
+        "idioma_dica": "Interface language. Follows IngeTrazo; changing it here applies at once.",
+        "pdf_titulo": "Hydraulic bill of materials",
+        "pdf_obra": "Project",
+        "pdf_gerado": "Generated on",
+        "pdf_codigo": "Code",
+        "pdf_descricao": "Description",
+        "pdf_sist": "Syst.",
+        "pdf_qtd": "Qty",
+        "pdf_un": "Un",
+        "pdf_barras": "6 m lengths",
+        "pdf_preco": "Unit price",
+        "pdf_totalcol": "Total",
+        "pdf_total": "TOTAL MATERIALS",
+        "pdf_sem_preco": "NO PRICE",
+        "pdf_resumo": "Cost summary",
+        "pdf_por_ramal": "By run",
+        "pdf_ramal": "Run",
+        "pdf_pecas": "Parts",
+        "cat_tubo": "Pipes",
+        "cat_peca": "Fittings",
+        "cat_registro": "Valves",
+        "cat_luva": "Couplings",
+        "cat_transposicao": "Crossover bends",
+        "cat_caixa": "Pits",
+        "m_sem_linha_cursor": "No line under the cursor — using the free point. To follow a line, aim at it.",
+        "m_eixo_inicio": "Axis {sis} DN{dn} ({modo}) — click the 1st point.",
+        "m_ponto1": "Click the 1st point of the axis.",
+        "m_ponto2": "Click the 2nd point. Enter creates the pipe.",
+        "m_pontos": "{n} points · {comp} m · Enter or double click creates the run.",
+        "m_deslocamento": "Offset {x}; {y}; {z}",
+        "m_comprimento": "Length {v} m",
+        "m_nenhuma_peca": "No part created: check the catalogue and the size.",
     },
 }
 
 
 
 def _ler_idioma_do_host(app=None) -> str:
-    """O idioma do IngeTrazo, se ele expõe isso. Senão, o padrão.
+    """O idioma do IngeTrazo.
 
-    O host pode ou não ter i18n; a extensão não depende dele para funcionar.
-    Tenta, em ordem: `app.language`, `app.locale()`, `QLocale.system()`.
+    A fonte é ``core.i18n.current_language()`` — é ele que o menu
+    *Janela ▸ Idioma* e as Preferências mudam (o app aplica na hora o que
+    já está traduzido, e pede reinício para o resto). O IngeTrazo usa
+    «en» como idioma-fonte; aqui cai em «pt» quando ele está em inglês?
+    Não: se o usuário escolheu inglês, a extensão fala inglês.
     """
+    try:
+        from core.i18n import current_language
+        codigo = current_language()
+        if codigo:
+            return codigo
+    except Exception:  # noqa: BLE001
+        pass
     try:
         v = getattr(app, "language", None)
         if isinstance(v, str) and v:
-            return v.split("_")[0].split("-")[0].lower()
+            return v
     except Exception:  # noqa: BLE001
         pass
     try:
         from PySide6.QtCore import QLocale
         nome = QLocale().name() or ""
         if nome:
-            return nome.split("_")[0].lower()
+            return nome
     except Exception:  # noqa: BLE001
         pass
     return IDIOMA_PADRAO
@@ -299,6 +672,18 @@ NOME_SISTEMA = {
 }
 
 
+def camada_sistema(sis: str) -> str:
+    """O nome da camada do sistema, no idioma ativo.
+
+    A camada é o que o usuário vê na lista de camadas do IngeTrazo: em
+    espanhol tem de dizer «Hidráulica · Agua fría», não «Hidráulica ·
+    Água fria».
+    """
+    titulo = {"pt": "Hidráulica", "es": "Hidráulica", "en": "Plumbing"}
+    nome = nome_sistema(sis)
+    return f"{titulo.get(_idioma, 'Hidráulica')} · {nome}"
+
+
 def nome_sistema(sis: str) -> str:
     """O nome do sistema no idioma ativo («Esgoto» / «Desagüe» / «Drainage»)."""
     return (NOME_SISTEMA.get(_idioma) or NOME_SISTEMA["pt"]).get(
@@ -328,6 +713,30 @@ def nome_luva(cod: str) -> str:
         return tab[cod]
     return LUVA_NOMES.get(cod, cod)
 
+
+def nome_caixa(tipo: str) -> str:
+    """O nome da caixa no idioma ativo (ex.: «Caixa de gordura» / «Fat trap»)."""
+    tab = (NOMES_CAIXA.get(_idioma) or NOMES_CAIXA["pt"])
+    if tipo in tab:
+        return tab[tipo]
+    return (CAIXAS.get(tipo) or {}).get("nome", tipo)
+
+
+NOMES_CAIXA = {
+    "pt": {},   # preenchido com CAIXAS no fim do módulo
+    "es": {
+        "sifonada": "Caja sifónica",
+        "sifonada_giravel": "Caja sifónica giratoria",
+        "gordura": "Caja de grasas",
+        "inspecao": "Caja de inspección",
+    },
+    "en": {
+        "sifonada": "Floor drain pit",
+        "sifonada_giravel": "Swivel floor drain pit",
+        "gordura": "Grease trap",
+        "inspecao": "Inspection pit",
+    },
+}
 
 NOMES_PECA = {
     "pt": {},   # preenchido com PECAS_NOMES no fim do módulo
@@ -434,7 +843,7 @@ def _garantir_camada_ramal(scene, sis: str, ramal: str) -> str | None:
     prancha. O nome começa pelo sistema para que a lista de camadas fique
     agrupada e o filtro do navegador ache todos os ramais de uma vez.
     """
-    nome = f"{SISTEMAS[sis]['camada']} · {ramal}"
+    nome = f"{camada_sistema(sis)} · {ramal}"
     try:
         existentes = {ly.name for ly in scene.layers}
     except Exception:  # noqa: BLE001 — host sem camadas
@@ -1465,7 +1874,7 @@ def _garantir_camada(scene, sis: str) -> str | None:
     carrega o nome, então a camada pode ser renomeada depois sem quebrar
     nada. Se a camada já existir (de um tubo anterior), reaproveita.
     """
-    nome = SISTEMAS[sis]["camada"]
+    nome = camada_sistema(sis)
     try:
         existentes = {ly.name for ly in scene.layers}
     except Exception:  # noqa: BLE001 — host sem camadas
@@ -3648,7 +4057,7 @@ def _criar_pecas(sc, juntas) -> list:
                           bd=bd)
         if not mesh.faces:
             continue
-        rotulo = f"{PECAS_NOMES.get(tipo, tipo)} DN{j.get('dn')}"
+        rotulo = f"{nome_peca(tipo)} DN{j.get('dn')}"
         g = Group(mesh, name=f"{rotulo} · {', '.join(j.get('ramais') or [])}")
         g.ext = {KEY: {"peca": {
             "tipo": tipo, "codigo": item["codigo"],
@@ -3772,7 +4181,7 @@ def _regerar_completo(sc, grupos, sis: str, dn: int) -> list:
         lado = int(r.get("lado") or 0)
         acab = bool(r.get("acabamento"))
         fix = r.get("fixacao") or "soldavel"
-        rotulo = f"{REGISTROS_NOMES.get(tipo, tipo)} DN{dn}"
+        rotulo = f"{nome_registro(tipo)} DN{dn}"
         g = Group(gerar_registro(tipo, no, direcao, dn, lado,
                                  acabamento=acab, fixacao=fix),
                   name=f"{rotulo} · {ramal}")
@@ -3798,7 +4207,7 @@ def _regerar_completo(sc, grupos, sis: str, dn: int) -> list:
             lado_s = -1.0 if i == 0 else 1.0
             centro = QVector3D(*no) + direcao * (lado_s * (L_reg / 2.0 + 0.02))
             lg = Group(gerar_luva_registro(cod, centro, direcao, dn),
-                       name=f"{LUVA_NOMES.get(cod, cod)} · {ramal}")
+                       name=f"{nome_luva(cod)} · {ramal}")
             lg.ext = {KEY: {"luva": {"codigo": cod, "dn": dn, "no": list(no),
                                      "registro": rotulo, "ramal": ramal,
                                      "versao": 1}}}
@@ -3842,9 +4251,9 @@ def materializar_juntas(viewport, juntas) -> list:
         notify()
     vp.update()
     if feitos:
-        _flash(vp, f"{len(feitos)} peça(s) criada(s).")
+        _flash(vp, tr("m_pecas_criadas", n=len(feitos)))
     else:
-        _flash(vp, "Nenhuma peça criada: verifique o catálogo e a bitola.")
+        _flash(vp, tr("m_nenhuma_peca"))
     return feitos
 
 
@@ -3970,7 +4379,7 @@ def trocar_peca(viewport, grupo, novo_tipo, item=None) -> dict | None:
         mesh = gerar_peca(novo_tipo, no, viz, dns, item.get("fixacao", "soldavel"))
         if not mesh.faces:
             return
-        rotulo = f"{PECAS_NOMES.get(novo_tipo, novo_tipo)} DN{d.get('dn')}"
+        rotulo = f"{nome_peca(novo_tipo)} DN{d.get('dn')}"
         g = Group(mesh, name=f"{rotulo} · {', '.join(d.get('ramais') or [])}")
         g.ext = {KEY: {"peca": {
             "tipo": novo_tipo, "codigo": item["codigo"],
@@ -4016,7 +4425,7 @@ def trocar_peca(viewport, grupo, novo_tipo, item=None) -> dict | None:
     vp.update()
     g = novo.get("g")
     if g is not None:
-        _flash(vp, f"Peça trocada por {PECAS_NOMES.get(novo_tipo, novo_tipo)}.")
+        _flash(vp, tr("m_peca_trocada", nome=nome_peca(novo_tipo)))
     return g
 
 
@@ -4089,7 +4498,7 @@ def inserir_registro(viewport, grupo, ponto, tipo, dn=None, lado: int = 0,
                          _cortes_do_inventario(sc))
         if mesh.faces:
             grupo.mesh = mesh
-        rotulo = f"{REGISTROS_NOMES.get(tipo, tipo)} DN{dn_reg}"
+        rotulo = f"{nome_registro(tipo)} DN{dn_reg}"
         g = Group(gerar_registro(tipo, p, direcao, dn_reg, int(lado),
                              acabamento=acabamento, fixacao=fixacao),
                   name=f"{rotulo} · {d.get('ramal') or grupo.name}")
@@ -4127,7 +4536,7 @@ def inserir_registro(viewport, grupo, ponto, tipo, dn=None, lado: int = 0,
             lado_s = -1.0 if i == 0 else 1.0
             centro = QVector3D(*p) + direcao * (lado_s * (L_reg / 2.0 + 0.02))
             lg = Group(gerar_luva_registro(cod, centro, direcao, dn_reg),
-                       name=f"{LUVA_NOMES.get(cod, cod)} · {d.get('ramal') or grupo.name}")
+                       name=f"{nome_luva(cod)} · {d.get('ramal') or grupo.name}")
             lg.ext = {KEY: {"luva": {
                 "codigo": cod, "dn": dn_reg, "no": list(p),
                 "registro": rotulo, "ramal": d.get("ramal"), "versao": 1}}}
@@ -4157,7 +4566,7 @@ def inserir_registro(viewport, grupo, ponto, tipo, dn=None, lado: int = 0,
     vp.update()
     g = novo.get("g")
     if g is not None:
-        _flash(vp, f"Registro {REGISTROS_NOMES.get(tipo, tipo)} DN{dn_reg} inserido.")
+        _flash(vp, tr("m_registro_inserido", tipo=nome_registro(tipo), dn=dn_reg))
     return g
 
 
@@ -4197,7 +4606,7 @@ def regenerar_pecas(viewport) -> list:
     if callable(notify):
         notify()
     vp.update()
-    _flash(vp, f"{len(feitos)} peça(s) refeita(s).")
+    _flash(vp, tr("m_pecas_refeitas", n=len(feitos)))
     return feitos
     return feitos
 
@@ -4326,15 +4735,11 @@ class TraçarEixoTool(Tool):
         if p is not None:
             if self.seguir_linha:
                 p.mostrar_dica(
-                    "Clique um ponto de snap (ponta, meio ou cruzamento) "
-                    "sobre a linha que já está desenhada. Enter cria o "
-                    "ramal; Esc cancela.")
+                    tr("m_mire_linha"))
             else:
-                p.mostrar_dica("Clique os pontos do eixo. Enter ou duplo "
-                               "clique cria o ramal; Esc cancela.")
+                p.mostrar_dica(tr("m_clique_pontos"))
         modo = ("sobre a linha" if self.seguir_linha else "livre")
-        _flash(viewport, f"Eixo {_nome_sistema(_Estado.sistema)} "
-                         f"DN{_Estado.dn} ({modo}) — clique o 1º ponto.")
+        _flash(viewport, tr("m_eixo_inicio", sis=nome_sistema(_Estado.sistema), dn=_Estado.dn))
 
     def on_deactivate(self, viewport) -> None:
         _Estado.nos = []
@@ -4365,9 +4770,7 @@ class TraçarEixoTool(Tool):
                 return
             # Nada sob o cursor: cai no comportamento livre, para o usuário
             # não ficar preso sem desenhar.
-            _flash(ctx.viewport, "Nenhuma linha sob o cursor — usando o "
-                                 "ponto livre. Para seguir uma linha, mire "
-                                 "nela.")
+            _flash(ctx.viewport, tr("m_sem_linha_cursor"))
         _Estado.nos.append(no)
         # Um ponto ACABOU de ser escolhido e o próximo trecho começa aqui:
         # o viewport segura o travamento das setas para este trecho. Ele o
@@ -4453,7 +4856,7 @@ class TraçarEixoTool(Tool):
                 return False
             _Estado.nos.append((b.x(), b.y(), b.z()))
             _Estado.start_point = None      # trecho confirmado
-            _flash(viewport, f"Deslocamento {dx:.3f}; {dy:.3f}; {dz:.3f}")
+            _flash(viewport, tr("m_deslocamento", x=f"{dx:.3f}", y=f"{dy:.3f}", z=f"{dz:.3f}"))
             self._hint(viewport)
             viewport.update()
             return True
@@ -4474,7 +4877,7 @@ class TraçarEixoTool(Tool):
         b = a + direcao.normalized() * valor
         _Estado.nos.append((b.x(), b.y(), b.z()))
         _Estado.start_point = None          # trecho confirmado
-        _flash(viewport, f"Comprimento {valor:.3f} m")
+        _flash(viewport, tr("m_comprimento", v=f"{valor:.3f}"))
         self._hint(viewport)
         viewport.update()
         return True
@@ -4515,13 +4918,12 @@ class TraçarEixoTool(Tool):
     def _hint(self, viewport) -> None:
         n = len(_Estado.nos)
         if n == 0:
-            _flash(viewport, "Clique o 1º ponto do eixo.")
+            _flash(viewport, tr("m_ponto1"))
         elif n == 1:
-            _flash(viewport, "Clique o 2º ponto. Enter cria o tubo.")
+            _flash(viewport, tr("m_ponto2"))
         else:
             comp = comprimento_eixo(_Estado.nos)
-            _flash(viewport, f"{n} pontos · {comp:.2f} m · Enter ou duplo "
-                             f"clique para criar o tubo")
+            _flash(viewport, tr("m_pontos", n=n, comp=f"{comp:.2f}"))
 
     def _finalizar(self, viewport) -> None:
         nos = list(_Estado.nos)
@@ -4625,7 +5027,7 @@ def lista_de_materiais(scene, obra: str = "") -> dict:
             p = d["peca"]
             sis = p.get("sistema") or "?"
             k = (p.get("codigo") or p.get("tipo"), p.get("tipo"),
-                 PECAS_NOMES.get(p.get("tipo"), p.get("tipo")),
+                 nome_peca(p.get("tipo")),
                  int(p.get("dn") or 0), sis)
             pecas[k] = pecas.get(k, 0) + 1
             r = (p.get("ramais") or ["?"])[0]
@@ -4643,7 +5045,7 @@ def lista_de_materiais(scene, obra: str = "") -> dict:
                         and ee[KEY].get("ramal") == ramal):
                     sis = ee[KEY].get("sistema") or "?"
                     break
-            nome = REGISTROS_NOMES.get(r.get("tipo"), r.get("tipo"))
+            nome = nome_registro(r.get("tipo"))
             k = (f"registro-{r.get('tipo')}", "registro", nome,
                  int(r.get("dn") or 0), sis)
             pecas[k] = pecas.get(k, 0) + 1
@@ -4662,7 +5064,7 @@ def lista_de_materiais(scene, obra: str = "") -> dict:
             cx = d["caixa"]
             bit = str(cx.get("bitola") or "?")
             tp = str(cx.get("tipo") or "sifonada")
-            nome = (CAIXAS.get(tp) or {}).get("nome", "Caixa")
+            nome = nome_caixa(tp)
             cod = f"caixa-{tp}-{bit}"
             # O DN da caixa é o da SAÍDA: não é uma conexão de linha, mas é
             # o diâmetro que a liga ao resto da instalação — e é o que a
@@ -4828,7 +5230,7 @@ def salvar_schedule(viewport, pasta: str | None = None, app=None) -> str:
         if not pasta:
             pasta = os.path.join(os.path.expanduser("~"), "Documents")
     os.makedirs(pasta, exist_ok=True)
-    nome = "orcamento_hidraulico"
+    nome = _nome_base(pasta)
     json_path = os.path.join(pasta, nome + ".json")
     csv_path = os.path.join(pasta, nome + ".csv")
     with open(json_path, "w", encoding="utf-8") as f:
@@ -4843,27 +5245,316 @@ def salvar_schedule(viewport, pasta: str | None = None, app=None) -> str:
                         i["sistema"], i["dn"], i["unidade"],
                         i["quantidade"], i.get("barras_6m") or "",
                         i.get("preco_unitario") or "", i.get("origem_preco")])
-    # o HTML ao lado dos dados: um pacote só, na mesma pasta
+    # o HTML ao lado dos dados: um pacote só, na mesma pasta.
+    # PRINCIPAL: o HTML embutido na extensão (funciona em qualquer
+    # instalação, inclusive a do catálogo, que traz só o .py).
+    # RESERVA: copiar um arquivo solto, se por algum motivo o embutido
+    # falhar — assim o pacote nunca sai sem a página de orçamento sem que
+    # o usuário seja avisado.
+    escrito = None
     try:
-        _copiar_html(pasta)
-    except Exception:  # noqa: BLE001
-        pass
+        escrito = _escrever_html_embutido(pasta)
+    except Exception as exc:  # noqa: BLE001
+        log.warning("hidraulica: HTML embutido falhou: %s", exc)
+    if escrito is None:
+        try:
+            escrito = _copiar_html(pasta)
+        except Exception as exc:  # noqa: BLE001
+            log.warning("hidraulica: não copiei o ListaMateriais.html: %s",
+                        exc)
+    dados["_html_copiado"] = escrito
     return json_path
 
 
+def _nome_base(pasta: str) -> str:
+    """O nome-base dos arquivos: no IDIOMA ativo, sem duplicar.
+
+    O usuário em espanhol espera «presupuesto_hidraulico.json», não
+    «orcamento_hidraulico.json». E se a pasta já tem um arquivo de uma
+    execução em outro idioma, o novo usa o MESMO nome — senão uma mesma
+    obra acumularia dois orçamentos, um em cada idioma.
+    """
+    import os
+
+    nomes = {
+        "pt": "orcamento_hidraulico",
+        "es": "presupuesto_hidraulico",
+        "en": "hydraulic_budget",
+    }
+    # se a pasta já tem um pacote de outro idioma, mantém o que está lá
+    for base in nomes.values():
+        if os.path.isfile(os.path.join(pasta, base + ".json")):
+            return base
+    return nomes.get(_idioma, nomes["pt"])
+
+
+def _nome_html() -> str:
+    """O nome do arquivo da página de orçamento, no idioma ativo."""
+    return {"pt": "ListaMateriais.html",
+            "es": "ListaMateriales.html",
+            "en": "MaterialList.html"}.get(_idioma, "ListaMateriais.html")
+
+
+def _nome_pdf() -> str:
+    """O nome do PDF da lista, no idioma ativo."""
+    return {"pt": "lista_materiais.pdf",
+            "es": "lista_materiales.pdf",
+            "en": "bill_of_materials.pdf"}.get(_idioma,
+                                               "lista_materiais.pdf")
+
+
+def _locais_do_html() -> list:
+    """Onde procurar o ListaMateriais.html, em ordem de preferência.
+
+    A extensão é UM arquivo .py: o HTML não vem junto quando ela é instalada
+    pelo catálogo. Então ele é procurado em vários lugares — o que dá certo
+    em cada forma de distribuição:
+
+    1. ao lado do ``hidraulica.py`` (clone do repositório, pasta de dev);
+    2. ao lado do repositório, em ``src/`` (layout do GitHub);
+    3. em **Documentos** (onde o usuário guardou o pacote baixado);
+    4. em **Downloads** (o navegador salva ali por padrão).
+    """
+    import os
+
+    aqui = os.path.dirname(os.path.abspath(__file__))
+    casa = os.path.expanduser("~")
+    return [
+        os.path.join(aqui, "ListaMateriais.html"),
+        os.path.join(aqui, "..", "ListaMateriais.html"),
+        os.path.join(aqui, "..", "src", "ListaMateriais.html"),
+        os.path.join(aqui, "..", "docs", "ListaMateriais.html"),
+        os.path.join(casa, "Documents", "ListaMateriais.html"),
+        os.path.join(casa, "OneDrive", "Documents", "ListaMateriais.html"),
+        os.path.join(casa, "Desktop", "ListaMateriais.html"),
+        os.path.join(casa, "Downloads", "ListaMateriais.html"),
+        os.path.join(casa, "OneDrive", "Downloads", "ListaMateriais.html"),
+    ]
+
+
+#: O ListaMateriais.html, EMBUTIDO na extensão (comprimido em zlib e em
+#: base64). A extensão é UM arquivo .py: quem instala pelo catálogo não
+#: recebe o HTML ao lado, e sem ele o pacote saía sem a página de
+#: orçamento. Agora ele é escrito na pasta do projeto junto com o JSON.
+HTML_EMBUTIDO_B64 = (
+    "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"
+    "P47T6bI="
+)
+
+
+def _html_embutido() -> str:
+    """O texto do ListaMateriais.html (descomprime o que está no fonte)."""
+    import base64
+    import zlib
+
+    try:
+        return zlib.decompress(
+            base64.b64decode(HTML_EMBUTIDO_B64)).decode("utf-8")
+    except Exception:  # noqa: BLE001
+        return ""
+
+
+def _escrever_html_embutido(pasta: str) -> str | None:
+    """Escreve o ListaMateriais.html na ``pasta``. Devolve o caminho.
+
+    É o caminho PRINCIPAL: o HTML viaja dentro da extensão, então o pacote
+    sai completo em qualquer máquina, instalada pelo catálogo ou não.
+    """
+    import os
+
+    texto = _html_embutido()
+    if not texto:
+        return None
+    os.makedirs(pasta, exist_ok=True)
+    destino = os.path.join(pasta, _nome_html())
+    # não reescreve à toa: só se o conteúdo mudou (o arquivo pode estar
+    # aberto no navegador, e reescrever sempre não acrescenta nada)
+    try:
+        if os.path.isfile(destino):
+            with open(destino, encoding="utf-8") as f:
+                if f.read() == texto:
+                    return destino
+    except Exception:  # noqa: BLE001
+        pass
+    with open(destino, "w", encoding="utf-8", newline="") as f:
+        f.write(texto)
+    return destino
+
+
 def _copiar_html(pasta: str) -> str | None:
-    """Copia o ListaMateriais.html (se existir) para a pasta dos dados."""
+    """Copia o ListaMateriais.html para a pasta dos dados.
+
+    Devolve o caminho copiado, ou ``None`` se o arquivo não foi encontrado
+    (o JSON/CSV e o PDF continuam valendo — o HTML é só a página de
+    orçamento; sem ele o usuário ainda abre o JSON à mão).
+    """
     import os
     import shutil
-    for origem in (os.path.join(os.path.expanduser("~"), "Documents",
-                                "ListaMateriais.html"),
-                   os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                "ListaMateriais.html")):
-        if os.path.exists(origem):
-            destino = os.path.join(pasta, "ListaMateriais.html")
-            if os.path.abspath(origem) != os.path.abspath(destino):
-                shutil.copy2(origem, destino)
+
+    destino = os.path.join(pasta, _nome_html())
+    for origem in _locais_do_html():
+        if not os.path.isfile(origem):
+            continue
+        if os.path.abspath(origem) == os.path.abspath(destino):
             return destino
+        shutil.copy2(origem, destino)
+        return destino
     return None
 
 
@@ -4872,17 +5563,16 @@ def _html_da_lista(dados: dict, totais: dict | None = None) -> str:
     import html as _h
 
     totais = totais or {}
-    sis_nome = {"AF": "Água fria", "AQ": "Água quente",
-                "EG": "Esgoto", "PL": "Água pluvial"}
-    cat_nome = {"tubo": "Tubos", "peca": "Conexões",
-                "registro": "Registros", "luva": "Luvas",
-                "transposicao": "Curvas de transposição",
-                "caixa": "Caixas"}
+    sis_nome = {k: nome_sistema(k) for k in ("AF", "AQ", "EG", "PL")}
+    cat_nome = {k: tr("cat_" + k) for k in
+                ("tubo", "peca", "registro", "luva", "transposicao", "caixa")}
     brl = lambda v: ("R$ " + f"{v:,.2f}".replace(",", "X")
                      .replace(".", ",").replace("X", "."))  # noqa: E731
 
     linhas = []
-    ordem = ["tubo", "peca", "registro", "luva"]
+    # A ORDEM inclui TODAS as categorias: sem «caixa» e «transposicao» aqui,
+    # o PDF simplesmente não as listava (a tela mostrava, o papel não).
+    ordem = ["tubo", "peca", "registro", "luva", "transposicao", "caixa"]
     por_cat: dict = {}
     for i in dados.get("itens") or []:
         por_cat.setdefault(i["categoria"], []).append(i)
@@ -4891,7 +5581,7 @@ def _html_da_lista(dados: dict, totais: dict | None = None) -> str:
         if cat not in por_cat:
             continue
         linhas.append(
-            f'<tr><td colspan="7" style="background:#eef3f7;font-weight:bold">'
+            f'<tr><td colspan="9" style="background:#eef3f7;font-weight:bold">'
             f'{cat_nome.get(cat, cat)}</td></tr>')
         for i in por_cat[cat]:
             pu = i.get("preco_unitario")
@@ -4910,11 +5600,11 @@ def _html_da_lista(dados: dict, totais: dict | None = None) -> str:
                 + "</td>"
                 f"<td align='center'>{_h.escape(str(i.get('unidade') or ''))}</td>"
                 f"<td align='right'>{barras or ''}</td>"
-                f"<td align='right'>{brl(pu) if pu else 'SEM PREÇO'}</td>"
+                f"<td align='right'>{brl(pu) if pu else tr('pdf_sem_preco')}</td>"
                 f"<td align='right'>{brl(tot) if tot else '—'}</td>"
                 "</tr>")
     linhas.append(
-        "<tr><td colspan='8' align='right'><b>TOTAL DE MATERIAIS</b></td>"
+        f"<tr><td colspan='8' align='right'><b>{tr('pdf_total')}</b></td>"
         f"<td align='right'><b>{brl(total_mat)}</b></td></tr>")
 
     extras = ""
@@ -4945,18 +5635,22 @@ def _html_da_lista(dados: dict, totais: dict | None = None) -> str:
  td{{padding:3pt;border-bottom:.5pt solid #e2e8ee;font-size:8pt}}
  h2{{font-size:10pt;margin:12pt 0 4pt}}
 </style></head><body>
-<h1>Lista de materiais hidráulicos</h1>
-<div class="sub">Obra: {_h.escape(str(dados.get('obra') or '—'))} ·
- Gerado em: {_h.escape(str(dados.get('gerado_em') or '—'))}</div>
+<h1>{tr('pdf_titulo')}</h1>
+<div class="sub">{tr('pdf_obra')}: {_h.escape(str(dados.get('obra') or '—'))} ·
+ {tr('pdf_gerado')}: {_h.escape(str(dados.get('gerado_em') or '—'))}</div>
 <table>
-<tr><th>Código</th><th>Descrição</th><th>Sist.</th><th>DN</th>
-<th>Qtd</th><th>Un</th><th>Barras 6m</th><th>Preço un.</th>
-<th>Total</th></tr>
+<tr><th>{tr('pdf_codigo')}</th><th>{tr('pdf_descricao')}</th>
+<th>{tr('pdf_sist')}</th><th>DN</th>
+<th>{tr('pdf_qtd')}</th><th>{tr('pdf_un')}</th><th>{tr('pdf_barras')}</th>
+<th>{tr('pdf_preco')}</th>
+<th>{tr('pdf_totalcol')}</th></tr>
 {''.join(linhas)}
 </table>
-{f"<h2>Resumo financeiro</h2><table>{extras}</table>" if extras else ""}
-{f"<h2>Por ramal</h2><table><tr><th>Ramal</th><th>Sist.</th><th>DN</th>"
- "<th>m</th><th>Barras</th><th>Peças</th></tr>" + ramais + "</table>"
+{f"<h2>{tr('pdf_resumo')}</h2><table>{extras}</table>" if extras else ""}
+{f"<h2>{tr('pdf_por_ramal')}</h2><table><tr><th>{tr('pdf_ramal')}</th>"
+ f"<th>{tr('pdf_sist')}</th><th>DN</th>"
+ f"<th>m</th><th>{tr('pdf_barras')}</th><th>{tr('pdf_pecas')}</th></tr>"
+ + ramais + "</table>"
  if ramais else ""}
 </body></html>"""
 
@@ -5376,6 +6070,29 @@ CAMADA_CAIXA = {
     "inspecao": "Esgoto · Caixas de inspeção",
 }
 
+#: O mesmo, por idioma — a camada é o que o usuário filtra na prancha.
+CAMADA_CAIXA_IDIOMA = {
+    "pt": CAMADA_CAIXA,
+    "es": {
+        "sifonada": "Desagüe · Cajas sifónicas",
+        "sifonada_giravel": "Desagüe · Cajas sifónicas",
+        "gordura": "Desagüe · Cajas de grasas",
+        "inspecao": "Desagüe · Cajas de inspección",
+    },
+    "en": {
+        "sifonada": "Drainage · Floor drain pits",
+        "sifonada_giravel": "Drainage · Floor drain pits",
+        "gordura": "Drainage · Grease traps",
+        "inspecao": "Drainage · Inspection pits",
+    },
+}
+
+
+def camada_caixa(tipo: str) -> str:
+    """O nome da camada da caixa, no idioma ativo."""
+    tab = CAMADA_CAIXA_IDIOMA.get(_idioma) or CAMADA_CAIXA_IDIOMA["pt"]
+    return tab.get(tipo, tab.get("sifonada", "Esgoto"))
+
 #: Folga do BOCAL das caixas: o diâmetro do bocal em relação ao tubo.
 #: 1,12 = o bocal é 12% maior, para «abraçar» a tubulação que chega (é a
 #: mesma ideia do soquete das conexões).
@@ -5428,7 +6145,7 @@ def _ponto_no_eixo(scene, ponto, tol: float = 0.40):
 
 def _garantir_camada_caixa(scene, tipo: str) -> str | None:
     """A camada do tipo de caixa (cria se não existir)."""
-    nome = CAMADA_CAIXA.get(tipo)
+    nome = camada_caixa(tipo)
     if not nome:
         return _garantir_camada(scene, "EG")
     try:
@@ -5583,7 +6300,7 @@ def inserir_caixa(viewport, tipo: str, bitola: str, centro, ramais=None):
         mesh = gerar_caixa(tipo, bitola, C)
         if not mesh.faces:
             return
-        nome = f"{CAIXAS[tipo]['nome']} {bitola}"
+        nome = f"{nome_caixa(tipo)} {bitola}"
         g = Group(mesh, name=nome)
         g.ext = {KEY: {"caixa": {
             "tipo": tipo, "bitola": bitola,
@@ -5874,7 +6591,7 @@ def inserir_transposicao(viewport, grupo, ponto, dn=None, desnivel=None,
             "versao": 1}]
         grupo.ext = {KEY: novo_ext}
         mesh = gerar_curva_transposicao(q, u, dn_reg, lado=lado)
-        g = Group(mesh, name=f"Curva de transposição DN{dn_reg} · "
+        g = Group(mesh, name=f"{nome_peca('transposicao')} DN{dn_reg} · "
                              f"{d.get('ramal') or grupo.name}")
         g.ext = {KEY: {"transposicao": {
             "dn": dn_reg, "no": _tu(q), "dir": [u.x(), u.y(), u.z()],
@@ -5890,7 +6607,7 @@ def inserir_transposicao(viewport, grupo, ponto, dn=None, desnivel=None,
             pass
         try:
             g.ifc = {"class": "IfcPipeFitting",
-                     "name": f"Curva de transposição DN{dn_reg}"}
+                     "name": f"{nome_peca('transposicao')} DN{dn_reg}"}
         except Exception:  # noqa: BLE001
             pass
         try:
@@ -6167,13 +6884,15 @@ def _eh_aresta(obj) -> bool:
 
 
 def _nome_ramal(scene, sis: str) -> str:
-    """O próximo nome de ramal livre, no padrão do projeto AF.igz.
+    """O próximo nome de ramal livre, no IDIOMA ativo.
 
-    O ``Hidráulica.txt`` nomeia os ramais «Ramal 1»…«Ramal 6», e a entrada
-    pela rua é «Ramal rua». Seguimos isso: o ramal se chama só «Ramal N» — o
-    sistema já está na camada e nos dados. Nomes dados à mão pelo usuário
-    (que não sejam «Ramal N») não são reaproveitados.
+    O sistema já está na camada e nos dados, então o ramal se chama
+    «Ramal 1» / «Ramal 1» (es: «Ramal 1») / «Run 1». O nome vai para a
+    árvore do IngeTrazo e para o orçamento — um usuário em inglês não deve
+    ver «Ramal 3» no projeto dele.
     """
+    prefixo = {"pt": "Ramal", "es": "Ramal", "en": "Run"}.get(_idioma,
+                                                              "Ramal")
     usados = set()
     try:
         for g in scene.groups:
@@ -6185,9 +6904,9 @@ def _nome_ramal(scene, sis: str) -> str:
     except Exception:  # noqa: BLE001 — host sem grupos
         pass
     n = 1
-    while f"Ramal {n}" in usados:
+    while f"{prefixo} {n}" in usados:
         n += 1
-    return f"Ramal {n}"
+    return f"{prefixo} {n}"
 
 
 def tubular_sobre_linhas(viewport, sis: str, dn: int, arestas=None):
@@ -6216,13 +6935,12 @@ def tubular_sobre_linhas(viewport, sis: str, dn: int, arestas=None):
     arestas = [e for e in arestas
                if _eh_aresta(e) and not getattr(e, "faces", None)]
     if not arestas:
-        _flash(viewport, "Selecione as LINHAS de apoio (linhas soltas, sem "
-                         "face). Bordas de face não servem como eixo.")
+        _flash(viewport, tr("m_selecione_linhas"))
         return []
 
     componentes = _cadeias(arestas)
     if not componentes:
-        _flash(viewport, "As linhas selecionadas não formam nenhum ramal.")
+        _flash(viewport, tr("m_sem_ramal"))
         return []
 
     feitos = []
@@ -6245,7 +6963,7 @@ def tubular_sobre_linhas(viewport, sis: str, dn: int, arestas=None):
             # O nome curto do ramal («Ramal 3») fica nos dados e na camada;
             # o do grupo leva o sistema na frente, porque no Browser, lado a
             # lado com o esgoto, um «Ramal 3» solto não diz de que sistema é.
-            rotulo = f"{SISTEMAS[sis]['nome']} · {ramal}"
+            rotulo = f"{nome_sistema(sis)} · {ramal}"
             # UM GRUPO por ramal, com a geometria DIRETO nele.
             #
             # Não usar ``container.adopt([tubo])``: o ``adopt`` garante que
@@ -6296,7 +7014,7 @@ def tubular_sobre_linhas(viewport, sis: str, dn: int, arestas=None):
             nomes += f" e mais {len(feitos) - 4}"
         _flash(vp, f"{len(feitos)} ramal(is) — {total:.2f} m: {nomes}")
     else:
-        _flash(vp, "Nenhum tubo criado: as linhas não formam caminho.")
+        _flash(vp, tr("m_nenhum_tubo"))
     return feitos
 
 
@@ -6326,7 +7044,7 @@ def criar_tubo(viewport, nos, sis: str, dn: int):
         if not mesh.faces:
             return
         ramal = _nome_ramal(scene, sis)
-        rotulo = f"{SISTEMAS[sis]['nome']} · {ramal}"
+        rotulo = f"{nome_sistema(sis)} · {ramal}"
         g = Group(mesh, name=f"{rotulo} — DN{dn}")
         g.ext = {KEY: {"sistema": sis, "dn": int(dn),
                        "nos": [list(n) for n in nos],
@@ -6474,11 +7192,21 @@ class HidraulicaPanel(QWidget):
     def __init__(self, app) -> None:
         super().__init__()
         self.app = app
+        # O painel é MONTADO de novo quando o idioma muda (`_reconstruir`):
+        # os textos aparecem na construção, então trocar só a variável de
+        # idioma não mudava nada na tela.
+        outer = QVBoxLayout(self)
+        outer.setContentsMargins(0, 0, 0, 0)
+        self._outer = outer
+        self._montar()
+        _Estado.painel = self
+
+    def _montar(self) -> None:
+        """Cria o conteúdo do painel no idioma ativo."""
+        app = self.app
         # Todo o conteúdo vai dentro de uma área com ROLAGEM: sem ela, quando
         # a lista de tubos/juntas cresce, os botões de baixo ficam fora da
         # área visível e não há como alcançá-los.
-        outer = QVBoxLayout(self)
-        outer.setContentsMargins(0, 0, 0, 0)
         self.scroll = QScrollArea()
         self.scroll.setWidgetResizable(True)
         self.scroll.setFrameShape(QFrame.NoFrame)
@@ -6486,7 +7214,7 @@ class HidraulicaPanel(QWidget):
         lay = QVBoxLayout(holder)
         lay.setContentsMargins(10, 10, 10, 10)
         self.scroll.setWidget(holder)
-        outer.addWidget(self.scroll)
+        self._outer.addWidget(self.scroll)
 
         # Título
         titulo = QLabel(tr("titulo", versao=VERSAO))
@@ -6495,18 +7223,26 @@ class HidraulicaPanel(QWidget):
         titulo.setFont(f)
         lay.addWidget(titulo)
 
+        # ===== IDIOMA =====
+        # O IngeTrazo manda (é o idioma dele), mas aqui dá para trocar sem
+        # reiniciar — útil para quem quer ver a planta no idioma do cliente.
+        linha_idioma = QHBoxLayout()
+        linha_idioma.addWidget(QLabel(tr("idioma")))
+        self.cmb_idioma = QComboBox()
+        for cod, nome in (("pt", "Português"), ("es", "Español"),
+                          ("en", "English")):
+            self.cmb_idioma.addItem(nome, cod)
+        self.cmb_idioma.setToolTip(tr("idioma_dica"))
+        i = self.cmb_idioma.findData(_idioma)
+        if i >= 0:
+            self.cmb_idioma.setCurrentIndex(i)
+        self.cmb_idioma.currentIndexChanged.connect(
+            lambda: self._reconstruir(self.cmb_idioma.currentData()))
+        linha_idioma.addWidget(self.cmb_idioma, 1)
+        lay.addLayout(linha_idioma)
+
         # ===== INSTRUÇÕES (no alto: é o que se lê primeiro) =====
-        self.guia = QLabel(
-            "COMO PROCEDER\n"
-            "1. Desenhe as LINHAS de eixo do ramal (ferramenta Linha) — elas "
-            "são o caminho da tubulação. Uma linha contínua = um ramal.\n"
-            "2. Selecione as linhas na viewport (ou no navegador) e clique em "
-            "«Tubular linhas selecionadas». Cada caminho vira um grupo "
-            "«Sistema · Ramal N», com camada e IFC próprios.\n"
-            "3. As conexões são DETECTADAS pelos ângulos do eixo e criadas "
-            "dentro do grupo do ramal com «Materializar juntas».\n"
-            "4. Para a lista de materiais, use «Salvar lista» (JSON/CSV) ou "
-            "«Gerar PDF» — os arquivos vão para a pasta do .igz.")
+        self.guia = QLabel(tr("guia"))
         self.guia.setWordWrap(True)
         self.guia.setStyleSheet(
             "QLabel { background:#f3f6f9; border:1px solid #d8e0e8;"
@@ -6667,7 +7403,7 @@ class HidraulicaPanel(QWidget):
             # opção a mais na tela).
             if k == "sifonada_giravel":
                 continue
-            self.cmb_caixa_tipo.addItem(v["nome"], k)
+            self.cmb_caixa_tipo.addItem(nome_caixa(k), k)
         self.cmb_caixa_tipo.currentIndexChanged.connect(
             self._trocar_tipo_caixa)
         lay_p.addWidget(self.cmb_caixa_tipo)
@@ -6681,8 +7417,7 @@ class HidraulicaPanel(QWidget):
 
         self.bt_caixa = QPushButton(tr("bt_caixa"))
         self.bt_caixa.setToolTip(
-            "Clique no ponto da caixa, ou sobre um círculo desenhado: o "
-            "diâmetro do círculo vira a bitola da caixa.")
+            tr("m_caixa_clique"))
         self.bt_caixa.clicked.connect(lambda: self._inserir_caixa())
         lay_p.addWidget(self.bt_caixa)
         lay.addWidget(secao_p)
@@ -6743,6 +7478,60 @@ class HidraulicaPanel(QWidget):
         lay.addWidget(secao_r)
 
         lay.addStretch(1)
+        self.refresh()
+
+    def _reconstruir(self, novo_idioma: str | None = None) -> None:
+        """Recria o painel no idioma pedido (ou no do IngeTrazo).
+
+        Os TEXTOS aparecem na construção do painel, então trocar só uma
+        variável não muda nada na tela — é preciso montar de novo. O estado
+        (sistema, DN, tipo de registro, bitola...) é guardado antes e
+        devolvido depois, para a troca de idioma não mexer no que o usuário
+        estava fazendo.
+        """
+        alvo = novo_idioma or _ler_idioma_do_host(self.app)
+        definir_idioma(alvo)
+        # guarda o estado dos controles
+        def _dado(cmb):
+            try:
+                return cmb.currentData() if cmb is not None else None
+            except Exception:  # noqa: BLE001
+                return None
+        estado = {k: _dado(getattr(self, k, None)) for k in (
+            "cmb", "dn", "cmb_reg", "cmb_lado", "cmb_acab", "cmb_fix",
+            "cmb_bif", "cmb_transp", "cmb_transp_lado",
+            "cmb_caixa_tipo", "cmb_caixa_bitola")}
+        # apaga o conteúdo antigo
+        try:
+            while self._outer.count():
+                item = self._outer.takeAt(0)
+                w = item.widget()
+                if w is not None:
+                    w.setParent(None)
+                    w.deleteLater()
+        except Exception:  # noqa: BLE001
+            pass
+        self._montar()
+        # devolve o estado
+        for nome, valor in estado.items():
+            cmb = getattr(self, nome, None)
+            if cmb is None or valor is None:
+                continue
+            try:
+                i = cmb.findData(valor)
+                if i >= 0:
+                    cmb.setCurrentIndex(i)
+            except Exception:  # noqa: BLE001
+                pass
+        # as bitolas da caixa dependem do tipo: recarrega depois de tudo
+        try:
+            self._trocar_tipo_caixa()
+            if estado.get("cmb_caixa_bitola") is not None:
+                i = self.cmb_caixa_bitola.findData(estado["cmb_caixa_bitola"])
+                if i >= 0:
+                    self.cmb_caixa_bitola.setCurrentIndex(i)
+        except Exception:  # noqa: BLE001
+            pass
         self.refresh()
 
     # ---- opções -------------------------------------------------------------
@@ -6862,13 +7651,12 @@ class HidraulicaPanel(QWidget):
                     f"{', '.join(nomes)}")
             else:
                 self.mostrar_dica(
-                    "Selecione um ou mais grupos de ramal no navegador para "
-                    "alterar sistema e DN.")
+                    tr("m_selecione_ramal"))
             return
         sis = self.cmb.currentData()
         dn = self.dn.currentData()
         if sis is None or dn is None:
-            self.mostrar_dica("Escolha sistema e DN antes de aplicar.")
+            self.mostrar_dica(tr("m_escolha_sis_dn"))
             return
         sis = str(sis)
         dn = int(dn)
@@ -7046,7 +7834,7 @@ class HidraulicaPanel(QWidget):
                 p = c.ext[KEY]["peca"]
                 no = p.get("no") or (0, 0, 0)
                 rotulos.append(
-                    f"{PECAS_NOMES.get(p.get('tipo'), p.get('tipo'))} "
+                    f"{nome_peca(p.get('tipo'))} "
                     f"DN{p.get('dn')} ({no[0]:.2f}, {no[1]:.2f}, {no[2]:.2f})")
             escolha, ok = QInputDialog.getItem(
                 self.app.window, "Qual peça?", "Peça deste ramal:",
@@ -7061,7 +7849,7 @@ class HidraulicaPanel(QWidget):
         if not alts:
             self.mostrar_dica(
                 f"Nenhuma alternativa no catálogo para "
-                f"{PECAS_NOMES.get(d.get('tipo'), d.get('tipo'))} DN{d.get('dn')}.")
+                f"{nome_peca(d.get('tipo'))} DN{d.get('dn')}.")
             return
         dlg = QDialog(self.app.window)
         dlg.setWindowTitle("Alternativas da peça")
@@ -7104,8 +7892,7 @@ class HidraulicaPanel(QWidget):
             return
         if not juntas:
             self.mostrar_dica(
-                "Nenhuma junta nova — as juntas existentes já estão materializadas. "
-                "Para refazer todas, use «Regenerar peças».")
+                tr("m_sem_juntas_novas"))
             return
         # Nomes curtos dos ramais selecionados (grupo, peça ou qualquer objeto
         # com ext.hidraulica.ramal).
@@ -7116,15 +7903,14 @@ class HidraulicaPanel(QWidget):
                                 for r in (j.get("ramais") or []))]
             if not filtradas:
                 self.mostrar_dica(
-                    f"A seleção não tem juntas novas (há {len(juntas)} no documento). "
-                    f"Selecione o grupo do ramal ou nada (para todas).")
+                    tr("m_sel_sem_juntas", n=len(juntas)))
                 return
             juntas = filtradas
         feitos = materializar_juntas(self.app.viewport, juntas)
         faltando = [j for j in juntas if not j.get("catalogo")]
         if faltando:
             dns = sorted({j.get("dn") for j in faltando})
-            tipos = sorted({PECAS_NOMES.get(j["tipo"], j["tipo"])
+            tipos = sorted({nome_peca(j["tipo"])
                             for j in faltando})
             self.mostrar_dica(
                 f"{len(feitos)} peça(s) criada(s). {len(faltando)} junta(s) "
@@ -7132,7 +7918,7 @@ class HidraulicaPanel(QWidget):
                 f"{'/'.join(str(d) for d in dns)}. Acrescente a peça em "
                 f"CATALOGO (tipo, bitola, sistema) e use «Regenerar peças».")
         elif feitos:
-            self.mostrar_dica(f"{len(feitos)} peça(s) criada(s).")
+            self.mostrar_dica(tr("m_pecas_criadas", n=len(feitos)))
         self.refresh()
 
     def _mostrar_juntas(self, juntas) -> None:
@@ -7142,7 +7928,7 @@ class HidraulicaPanel(QWidget):
             return
         linhas = []
         for j in juntas:
-            nome = PECAS_NOMES.get(j["tipo"], j["tipo"])
+            nome = nome_peca(j["tipo"])
             if j.get("dn_jusante") and j["dn_jusante"] != j.get("dn"):
                 bitola = f"DN{j['dn']}→DN{j['dn_jusante']}"
             else:
@@ -7168,14 +7954,14 @@ class HidraulicaPanel(QWidget):
             for cod in ordem:
                 q = pecas.get(cod)
                 if q:
-                    linhas.append(f"• {PECAS_NOMES.get(cod, cod)}: {q} un")
+                    linhas.append(f"• {nome_peca(cod)}: {q} un")
             self.pecas.setText("\n".join(linhas) if linhas else
                                str(pecas))
         # Detalhe: por ramal, e os encontros que geraram tê.
         det = []
         pr = r.get("por_ramal") or {}
         for ramal in sorted(pr):
-            partes = [f"{PECAS_NOMES.get(c, c)} {q}"
+            partes = [f"{nome_peca(c)} {q}"
                       for c, q in sorted(pr[ramal].items())]
             det.append(f"{ramal}: " + ", ".join(partes))
         enc = r.get("encontros") or []
@@ -7263,11 +8049,11 @@ class InserirRegistroTool(Tool):
     """Clique no eixo de um ramal para inserir um registro (válvula)."""
 
     name = "Inserir registro"
-    description = "Clique no eixo. «Lado da manopla» gira a manopla em 90°."
+    description = tr("m_registro_lado")
     uses_snap = True
 
     def on_activate(self, viewport):
-        viewport.flash_status("Clique no eixo. «Lado da manopla» gira a manopla em 90°.", 3000)
+        viewport.flash_status(tr("m_registro_lado"), 3000)
 
     def on_deactivate(self, viewport):
         _Estado.registro_hover = None
@@ -7298,7 +8084,7 @@ class InserirRegistroTool(Tool):
         ponto = (p.x(), p.y(), p.z())
         g = _ramal_do_ponto(vp.scene, ponto)
         if g is None:
-            _flash(vp, "Clique mais perto do eixo de um ramal (até 15 cm).")
+            _flash(vp, tr("m_clique_eixo"))
             return
         inserir_registro(vp, g, ponto, _Estado.registro_tipo,
                          lado=_Estado.registro_lado,
@@ -7388,13 +8174,12 @@ class InserirTransposicaoTool(Tool):
     """Clique no eixo de um ramal para inserir uma CURVA DE TRANSPOSIÇÃO."""
 
     name = "Inserir curva de transposição"
-    description = "Clique no eixo. A curva faz o «pulo» (desvio) no trecho."
+    description = tr("m_transp_clique")
     uses_snap = True
 
     def on_activate(self, viewport):
         viewport.flash_status(
-            "Clique no eixo de um ramal para inserir a curva de "
-            "transposição.", 3000)
+            tr("m_transp_clique"), 3000)
 
     def on_deactivate(self, viewport):
         _Estado.transp_hover = None
@@ -7428,7 +8213,7 @@ class InserirTransposicaoTool(Tool):
         ponto = (p.x(), p.y(), p.z())
         g = _ramal_do_ponto(vp.scene, ponto)
         if g is None:
-            _flash(vp, "Clique mais perto do eixo de um ramal (até 15 cm).")
+            _flash(vp, tr("m_clique_eixo"))
             return
         dn = None
         painel = _painel_atual()
@@ -7436,7 +8221,7 @@ class InserirTransposicaoTool(Tool):
             dn = painel.cmb_transp.currentData()
         novo = inserir_transposicao(vp, g, ponto, dn=dn, lado=self._lado())
         if novo is None:
-            _flash(vp, "Trecho curto demais para a curva de transposição.")
+            _flash(vp, tr("m_transp_curto"))
             return
         _flash(vp, f"{novo.name} inserida.")
         if painel is not None:
@@ -7464,6 +8249,7 @@ def setup(app) -> None:
     NOMES_PECA["pt"] = dict(PECAS_NOMES)
     NOMES_REGISTRO["pt"] = dict(REGISTROS_NOMES)
     NOMES_LUVA["pt"] = dict(LUVA_NOMES)
+    NOMES_CAIXA["pt"] = {k: v.get("nome", k) for k, v in CAIXAS.items()}
     # idioma do IngeTrazo, se ele expuser um; senão fica em português
     definir_idioma(_ler_idioma_do_host(app))
     _normalizar_catalogo()
@@ -7481,17 +8267,28 @@ def setup(app) -> None:
 
 
 def _salvar_lista(app) -> None:
+    import os
+
     try:
         caminho = salvar_schedule(app.viewport, app=app)
     except Exception as exc:  # noqa: BLE001
         painel = _painel_atual()
         if painel is not None:
-            painel.mostrar_dica(f"Não consegui salvar a lista: {exc}")
+            painel.mostrar_dica(tr("m_erro_salvar", erro=exc))
         return
+    pasta = os.path.dirname(caminho)
+    html = os.path.join(pasta, _nome_html())
+    existe_html = os.path.isfile(html)
     painel = _painel_atual()
     if painel is not None:
-        painel.mostrar_dica(f"Lista salva em {caminho}")
-    _flash(app.viewport, f"Lista de materiais: {caminho}")
+        # O usuário precisa saber O QUE foi gravado. Antes, quando o HTML
+        # não era achado, a cópia falhava em silêncio e o pacote saía
+        # incompleto sem ninguém perceber.
+        if existe_html:
+            painel.mostrar_dica(tr("m_lista_completa", pasta=pasta))
+        else:
+            painel.mostrar_dica(tr("m_lista_sem_html", pasta=pasta))
+    _flash(app.viewport, tr("m_lista_salva", caminho=caminho))
 
 
 def _salvar_pdf(app) -> None:
@@ -7502,16 +8299,16 @@ def _salvar_pdf(app) -> None:
         jsonv = salvar_schedule(app.viewport, app=app)
         pasta = os.path.dirname(jsonv)
         caminho = salvar_pdf_lista(app.viewport,
-                                   os.path.join(pasta, "lista_materiais.pdf"))
+                                   os.path.join(pasta, _nome_pdf()))
     except Exception as exc:  # noqa: BLE001
         painel = _painel_atual()
         if painel is not None:
-            painel.mostrar_dica(f"Não consegui gerar o PDF: {exc}")
+            painel.mostrar_dica(tr("m_erro_pdf", erro=exc))
         return
     painel = _painel_atual()
     if painel is not None:
-        painel.mostrar_dica(f"PDF salvo em {caminho}")
-    _flash(app.viewport, f"PDF: {caminho}")
+        painel.mostrar_dica(tr("m_pdf_salvo", caminho=caminho))
+    _flash(app.viewport, tr("m_pdf", caminho=caminho))
 
 
 def _abrir_painel(app):
