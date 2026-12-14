@@ -27,6 +27,11 @@ Versionamento semântico [SemVer](https://semver.org/lang/pt-BR/).
   embutido no `.py` → instalado no PC) e o `.py` entre trabalho e
   instalado. `--corrigir` faz os dois últimos. Integrado ao `publicar.py`
   como passo 1 — ele **recusa publicar** com estágio defasado.
+- **CSV de cotação serve para reimportar.** Ganhou `PrecoAtual` e `Origem`,
+  com as **estimativas primeiro** (é o que precisa de cotação). O leitor
+  agora localiza as colunas **pelo cabeçalho**, então o mesmo arquivo que
+  se baixa, se preenche e se devolve é aceito — antes, reimportar a lista
+  de cotação lia a **descrição** como preço.
 
 ### Nota sobre a origem dos preços
 Três origens, e o usuário precisa distinguir:

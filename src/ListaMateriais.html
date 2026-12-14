@@ -561,14 +561,26 @@ function aplicarPrecos(obj){
 
 function lerCsvPrecos(texto){
   const linhas = texto.split(/\r?\n/).filter(l=>l.trim());
+  if(!linhas.length) return {};
+  // O CABEÇALHO diz onde está cada coisa. Aceita os dois formatos que a
+  // extensão gera:
+  //   modelo de preços : Codigo;Preco;Origem
+  //   lista de cotação : Codigo;Descricao;...;Quantidade;PrecoAtual;Origem
+  // Sem isto, reimportar a lista de cotação (que o usuário preenche e
+  // devolve) lia a DESCRIÇÃO como preço.
+  const cab = linhas[0].split(/[;,]/).map(s=>s.trim().toLowerCase());
+  let iCod = cab.indexOf("codigo");
+  let iPre = cab.findIndex(h=>/^pre[cç]o(atual|novo)?$/.test(h));
+  let iOri = cab.indexOf("origem");
+  if(iCod < 0 || iPre < 0){ iCod = 0; iPre = 1; iOri = 2; }  // sem cabeçalho
   const obj = {};
   for(let i=1;i<linhas.length;i++){
     const c = linhas[i].split(/[;,]/);
-    if(c.length<2) continue;
-    const cod = c[0].trim();
-    const v = Number(String(c[1]).replace(",","."));
-    if(cod && !isNaN(v)) obj[cod] = {valor:v,
-      origem:(c[2]||"planilha").trim()};
+    const cod = (c[iCod]||"").trim();
+    const bruto = String(c[iPre]||"").trim();
+    const v = Number(bruto.replace(",","."));
+    if(cod && bruto!=="" && !isNaN(v))
+      obj[cod] = {valor:v, origem:(c[iOri]||"planilha").trim()};
   }
   return obj;
 }
@@ -598,10 +610,25 @@ for(const id of ["mo","bdi","frete"]){
 document.getElementById("bImprimir").onclick = ()=>window.print();
 document.getElementById("bCotacao").onclick = ()=>{
   if(!DADOS) return;
-  const linhas = ["Codigo;Descricao;Sistema;DN;Unidade;Quantidade"];
-  for(const i of DADOS.itens)
+  // A ORIGEM vai no CSV, e as estimativas vêm PRIMEIRO: quem vai cotar
+  // precisa saber o que é «estimativa» (prioridade) e o que já é
+  // composição oficial (só conferir). A coluna PrecoAtual é reimportável —
+  // o usuário preenche e devolve pelo campo «2. Preços».
+  const linhas = ["Codigo;Descricao;Sistema;DN;Unidade;Quantidade;"
+                  + "PrecoAtual;Origem"];
+  const preliminar = (o)=>/estim|confirmar|^nc$|^—$/i.test(o||"");
+  const itens = [...DADOS.itens].sort((a,b)=>{
+    const pa = precoDe(a.codigo), pb = precoDe(b.codigo);
+    const ra = preliminar(pa.origem) ? 0 : 1;
+    const rb = preliminar(pb.origem) ? 0 : 1;
+    return ra - rb || String(a.codigo).localeCompare(String(b.codigo));
+  });
+  for(const i of itens){
+    const p = precoDe(i.codigo);
     linhas.push([i.codigo,i.descricao,i.sistema,i.dn,i.unidade,
-                 i.quantidade].join(";"));
+                 i.quantidade, p.valor!=null?p.valor.toFixed(2):"",
+                 p.origem||""].join(";"));
+  }
   baixar("cotacao_hidraulica.csv", "\uFEFF"+linhas.join("\n"));
 };
 document.getElementById("bCsvPrecos").onclick = ()=>{
