@@ -1,5 +1,5 @@
 id = "hidraulica"
-version = "3.9"
+version = "3.11"
 author = "Alexandre Monteiro Silva"
 author_url = "https://github.com/lexmonteiroGM"
 
@@ -7,9 +7,9 @@ license = "GPL-3.0-or-later"
 
 repository = "https://github.com/lexmonteiroGM/ingetrazo-hidraulica"
 
-download = "https://raw.githubusercontent.com/lexmonteiroGM/ingetrazo-hidraulica/v3.9/src/hidraulica.py"
+download = "https://raw.githubusercontent.com/lexmonteiroGM/ingetrazo-hidraulica/v3.11/src/hidraulica.py"
 
-sha256 = "f41674d6ee691243e5cb9c5962a6f8d142fd5017ee3a6a99bef1623812e7164f"
+sha256 = "PENDENTE_CALCULAR_APOS_O_PUSH"
 
 ingetrazo = "0.6.4.2"
 

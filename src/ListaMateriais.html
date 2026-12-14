@@ -447,11 +447,15 @@ function render(){
   for(const i of itens) mapaCod[i.codigo] = i;
   for(const r of (DADOS.por_ramal||[])){
     let val = 0;
+    // A QUANTIDADE É A DO RAMAL, não a do orçamento inteiro.
+    // `r.pecas` é {codigo: qtd_naquele_ramal}; `it.quantidade` é o total
+    // global. Usar totaisItem(it) somava o preço de TODAS as peças do
+    // orçamento em CADA ramal — e o total por ramal ficava maior que o
+    // total do orçamento (o erro que o usuário viu).
     for(const cod in (r.pecas||{})){
-      const it = mapaCod[cod];
-      if(!it) continue;
-      const t = totaisItem(it);
-      if(t.total!=null) val += t.total;
+      const q = n(r.pecas[cod]) || 0;
+      const p = precoDe(cod).valor;
+      if(p!=null) val += q * p;
     }
     const tuboItem = itens.find(i=>i.categoria==="tubo"
       && i.sistema===r.sistema && i.dn===r.dn);

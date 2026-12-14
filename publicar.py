@@ -40,13 +40,18 @@ def main():
         return 1
     versao = sys.argv[1]
 
-    # 1 — o embutido está em dia?
-    passo(1, "HTML embutido em dia")
-    r = subprocess.run([sys.executable, "sincronizar_html.py", "--check"],
+    # 1 — os TRÊS estágios do HTML estão em dia?
+    #    fonte -> embutido no .py -> instalado no PC. Publicar com o
+    #    estágio 3 velho fez o usuário reportar duas vezes o mesmo bug.
+    passo(1, "HTML sincronizado nos três estágios")
+    r = subprocess.run([sys.executable, "verificar_estagios.py"],
                        cwd=RAIZ, capture_output=True, text=True)
-    print("      " + (r.stdout.strip() or r.stderr.strip()))
+    for linha in (r.stdout or r.stderr).strip().splitlines():
+        if "estágio" in linha or "NAO" in linha or "OK —" in linha \
+                or "PENDENTE" in linha:
+            print("      " + linha.strip())
     if r.returncode != 0:
-        falhar("rode `python sincronizar_html.py` antes de publicar")
+        falhar("rode `python verificar_estagios.py --corrigir`")
 
     # 2 — sintaxe
     passo(2, "sintaxe")

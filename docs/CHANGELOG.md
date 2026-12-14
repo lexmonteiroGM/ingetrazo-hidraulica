@@ -3,6 +3,40 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 Versionamento semântico [SemVer](https://semver.org/lang/pt-BR/).
 
+## [3.11] — 2026-12-14
+
+### Corrigido
+- **Registros saíam SEM PREÇO e ficavam fora do orçamento.** O código
+  gerado é `registro-<tipo>` (sem o DN), que nunca existe no `CATALOGO` — o
+  registro é detectado do eixo, não é item de catálogo. Faltava o ramo de
+  busca em `lista_de_materiais`. Agora há `PRECO_REGISTRO` indexado por
+  **(tipo, DN)**. Num projeto real, R$ 290,00 de um registro de gaveta × 5
+  não estavam entrando no total.
+- **«Total por ramal» maior que «Materiais»** no HTML. O laço usava
+  `totaisItem(it)`, que multiplica `it.quantidade` — o total **da obra** —
+  somando o preço de TODAS as peças do orçamento em **cada** ramal. Agora
+  usa `r.pecas[cod]`, a quantidade **daquele** ramal. Com MO = BDI =
+  frete = 0, a soma dos ramais passou a bater exatamente com o total de
+  materiais.
+
+### Adicionado
+- **27 preços cotados** pelo usuário (origem «cotação 12/2026»): curva 135°,
+  joelhos com visita e com bucha, tês e Ys de DN150, 8 tês e 11 Ys com
+  redução. Zero itens «NC» no catálogo.
+- **`verificar_estagios.py`**: confere o HTML nos **três** estágios (fonte →
+  embutido no `.py` → instalado no PC) e o `.py` entre trabalho e
+  instalado. `--corrigir` faz os dois últimos. Integrado ao `publicar.py`
+  como passo 1 — ele **recusa publicar** com estágio defasado.
+
+### Nota sobre a origem dos preços
+Três origens, e o usuário precisa distinguir:
+
+| Origem | Itens | Significa |
+|---|---|---|
+| `SINAPI SP Out/2026` | 94 | composição oficial |
+| `cotação 12/2026` | 27 | cotação do usuário |
+| `estimativa` / `a confirmar` | 22 | faixa de mercado, **não** cotação |
+
 ## [3.10] — 2026-12-12
 
 ### Corrigido

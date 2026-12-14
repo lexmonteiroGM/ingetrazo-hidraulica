@@ -188,7 +188,18 @@ detecção de juntas, geometria, catálogo, regras e lista de materiais.
 - plantas baixas e isométricas **anotadas** — ainda não;
 - verificação de **colisão** entre tubos — só visual;
 - avisos da NBR 5626 (pressão, ventilação) — parciais;
-- muitos preços marcados `NC` — **confira antes de entregar ao cliente**;
+- **preços de duas naturezas** — 121 são composição SINAPI ou cotação do
+  autor; **50 são estimativa** (faixa de mercado), e a lista **diz a origem
+  de cada um**. Confira antes de entregar ao cliente:
+
+  | Origem | Itens | Onde |
+  |---|---|---|
+  | `SINAPI SP Out/2026` | 94 | catalogo |
+  | `cotação 12/2026` | 27 | catalogo |
+  | `estimativa` | 10 | caixas |
+  | `estimativa` | 18 | registros (tipo × DN) |
+  | `a confirmar` | 22 | reduções, buchas, luvas de redução |
+
 - IFC limitado às 16 classes que o IngeTrazo exporta.
 
 **Esta extensão não substitui o projeto de um engenheiro responsável.**
