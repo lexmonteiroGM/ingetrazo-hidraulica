@@ -11,8 +11,11 @@ Passos, na ordem — para no primeiro que falhar:
   3. bateria de testes (procura/copia = tests/test_puro.py)
   4. bomba a VERSAO e copia src/ e tests/ para o repositório
   5. commit, push e etiqueta
+  6. o sha256 da ficha, calculado do arquivo BAIXADO (não do disco)
 
 O passo 1 é o que mais se esquece: rode `sincronizar_html.py` antes.
+O passo 6 existe porque o `.py` no disco tem CRLF e o blob servido tem LF:
+os dois hashes diferem e a ficha leva o do download.
 """
 import io
 import os
@@ -27,7 +30,7 @@ REPO = RAIZ / "repo-ithub"
 
 
 def passo(n, texto):
-    print(f"[{n}/5] {texto}")
+    print(f"[{n}/6] {texto}")
 
 
 def falhar(msg):
@@ -116,9 +119,9 @@ def main():
                 ("ListaMateriais.html", "src/ListaMateriais.html"),
                 ("tests/test_puro.py", "tests/test_puro.py")):
         origem = RAIZ / par[0]
-        destino = REPO / par[1]
-        destino.parent.mkdir(parents=True, exist_ok=True)
-        destino.write_bytes(origem.read_bytes())
+        alvo = REPO / par[1]
+        alvo.parent.mkdir(parents=True, exist_ok=True)
+        alvo.write_bytes(origem.read_bytes())
     print(f"      VERSAO = \"{versao}\" e arquivos copiados")
 
     # 5 — commit, push e etiqueta
@@ -144,12 +147,40 @@ def main():
             print("      " + (r.stderr.strip() or r.stdout.strip())[:300])
             falhar(" ".join(c))
 
-    print(f"\nOK — v{versao} publicada.")
-    print("Falta o catálogo: confira o sha256 com")
-    print("  python -c \"import hashlib,urllib.request as u;"
-          f"print(hashlib.sha256(u.urlopen('https://raw.githubusercontent.com/"
-          f"lexmonteiroGM/ingetrazo-hidraulica/v{versao}/src/hidraulica.py')"
-          ".read()).hexdigest())\"")
+    # 6 — o sha256 da ficha, do arquivo BAIXADO
+    passo(6, f"sha256 da ficha (v{versao})")
+    r = subprocess.run([sys.executable, str(RAIZ / "atualizar_sha.py"), versao],
+                       cwd=RAIZ, capture_output=True, text=True)
+    linhas = [l.strip() for l in (r.stdout or r.stderr).strip().splitlines()
+              if l.strip()]
+    for linha in linhas[-3:]:
+        print("      " + linha)
+    if r.returncode != 0:
+        print("      AVISO: a ficha ficou com sha inválido — confira à mão.")
+        print("      A etiqueta JÁ está publicada; o catálogo recusaria a ficha.")
+        return 1
+    estado = subprocess.run(
+        ["git"] + sem_auxiliar + ["status", "--porcelain",
+                                  "publicacao/hidraulica.toml"],
+        cwd=REPO, capture_output=True, text=True)
+    if (estado.stdout or "").strip():
+        for c in (["git"] + sem_auxiliar + ["add", "publicacao/hidraulica.toml"],
+                  ["git"] + sem_auxiliar + ["-c",
+                   "user.name=Alexandre Monteiro Silva", "-c",
+                   "user.email=lexmonteiroGM@users.noreply.github.com",
+                   "commit", "-m", f"ficha: sha256 de v{versao}"],
+                  ["git"] + sem_auxiliar + ["push", destino, "main"]):
+            r = subprocess.run(c, cwd=REPO, capture_output=True, text=True)
+            if r.returncode != 0:
+                print("      " + (r.stderr.strip() or r.stdout.strip())[:300])
+                falhar(" ".join(c))
+        print("      ficha com o sha certo, commitada e enviada")
+    else:
+        print("      a ficha já estava certa")
+
+    print(f"\nOK — v{versao} publicada e a ficha conferida.")
+    print("Falta o catálogo: leve `publicacao/hidraulica.toml` para")
+    print("`extensions/hidraulica.toml` no seu fork e abra o pull request.")
     return 0
 
 
