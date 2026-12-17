@@ -15,6 +15,7 @@ Passos, na ordem — para no primeiro que falhar:
 O passo 1 é o que mais se esquece: rode `sincronizar_html.py` antes.
 """
 import io
+import os
 import re
 import subprocess
 import sys
@@ -33,6 +34,24 @@ def falhar(msg):
     print(f"  FALHOU: {msg}")
     sys.exit(1)
 
+
+def remoto_de_push():
+    """O endereço de push, com o token do ambiente quando houver.
+
+    O `credential.helper=manager` do Windows abre um diálogo por um pipe que
+    o processo do agente não consegue criar — o push caía em
+    «could not read Username». Com GITHUB_TOKEN no ambiente, o token vai na
+    URL e nenhum auxiliar de credencial é chamado.
+    """
+    token = os.environ.get("GITHUB_TOKEN", "").strip()
+    if not token:
+        return "origin"
+    r = subprocess.run(["git", "remote", "get-url", "origin"],
+                       cwd=REPO, capture_output=True, text=True)
+    url = (r.stdout or "").strip()
+    if not url.startswith("https://"):
+        return "origin"
+    return "https://x-access-token:%s@%s" % (token, url[len("https://"):])
 
 def main():
     if len(sys.argv) < 2:
@@ -55,10 +74,14 @@ def main():
 
     # 2 — sintaxe
     passo(2, "sintaxe")
+    # compila SEM gravar bytecode: `py_compile` com cfile=None escreve em
+    # __pycache__, que o sandbox do agente nega — e o passo falhava com
+    # PermissionError em vez de dizer a verdade sobre a sintaxe.
     r = subprocess.run(
         [sys.executable, "-c",
-         "import py_compile,sys;"
-         "py_compile.compile(sys.argv[1], cfile=None, doraise=True);"
+         "import io,sys;"
+         "src=io.open(sys.argv[1],encoding='utf-8').read();"
+         "compile(src,sys.argv[1],'exec');"
          "print('OK')", str(PY)],
         capture_output=True, text=True)
     print("      " + (r.stdout.strip() or r.stderr.strip()))
@@ -81,7 +104,14 @@ def main():
                       src, count=1, flags=re.M)
     if not n:
         falhar("não achei a linha VERSAO")
-    io.open(PY, "w", encoding="utf-8", newline="\n").write(novo)
+    # Só grava quando o texto muda de fato: reescrever `hidraulica_ext/` sem
+    # necessidade falha quando o sandbox do agente nega escrita nessa pasta
+    # (o host grava, os processos filhos não) e não acrescenta nada.
+    if novo != src:
+        io.open(PY, "w", encoding="utf-8", newline="\n").write(novo)
+        print(f"      VERSAO gravada como \"{versao}\"")
+    else:
+        print(f"      VERSAO já era \"{versao}\" — nada a regravar")
     for par in (("hidraulica_ext/hidraulica.py", "src/hidraulica.py"),
                 ("ListaMateriais.html", "src/ListaMateriais.html"),
                 ("tests/test_puro.py", "tests/test_puro.py")):
@@ -93,14 +123,19 @@ def main():
 
     # 5 — commit, push e etiqueta
     passo(5, "commit, push e etiqueta")
+    destino = remoto_de_push()
+    if destino != "origin":
+        print("      push autenticado pelo GITHUB_TOKEN (sem credential helper)")
+    sem_auxiliar = ["-c", "credential.helper="]
     cmds = [
-        ["git", "add", "-A"],
-        ["git", "-c", "user.name=Alexandre Monteiro Silva",
+        ["git"] + sem_auxiliar + ["add", "-A"],
+        ["git"] + sem_auxiliar + ["-c", "user.name=Alexandre Monteiro Silva",
          "-c", "user.email=lexmonteiroGM@users.noreply.github.com",
          "commit", "-m", f"v{versao}"],
-        ["git", "push", "origin", "main"],
-        ["git", "tag", "-a", f"v{versao}", "-m", f"Hidraulica v{versao}"],
-        ["git", "push", "origin", f"v{versao}"],
+        ["git"] + sem_auxiliar + ["push", destino, "main"],
+        ["git"] + sem_auxiliar + ["tag", "-a", f"v{versao}",
+                                  "-m", f"Hidraulica v{versao}"],
+        ["git"] + sem_auxiliar + ["push", destino, f"v{versao}"],
     ]
     for c in cmds:
         r = subprocess.run(c, cwd=REPO, capture_output=True, text=True)
